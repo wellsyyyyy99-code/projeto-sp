@@ -1,0 +1,585 @@
+{
+ "pack": 9,
+ "episodes": [
+  {
+   "ep": 30,
+   "title": "Gírias paulistanas",
+   "intro": "Monday afternoon in a café in Vila Madalena: Bia gives George a crash course in São Paulo slang, and she talks fast. Your goal: use meu, mó and rolê, answer firmeza, and stop her when she goes too quickly.",
+   "lines": [
+    {
+     "speaker": "Narrador",
+     "pt": "Segunda à tarde. A Bia leva o George num café na Vila Madalena pra ensinar gíria paulistana.",
+     "heard": "Segunda à tardji. A Bia leva u George num café na Vila Madaléna pra insiná gíria paulistana.",
+     "en": "Monday afternoon. Bia takes George to a café in Vila Madalena to teach him São Paulo slang."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Fala, George! Hoje cê tem aula de gíria comigo. A primeira é \"meu\". Meu, olha isso!",
+     "heard": "Fala, George! Ôji cê tein aula dji gíria comigu. A primêra é \"méu\". Méu, ólha issu!",
+     "en": "Hey, George! Today you've got a slang lesson with me. The first one is \"meu\". Meu, look at this!"
+    },
+    {
+     "speaker": "George",
+     "pt": "\"Meu\"? Mas \"meu\" não quer dizer \"my\"?",
+     "heard": "\"Méu\"? Mas \"méu\" nãu kér dizê \"mai\"?",
+     "en": "\"Meu\"? But doesn't \"meu\" mean \"my\"?"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Quer dizer, sim, mas também é tipo \"mate\". Por exemplo: \"Meu, que calor!\"",
+     "heard": "Kér dizê, sim, mas tambein é tchipu \"meiti\". Pur ezêmplu: \"Méu, ki calô!\"",
+     "en": "It does, yes, but it's also like \"mate\". For example: \"Mate, what heat!\""
+    },
+    {
+     "speaker": "George",
+     "pt": "Entendi! Meu, tá mó calor! Tá certo?",
+     "heard": "Entendí! Méu, tá mó calô! Tá sértu?",
+     "en": "Got it! Mate, it's really hot! Is that right?"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Perfeito! Agora \"rolê\". Rolê é um passeio, um programa. Hoje à noite tem rolê com a galera. Cê vai?",
+     "heard": "Perfeitu! Agóra \"rolê\". Rolê é um passêiu, um programa. Ôji à noitchi tein rolê com a galéra. Cê vai?",
+     "en": "Perfect! Now \"rolê\". A rolê is an outing, a plan. Tonight there's a rolê with the crowd. Are you coming?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Vou, sim! Mas eu danço muito mal.",
+     "heard": "Vô, sim! Mas eu dânsu muintu mau.",
+     "en": "Yes, I'll come! But I dance really badly."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Firmeza é tipo \"tá tudo certo\", então se alguém fala \"firmeza?\" cê responde \"firmeza!\" e pronto, e se cê gostar de alguma coisa cê fala \"da hora\", tipo \"esse rolê é da hora, mano\", tá ligado?",
+     "heard": "Firmêza é tchipu \"tá tudu sértu\", entãu si auguein fala \"firmêza?\" cê respondji \"firmêza!\" i prontu, i si cê gostá dji auguma coisa cê fala \"da óra\", tchipu \"êssi rolê é da óra, manu\", tá ligadu?",
+     "en": "Firmeza is like \"everything's fine\", so if someone says \"firmeza?\" you answer \"firmeza!\" and that's it, and if you like something you say \"da hora\", like \"this rolê is great, mate\", you get me?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Calma, Bia! Não entendi nada. Pode repetir? Mais devagar, por favor.",
+     "heard": "Cauma, Bia! Nãu entendí nada. Pódji repetí? Mais devagá, pur favô.",
+     "en": "Calm down, Bia! I didn't understand anything. Can you say that again? More slowly, please."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Desculpa, falei rápido demais! \"Firmeza\" é \"tá tudo bem\". \"Da hora\" é \"legal\".",
+     "heard": "Djiscupa, faléi rápidu demais! \"Firmêza\" é \"tá tudu bein\". \"Da óra\" é \"legau\".",
+     "en": "Sorry, I spoke too fast! \"Firmeza\" is \"everything's fine\". \"Da hora\" is \"cool\"."
+    },
+    {
+     "speaker": "George",
+     "pt": "Ah, firmeza! Então \"da hora\" é \"legal\". É bem difícil, mas tô tentando.",
+     "heard": "Ah, firmêza! Entãu \"da óra\" é \"legau\". É bein djifíciu, mas tô tentano.",
+     "en": "Ah, firmeza! So \"da hora\" means \"cool\". It's quite hard, but I'm trying."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Tá indo muito bem, mano! E \"mó\" é \"muito\": mó legal, mó caro. Hoje às nove, no bar. Firmeza?",
+     "heard": "Tá indu muintu bein, manu! I \"mó\" é \"muintu\": mó legau, mó caru. Ôji às nóvi, nu bá. Firmêza?",
+     "en": "You're doing really well, mate! And \"mó\" is \"very\": mó legal, mó caro. Today at nine, at the bar. Firmeza?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Firmeza! Hoje o rolê vai ser mó da hora, né?",
+     "heard": "Firmêza! Ôji u rolê vai sê mó da óra, né?",
+     "en": "Firmeza! Tonight's rolê is going to be really great, right?"
+    }
+   ],
+   "chunks": [
+    {
+     "pt": "Meu, tá mó calor!",
+     "heard": "Méu, tá mó calô!",
+     "en": "Mate, it's really hot!",
+     "note": "meu = mate; mó = very; lit: my, is much heat"
+    },
+    {
+     "pt": "Hoje à noite tem rolê com a galera.",
+     "heard": "Ôji à noitchi tein rolê com a galéra.",
+     "en": "Tonight there's a hangout with the crowd.",
+     "note": "lit: today at-the night has outing with the crowd"
+    },
+    {
+     "pt": "Firmeza? Firmeza!",
+     "heard": "Firmêza? Firmêza!",
+     "en": "All good? All good!",
+     "note": "firmeza = tá tudo certo; ask and answer the same"
+    },
+    {
+     "pt": "Esse rolê é da hora!",
+     "heard": "Êssi rolê é da óra!",
+     "en": "This hangout is great!",
+     "note": "lit: this outing is of-the hour; da hora = cool"
+    },
+    {
+     "pt": "É bem difícil, mas tô tentando.",
+     "heard": "É bein djifíciu, mas tô tentano.",
+     "en": "It's quite hard, but I'm trying.",
+     "note": "lit: is well difficult, but I-am trying"
+    }
+   ],
+   "speak": [
+    {
+     "speaker": "Bia",
+     "q": "Então, George, o que cê acha das gírias paulistanas? É difícil?",
+     "q_en": "So, George, what do you think of São Paulo slang? Is it hard?",
+     "model": "É bem difícil, mas tô tentando. Eu gosto, acho que são mó legais!",
+     "model_en": "It's quite hard, but I'm trying. I like them, I think they're really cool!"
+    },
+    {
+     "speaker": "Bia",
+     "q": "Hoje à noite tem rolê com a galera. Cê vai? Cê dança?",
+     "q_en": "Tonight there's a hangout with the crowd. Are you coming? Do you dance?",
+     "model": "Vou, sim! Mas eu danço muito mal.",
+     "model_en": "Yes, I'll come! But I dance really badly."
+    },
+    {
+     "speaker": "Bia",
+     "q": "Firmeza é tipo tá tudo certo, então se alguém fala firmeza cê responde firmeza e pronto, e se cê gostar de alguma coisa cê fala da hora, tá ligado?",
+     "q_en": "Firmeza is like everything's fine, so if someone says firmeza you answer firmeza and that's it, and if you like something you say da hora, you get me?",
+     "model": "Não entendi. Pode repetir? Mais devagar, por favor.",
+     "model_en": "I didn't understand. Can you say that again? More slowly, please."
+    },
+    {
+     "speaker": "Bia",
+     "q": "Cê já usou alguma gíria hoje? Tá com calor?",
+     "q_en": "Have you used any slang today? Are you hot?",
+     "model": "Tô, sim! Meu, tá mó calor! Hoje aprendi \"meu\", \"rolê\" e \"firmeza\".",
+     "model_en": "Yes! Mate, it's really hot! Today I learned \"meu\", \"rolê\" and \"firmeza\"."
+    }
+   ],
+   "task": "Be Bia for 3 minutes: teach an imaginary student meu, mó, rolê, firmeza and da hora, with one example about your day for each. Then be the student and stop Bia once with Pode repetir? Mais devagar, por favor. Then run the scene in Treino."
+  },
+  {
+   "ep": 31,
+   "title": "Convite pra festa",
+   "intro": "Tuesday evening: Bia rings with an invitation to her end-of-year party, then Bia and Gabi both start talking at once. Your goal: accept, ask what to bring, say what you don't eat, and ask for one voice at a time. This is a step up in speed, so don't panic.",
+   "lines": [
+    {
+     "speaker": "Narrador",
+     "pt": "Terça à noite. A Bia liga pro George no viva-voz. A Gabi tá do lado dele.",
+     "heard": "Terça à noitchi. A Bia liga pru George nu viva-vôs. A Gabi tá du ládu djéli.",
+     "en": "Tuesday night. Bia rings George on speakerphone. Gabi is next to him."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Oi, George! Sábado tem festa de fim de ano lá em casa, com a galera toda. Cê vem?",
+     "heard": "Oi, George! Sábadu tein festa dji fin dji anu lá ein casa, cun a galéra tôda. Cê vein?",
+     "en": "Hi, George! On Saturday there's an end-of-year party at my place, with the whole crowd. Are you coming?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Vou, sim! Obrigado pelo convite! Posso levar alguma coisa?",
+     "heard": "Vô, sim! Obrigadu pelu convitchi! Póssu levá auguma coisa?",
+     "en": "Yes, I'll come! Thanks for the invitation! Can I bring something?"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Leva uma sobremesa! Ah, e cê come de tudo, né?",
+     "heard": "Leva uma sobremêza! Ah, i cê comi dji tudu, né?",
+     "en": "Bring a dessert! Oh, and you eat everything, right?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Não como peixe, nem queijo, nem ovo. Mas brigadeiro eu como, né?",
+     "heard": "Nãu comu pêixi, nein kêijo, nein ôvu. Mas brigadêiru eu comu, né?",
+     "en": "I don't eat fish, cheese or egg. But I do eat brigadeiro, right?"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Pode ficar tranquilo, brigadeiro não tem nada disso, então leva uns vinte porque a galera come rápido, e a festa começa às oito mas todo mundo chega atrasado, então vem às nove que tá de boa, tá?",
+     "heard": "Pódji ficá trankuilu, brigadêiru nãu tein nada dissu, entãu leva uns vintchi purki a galéra comi rápidu, i a festa começa às oitu mas tôdu mundu chéga atrazadu, entãu vein às nóvi ki tá dji boa, tá?",
+     "en": "Don't worry, brigadeiro has none of that, so bring about twenty because the lot eat fast, and the party starts at eight but everybody arrives late, so come at nine, that's fine, okay?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Peraí! O que significa \"de boa\"?",
+     "heard": "Peraí! U ki significa \"dji boa\"?",
+     "en": "Hang on! What does \"de boa\" mean?"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "\"De boa\" é tranquilo, sem problema!",
+     "heard": "\"Dji boa\" é trankuilu, sein problêma!",
+     "en": "\"De boa\" is relaxed, no problem!"
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "A Gabi pega o celular, e as duas falam ao mesmo tempo.",
+     "heard": "A Gabi péga u celulá, i as duas falam au mézmu tempu.",
+     "en": "Gabi picks up the phone, and the two of them talk at the same time."
+    },
+    {
+     "speaker": "Gabi",
+     "pt": "George, cê vai de Uber ou de metrô? A gente pode ir junto!",
+     "heard": "George, cê vai dji Uber ou dji metrô? A genchi pódji í juntu!",
+     "en": "George, are you going by Uber or metro? We can go together!"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "E cê vem com que roupa? Pode ser bermuda, tá um calor!",
+     "heard": "I cê vein cum ki rôpa? Pódji sê bermuda, tá um calô!",
+     "en": "And what are you wearing? Shorts are fine, it's so hot!"
+    },
+    {
+     "speaker": "George",
+     "pt": "Uma de cada vez, por favor! Gabi, vou de Uber com você. Bia, vou de bermuda!",
+     "heard": "Uma dji cada vêis, pur favô! Gabi, vô dji Uber cum você. Bia, vô dji bermuda!",
+     "en": "One at a time, please! Gabi, I'll go by Uber with you. Bia, I'll wear shorts!"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Perfeito! Então tá combinado. Mais alguma dúvida?",
+     "heard": "Perfeitu! Entãu tá combinadu. Mais auguma dúvida?",
+     "en": "Perfect! Then it's agreed. Any other questions?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Não, mais nada, obrigado!",
+     "heard": "Nãu, mais nada, obrigadu!",
+     "en": "No, nothing else, thanks!"
+    }
+   ],
+   "chunks": [
+    {
+     "pt": "Obrigado pelo convite! Posso levar alguma coisa?",
+     "heard": "Obrigadu pelu convitchi! Póssu levá auguma coisa?",
+     "en": "Thanks for the invitation! Can I bring something?",
+     "note": "lit: can I carry some thing?"
+    },
+    {
+     "pt": "Não como peixe, nem queijo, nem ovo.",
+     "heard": "Nãu comu pêixi, nein kêijo, nein ôvu.",
+     "en": "I don't eat fish, cheese or egg.",
+     "note": "lit: not eat fish, nor cheese, nor egg"
+    },
+    {
+     "pt": "O que significa \"de boa\"?",
+     "heard": "U ki significa \"dji boa\"?",
+     "en": "What does \"de boa\" mean?",
+     "note": "de boa = relaxed, no worries"
+    },
+    {
+     "pt": "Uma de cada vez, por favor!",
+     "heard": "Uma dji cada vêis, pur favô!",
+     "en": "One at a time, please!",
+     "note": "lit: one of each time, please"
+    },
+    {
+     "pt": "Quero, sim! Pega uma cerveja pra mim?",
+     "heard": "Kéru, sim! Péga uma servêja pra mim?",
+     "en": "Yes please! Can you grab me a beer?",
+     "note": "lit: want, yes! Grab a beer for me?"
+    }
+   ],
+   "speak": [
+    {
+     "speaker": "Bia",
+     "q": "Sábado tem festa lá em casa. Cê vem? Quer levar alguma coisa?",
+     "q_en": "On Saturday there's a party at my place. Are you coming? Do you want to bring something?",
+     "model": "Vou, sim! Obrigado pelo convite! Posso levar um doce?",
+     "model_en": "Yes, I'll come! Thanks for the invitation! Can I bring a sweet?"
+    },
+    {
+     "speaker": "Bia",
+     "q": "Cê come de tudo, né? Tem alguma coisa que cê não come?",
+     "q_en": "You eat everything, right? Is there anything you don't eat?",
+     "model": "Não como peixe, nem queijo, nem ovo. Mas eu como brigadeiro, né?",
+     "model_en": "I don't eat fish, cheese or egg. But I do eat brigadeiro, right?"
+    },
+    {
+     "speaker": "Gabi",
+     "q": "George, cê vai de Uber ou de metrô? E cê vem com que roupa? Pode ser bermuda!",
+     "q_en": "George, are you going by Uber or metro? And what are you wearing? Shorts are fine!",
+     "model": "Uma de cada vez, por favor! Vou de Uber, e vou de bermuda.",
+     "model_en": "One at a time, please! I'll go by Uber, and I'll wear shorts."
+    },
+    {
+     "speaker": "Bia",
+     "q": "Entra, entra! Que bom que cê veio! Cê quer uma cerveja?",
+     "q_en": "Come in, come in! So glad you came! Do you want a beer?",
+     "model": "Quero, sim! Pega uma cerveja pra mim?",
+     "model_en": "Yes please! Can you grab me a beer?"
+    }
+   ],
+   "task": "Get ready for the party out loud for 3 minutes: accept the invitation, ask Posso levar alguma coisa?, say what you don't eat with nem, then buy twenty brigadeiros from Seu Zé with Me vê vinte brigadeiros, por favor. Then play Bia and Gabi talking at once, and stop them with Uma de cada vez, por favor! Then run the scene in Treino."
+  },
+  {
+   "ep": 32,
+   "title": "Shopping lotado",
+   "intro": "Wednesday afternoon, a few weeks before Christmas: George is in a packed shopping centre looking for a present, and the shop assistant talks at full speed. Your goal: ask for a gift, check the price, ask how to say a word, and get it wrapped.",
+   "lines": [
+    {
+     "speaker": "Narrador",
+     "pt": "Quarta à tarde. O shopping tá lotado de gente fazendo compra de Natal. O George procura um presente.",
+     "heard": "Kuarta à tardji. U shopping tá lotadu dji genchi fazeno compra dji Natau. U George procura um prezentchi.",
+     "en": "Wednesday afternoon. The shopping centre is packed with people doing their Christmas shopping. George is looking for a present."
+    },
+    {
+     "speaker": "Vendedor",
+     "pt": "Oi, boa tarde! Tá procurando alguma coisa?",
+     "heard": "Oi, boa tardji! Tá procurano auguma coisa?",
+     "en": "Hi, good afternoon! Are you looking for something?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Tô, sim! Tô procurando um presente pra minha sogra. Ela cozinha muito bem. Tem um avental bonito?",
+     "heard": "Tô, sim! Tô procurano um prezentchi pra minha sógra. Éla cuzinha muintu bein. Tein um avental bunitu?",
+     "en": "Yes! I'm looking for a present for my mother-in-law. She cooks really well. Do you have a nice apron?"
+    },
+    {
+     "speaker": "Vendedor",
+     "pt": "Tem, sim! Esse azul tá em promoção, quarenta reais, o vermelho de Natal é cinquenta e cinco, e se cê levar o avental com a luva fica oitenta no total, e no Pix ainda tem desconto, tá?",
+     "heard": "Tein, sim! Êssi azu tá ein promossãu, kuarenta rêais, u vermêlhu dji Natau é sinkuenta i sinku, i si cê levá u avental cum a luva fika oitenta nu totau, i nu Pix inda tein discontu, tá?",
+     "en": "Yes we do! This blue one is on offer, forty reais, the red Christmas one is fifty-five, and if you take the apron with the oven glove it comes to eighty in total, and with Pix there's still a discount, okay?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Nossa, que barato! Deixa eu ver se entendi: o azul custa quarenta reais?",
+     "heard": "Nóssa, ki baratu! Dêixa eu vê si entendí: u azu custa kuarenta rêais?",
+     "en": "Wow, that's cheap! Let me check I've understood: the blue one costs forty reais?"
+    },
+    {
+     "speaker": "Vendedor",
+     "pt": "Isso! E o vermelho de Natal custa cinquenta e cinco.",
+     "heard": "Issu! I u vermêlhu dji Natau custa sinkuenta i sinku.",
+     "en": "That's it! And the red Christmas one costs fifty-five."
+    },
+    {
+     "speaker": "George",
+     "pt": "Vou levar o vermelho. Como se diz \"gift-wrap\" em português?",
+     "heard": "Vô levá u vermêlhu. Comu si djiz \"guifti-râp\" ein portuguêis?",
+     "en": "I'll take the red one. How do you say \"gift-wrap\" in Portuguese?"
+    },
+    {
+     "speaker": "Vendedor",
+     "pt": "Se diz \"embrulhar\"! É só pedir: \"Pode embrulhar pra presente?\"",
+     "heard": "Si djiz \"embrulhá\"! É só pedí: \"Pódji embrulhá pra prezentchi?\"",
+     "en": "You say \"embrulhar\"! Just ask: \"Can you gift-wrap it?\""
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "Na fila do caixa, a atendente e o vendedor falam ao mesmo tempo.",
+     "heard": "Na fila du caixa, a atendentchi i u vendedô falam au mézmu tempu.",
+     "en": "In the queue at the till, the cashier and the shop assistant talk at the same time."
+    },
+    {
+     "speaker": "Atendente",
+     "pt": "Vai pagar no cartão ou no Pix?",
+     "heard": "Vai pagá nu cartãu ou nu Pix?",
+     "en": "Are you paying by card or Pix?"
+    },
+    {
+     "speaker": "Vendedor",
+     "pt": "Quer sacola grande ou pequena?",
+     "heard": "Kér sacóla grandji ou pekena?",
+     "en": "Do you want a big bag or a small one?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Uma de cada vez, por favor! Pode embrulhar pra presente? E no crédito, por favor.",
+     "heard": "Uma dji cada vêis, pur favô! Pódji embrulhá pra prezentchi? I nu crédjitu, pur favô.",
+     "en": "One at a time, please! Can you gift-wrap it? And on credit, please."
+    },
+    {
+     "speaker": "Vendedor",
+     "pt": "Claro! Tá tudo certo? Mais alguma coisa?",
+     "heard": "Claru! Tá tudu sértu? Mais auguma coisa?",
+     "en": "Of course! Everything okay? Anything else?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Não, tá ótimo, obrigado!",
+     "heard": "Nãu, tá ótchimu, obrigadu!",
+     "en": "No, that's great, thanks!"
+    }
+   ],
+   "chunks": [
+    {
+     "pt": "Tô procurando um presente pra minha sogra.",
+     "heard": "Tô procurano um prezentchi pra minha sógra.",
+     "en": "I'm looking for a present for my mother-in-law.",
+     "note": "lit: I-am looking-for a gift for my mother-in-law"
+    },
+    {
+     "pt": "Nossa, que barato!",
+     "heard": "Nóssa, ki baratu!",
+     "en": "Wow, that's cheap!",
+     "note": "lit: wow, what cheap!"
+    },
+    {
+     "pt": "Como se diz \"gift-wrap\" em português?",
+     "heard": "Comu si djiz \"guifti-râp\" ein portuguêis?",
+     "en": "How do you say \"gift-wrap\" in Portuguese?",
+     "note": "lit: how oneself says gift-wrap in Portuguese"
+    },
+    {
+     "pt": "Pode embrulhar pra presente?",
+     "heard": "Pódji embrulhá pra prezentchi?",
+     "en": "Can you gift-wrap it?",
+     "note": "lit: can wrap for gift?"
+    },
+    {
+     "pt": "Não, tá ótimo, obrigado.",
+     "heard": "Nãu, tá ótchimu, obrigadu.",
+     "en": "No, that's great, thanks.",
+     "note": "lit: no, is great, thanks"
+    }
+   ],
+   "speak": [
+    {
+     "speaker": "Vendedor",
+     "q": "Oi, boa tarde! Tá procurando alguma coisa? É pra presente?",
+     "q_en": "Hi, good afternoon! Are you looking for something? Is it a present?",
+     "model": "Tô, sim! Tô procurando um presente pra minha sogra.",
+     "model_en": "Yes! I'm looking for a present for my mother-in-law."
+    },
+    {
+     "speaker": "Vendedor",
+     "q": "Ela gosta de quê? Lenço, bolsa, perfume?",
+     "q_en": "What does she like? A scarf, a bag, perfume?",
+     "model": "Ela cozinha muito bem. Tem um avental bonito?",
+     "model_en": "She cooks really well. Do you have a nice apron?"
+    },
+    {
+     "speaker": "Vendedor",
+     "q": "Esse azul tá em promoção por quarenta reais, o vermelho é cinquenta e cinco, e se cê levar o avental com a luva fica oitenta, e no Pix ainda tem desconto, tá?",
+     "q_en": "This blue one is on offer for forty reais, the red one is fifty-five, and if you take the apron with the glove it's eighty, and with Pix there's still a discount, okay?",
+     "model": "Nossa, que barato! Deixa eu ver se entendi: o azul custa quarenta reais?",
+     "model_en": "Wow, that's cheap! Let me check I've understood: the blue one costs forty reais?"
+    },
+    {
+     "speaker": "Vendedor",
+     "q": "Vai pagar como? E cê quer que eu embrulhe pra presente?",
+     "q_en": "How are you paying? And do you want me to gift-wrap it?",
+     "model": "No crédito, por favor. Pode embrulhar pra presente?",
+     "model_en": "On credit, please. Can you gift-wrap it?"
+    }
+   ],
+   "task": "Go Christmas shopping out loud for 3 minutes: say you're looking for a present for your sogra, ask for something she would like, check a fast price with Deixa eu ver se entendi, and ask Como se diz...? for one word you don't know. Then pay no crédito, have it wrapped, and stop two people talking at once with Uma de cada vez, por favor! Then run the scene in Treino."
+  }
+ ],
+ "drills": [
+  {
+   "en": "It's quite hard, but I'm trying.",
+   "pt": "É bem difícil, mas tô tentando."
+  },
+  {
+   "en": "Yes please! Can you grab me a beer?",
+   "pt": "Quero, sim! Pega uma cerveja pra mim?"
+  },
+  {
+   "en": "I don't eat fish, cheese or egg.",
+   "pt": "Não como peixe, nem queijo, nem ovo."
+  },
+  {
+   "en": "I don't like fish, cheese or egg.",
+   "pt": "Não gosto de peixe, nem de queijo, nem de ovo."
+  },
+  {
+   "en": "On credit, please.",
+   "pt": "No crédito, por favor."
+  },
+  {
+   "en": "Wow, that's cheap!",
+   "pt": "Nossa, que barato!"
+  },
+  {
+   "en": "No, nothing else, thanks.",
+   "pt": "Não, mais nada, obrigado."
+  },
+  {
+   "en": "Can I get a brigadeiro, please?",
+   "pt": "Me vê um brigadeiro, por favor."
+  },
+  {
+   "en": "Mate, it's really hot!",
+   "pt": "Meu, tá mó calor!"
+  },
+  {
+   "en": "Tonight there's a hangout with the crowd.",
+   "pt": "Hoje à noite tem rolê com a galera."
+  },
+  {
+   "en": "All good? All good!",
+   "pt": "Firmeza? Firmeza!"
+  },
+  {
+   "en": "This hangout is great!",
+   "pt": "Esse rolê é da hora!"
+  },
+  {
+   "en": "Thanks for the invitation! Can I bring something?",
+   "pt": "Obrigado pelo convite! Posso levar alguma coisa?"
+  },
+  {
+   "en": "What does \"de boa\" mean?",
+   "pt": "O que significa \"de boa\"?"
+  },
+  {
+   "en": "One at a time, please!",
+   "pt": "Uma de cada vez, por favor!"
+  },
+  {
+   "en": "I'm looking for a present for my mother-in-law.",
+   "pt": "Tô procurando um presente pra minha sogra."
+  },
+  {
+   "en": "How do you say \"gift-wrap\" in Portuguese?",
+   "pt": "Como se diz \"gift-wrap\" em português?"
+  },
+  {
+   "en": "Can you gift-wrap it?",
+   "pt": "Pode embrulhar pra presente?"
+  },
+  {
+   "en": "No, that's great, thanks.",
+   "pt": "Não, tá ótimo, obrigado."
+  },
+  {
+   "en": "Can you say that again? More slowly, please.",
+   "pt": "Pode repetir? Mais devagar, por favor."
+  },
+  {
+   "en": "Let me check I've understood.",
+   "pt": "Deixa eu ver se entendi."
+  },
+  {
+   "en": "Can I try it on?",
+   "pt": "Posso provar?"
+  },
+  {
+   "en": "What does \"galera\" mean?",
+   "pt": "O que significa \"galera\"?"
+  },
+  {
+   "en": "Let's arrange something! Give me your number.",
+   "pt": "Bora marcar! Me passa seu número."
+  },
+  {
+   "en": "I've got a headache.",
+   "pt": "Tô com dor de cabeça."
+  },
+  {
+   "en": "I dance really badly.",
+   "pt": "Eu danço muito mal."
+  },
+  {
+   "en": "How do you say \"worst\" in Portuguese?",
+   "pt": "Como se diz \"worst\" em português?"
+  }
+ ],
+ "talk": [
+  {
+   "en": "Slang: which São Paulo words Bia has taught you, and which ones you'd use",
+   "pt": "George, a Bia tá te ensinando gíria? Me conta o que cê já aprendeu e quais palavras cê mais gosta!"
+  },
+  {
+   "en": "The party: who invited you, what you're taking, who you're going with",
+   "pt": "Cê vai numa festa no sábado, né? Quem convidou, o que cê vai levar e com quem cê vai?"
+  },
+  {
+   "en": "Christmas shopping: what you looked for, what it cost, who it's for",
+   "pt": "Cê já comprou presente de Natal? Pra quem é, quanto custou e como foi a compra?"
+  }
+ ]
+}

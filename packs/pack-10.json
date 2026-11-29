@@ -1,0 +1,749 @@
+{
+ "pack": 10,
+ "episodes": [
+  {
+   "ep": 33,
+   "title": "Amigo secreto",
+   "intro": "Saturday night at Bia's party: the group plays secret Santa, and Bia explains the rules at top speed. Your goal: check the rules, introduce yourself as Gabi's friend, and give three hints about a person without saying the name.",
+   "lines": [
+    {
+     "speaker": "Narrador",
+     "pt": "Sábado à noite, na festa da Bia. A galera vai fazer o amigo secreto, e o George chegou com os brigadeiros.",
+     "heard": "Sábadu à noitchi, na festa da Bia. A galéra vai fazê u amigu secrétu, i u George chegô cun us brigadêirus.",
+     "en": "Saturday night, at Bia's party. The crowd is going to play secret Santa, and George has arrived with the brigadeiros."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Bora lá, gente! Cada um tira um nome, dá três dicas sem falar o nome, a galera tenta adivinhar, e só depois a gente troca os presentes, que não podem passar de cem reais, tá combinado?",
+     "heard": "Bora lá, genchi! Cada um tira um nômi, dá trêis djicas sein falá u nômi, a galéra tenta adivinhá, i só dipois a genchi troca us prezentchis, ki nãu pódem passá dji sen rêais, tá combinadu?",
+     "en": "Come on, everyone! Each person draws a name, gives three hints without saying the name, the crowd tries to guess, and only after that do we swap the presents, which can't cost more than a hundred reais, agreed?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Não entendi bem. Pode repetir? Mais devagar, por favor.",
+     "heard": "Nãu entendí bein. Pódji repetí? Mais devagá, pur favô.",
+     "en": "I didn't quite understand. Can you say that again? More slowly, please."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Claro! Cada um dá três dicas. A galera adivinha quem é. O presente custa até cem reais.",
+     "heard": "Claru! Cada um dá trêis djicas. A galéra adivinha kein é. U prezentchi custa até sen rêais.",
+     "en": "Of course! Everyone gives three hints. The crowd guesses who it is. The present costs up to a hundred reais."
+    },
+    {
+     "speaker": "George",
+     "pt": "Entendi! Então eu falo as dicas, mas não falo o nome, né?",
+     "heard": "Entendí! Entãu eu falu as djicas, mas nãu falu u nômi, né?",
+     "en": "Got it! So I say the hints, but I don't say the name, right?"
+    },
+    {
+     "speaker": "Estranho",
+     "pt": "Opa! Cê é o George, né? Eu sou amigo da Bia. Cê vai jogar com a gente?",
+     "heard": "Ópa! Cê é u George, né? Eu sô amigu da Bia. Cê vai jogá cum a genchi?",
+     "en": "Hey! You're George, right? I'm Bia's friend. Are you playing with us?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Prazer! Eu sou o George, sou amigo da Gabi. Vou, sim!",
+     "heard": "Prazê! Eu sô u George, sô amigu da Gabi. Vô, sim!",
+     "en": "Nice to meet you! I'm George, I'm Gabi's friend. Yes, I'll play!"
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "O George tira um nome. Agora ele tem que dar as dicas.",
+     "heard": "U George tira um nômi. Agóra éli tein ki dá as djicas.",
+     "en": "George draws a name. Now he has to give the hints."
+    },
+    {
+     "speaker": "George",
+     "pt": "Primeira dica: essa pessoa fala muito rápido. Segunda: ela ensina gíria. Terceira: ela é mó simpática, mas ri do Tottenham!",
+     "heard": "Primêra djica: éssa pessôa fala muintu rápidu. Segunda: éla insina gíria. Tercêra: éla é mó simpátchica, mas rí du Tótenam!",
+     "en": "First hint: this person talks very fast. Second: she teaches slang. Third: she's really nice, but she laughs at Tottenham!"
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "Todo mundo grita ao mesmo tempo.",
+     "heard": "Tôdu mundu grita au mézmu tempu.",
+     "en": "Everybody shouts at the same time."
+    },
+    {
+     "speaker": "Gabi",
+     "pt": "É a Bia! Só pode ser a Bia!",
+     "heard": "É a Bia! Só pódji sê a Bia!",
+     "en": "It's Bia! It can only be Bia!"
+    },
+    {
+     "speaker": "Estranho",
+     "pt": "Que nada, é a Gabi! Ela ri do Spurs também!",
+     "heard": "Ki nada, é a Gabi! Éla rí du Spârs tambein!",
+     "en": "No way, it's Gabi! She laughs at Spurs too!"
+    },
+    {
+     "speaker": "George",
+     "pt": "Uma de cada vez, por favor! É a... ops, não posso falar o nome!",
+     "heard": "Uma dji cada vêis, pur favô! É a... ops, nãu póssu falá u nômi!",
+     "en": "One at a time, please! It's... oops, I can't say the name!"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Cê quase falou o nome, George! Agora cadê o meu presente?",
+     "heard": "Cê kuazi falô u nômi, George! Agóra cadê u méu prezentchi?",
+     "en": "You nearly said the name, George! Now where's my present?"
+    }
+   ],
+   "chunks": [
+    {
+     "pt": "Cada um dá três dicas.",
+     "heard": "Cada um dá trêis djicas.",
+     "en": "Everyone gives three hints.",
+     "note": "lit: each one gives three hints"
+    },
+    {
+     "pt": "Essa pessoa fala muito rápido.",
+     "heard": "Éssa pessôa fala muintu rápidu.",
+     "en": "This person talks very fast.",
+     "note": "pessoa = person; lit: this person speaks very fast"
+    },
+    {
+     "pt": "Eu sou o George, sou amigo da Gabi.",
+     "heard": "Eu sô u George, sô amigu da Gabi.",
+     "en": "I'm George, I'm Gabi's friend.",
+     "note": "lit: I am the George, am friend of-the Gabi"
+    },
+    {
+     "pt": "Só pode ser a Bia!",
+     "heard": "Só pódji sê a Bia!",
+     "en": "It can only be Bia!",
+     "note": "lit: only can be the Bia"
+    },
+    {
+     "pt": "O presente custa até cem reais.",
+     "heard": "U prezentchi custa até sen rêais.",
+     "en": "The present costs up to a hundred reais.",
+     "note": "até = up to; lit: costs until a hundred reais"
+    }
+   ],
+   "speak": [
+    {
+     "speaker": "Bia",
+     "q": "Cada um tira um nome, dá três dicas, e a galera adivinha. O presente custa até cem reais. Entendeu?",
+     "q_en": "Everyone draws a name, gives three hints, and the crowd guesses. The present costs up to a hundred reais. Did you get it?",
+     "model": "Entendi! Eu falo três dicas, mas não falo o nome.",
+     "model_en": "Got it! I say three hints, but I don't say the name."
+    },
+    {
+     "speaker": "Estranho",
+     "q": "Opa! Cê é o George, né? Eu sou amigo da Bia. E cê, é amigo de quem?",
+     "q_en": "Hey! You're George, right? I'm Bia's friend. And you, whose friend are you?",
+     "model": "Prazer! Eu sou o George, sou amigo da Gabi.",
+     "model_en": "Nice to meet you! I'm George, I'm Gabi's friend."
+    },
+    {
+     "speaker": "Gabi",
+     "q": "Quem cê tirou no amigo secreto? Me dá uma dica!",
+     "q_en": "Who did you draw in the secret Santa? Give me a hint!",
+     "model": "Essa pessoa fala muito rápido e ensina gíria. Ela é mó simpática!",
+     "model_en": "This person talks very fast and teaches slang. She's really nice!"
+    },
+    {
+     "speaker": "Bia",
+     "q": "Que presente cê comprou? Quanto custou?",
+     "q_en": "What present did you buy? How much did it cost?",
+     "model": "Comprei uma camiseta. Custou setenta reais.",
+     "model_en": "I bought a T-shirt. It cost seventy reais."
+    }
+   ],
+   "task": "Play secret Santa out loud for 3 minutes: check the rules with Pode repetir?, introduce yourself as Gabi's friend, then give three hints about someone you know without saying the name. Then play two friends shouting guesses at once and stop them with Uma de cada vez, por favor! Then run the scene in Treino."
+  },
+  {
+   "ep": 34,
+   "title": "Ceia de Natal",
+   "intro": "Christmas night at Gabi's mum's table: farofa, turkey and a lot of food, and she talks fast and keeps serving. Your goal: compliment the food, politely refuse fish, describe Christmas in England, and make a toast. This one is longer, so stay calm.",
+   "lines": [
+    {
+     "speaker": "Narrador",
+     "pt": "Noite de Natal, na casa da Gabi. A mesa tá cheia de comida e a ceia tá quase pronta.",
+     "heard": "Noitchi dji Natau, na casa da Gabi. A mêza tá chêia dji comida i a séia tá kuazi pronta.",
+     "en": "Christmas night, at Gabi's house. The table is full of food and the ceia is nearly ready."
+    },
+    {
+     "speaker": "Mãe",
+     "pt": "George, senta aqui do meu lado! Cê já experimentou a farofa?",
+     "heard": "George, sênta akí du méu ládu! Cê já isperimentô a farófa?",
+     "en": "George, sit here next to me! Have you tried the farofa yet?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Ainda não, mas tá com um cheiro ótimo! O que significa \"ceia\"? Todo mundo fala isso hoje.",
+     "heard": "Aínda nãu, mas tá cum um chêiru ótchimu! U ki significa \"séia\"? Tôdu mundu fala issu ôji.",
+     "en": "Not yet, but it smells great! What does \"ceia\" mean? Everyone's saying it today."
+    },
+    {
+     "speaker": "Mãe",
+     "pt": "Ceia é o jantar de Natal, que a gente come tarde, quase à meia-noite, e hoje tem peru, arroz, farofa, e esse bacalhau que é a minha especialidade, que eu faço com batata e azeite e todo mundo adora, então pega um pedaço, vai!",
+     "heard": "Séia é u jantá dji Natau, ki a genchi comi tardji, kuazi à mêia-noitchi, i ôji tein perú, arrôs, farófa, i êssi bacalhau ki é a minha ispecialidadji, ki eu fassu cum batata i azêtchi i tôdu mundu adora, entãu péga um pedassu, vai!",
+     "en": "Ceia is the Christmas dinner, which we eat late, almost at midnight, and today there's turkey, rice, farofa, and this salt cod that's my speciality, which I make with potatoes and olive oil and everybody loves it, so take a piece, go on!"
+    },
+    {
+     "speaker": "George",
+     "pt": "Obrigado, mas eu não como peixe, nem queijo, nem ovo. Vou querer mais arroz!",
+     "heard": "Obrigadu, mas eu nãu comu pêixi, nein kêijo, nein ôvu. Vô keré mais arrôs!",
+     "en": "Thanks, but I don't eat fish, cheese or egg. I'll have more rice!"
+    },
+    {
+     "speaker": "Mãe",
+     "pt": "Ah, é verdade, esqueci! Então pega peru e arroz. Quer mais alguma coisa?",
+     "heard": "Ah, é verdadji, iskeci! Entãu péga perú i arrôs. Kér mais auguma coisa?",
+     "en": "Ah, that's right, I forgot! Then have turkey and rice. Do you want anything else?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Não, mais nada, obrigado. Tá tudo uma delícia, a senhora cozinha muito bem!",
+     "heard": "Nãu, mais nada, obrigadu. Tá tudu uma delícia, a sinhôra cuzinha muintu bein!",
+     "en": "No, nothing else, thanks. Everything is delicious, you cook really well!"
+    },
+    {
+     "speaker": "Mãe",
+     "pt": "Que bom que cê gostou! E na Inglaterra, como é o Natal? Faz frio?",
+     "heard": "Ki bom ki cê gostô! I na Inglaterra, comu é u Natau? Fais frio?",
+     "en": "I'm glad you liked it! And in England, what's Christmas like? Is it cold?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Na Inglaterra faz muito frio no Natal. A gente come peru e batata, e depois fica no sofá vendo filme.",
+     "heard": "Na Inglaterra fais muintu frio nu Natau. A genchi comi perú i batata, i dipois fica nu sofá veno fíumi.",
+     "en": "In England it's very cold at Christmas. We eat turkey and potatoes, and afterwards we stay on the sofa watching films."
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "A Gabi e a mãe dela falam ao mesmo tempo.",
+     "heard": "A Gabi i a mãinh déla falam au mézmu tempu.",
+     "en": "Gabi and her mum talk at the same time."
+    },
+    {
+     "speaker": "Gabi",
+     "pt": "Mãe, deixa o George comer!",
+     "heard": "Mãinh, dêixa u George comê!",
+     "en": "Mum, let George eat!"
+    },
+    {
+     "speaker": "Mãe",
+     "pt": "Mas ele ainda não provou o pavê!",
+     "heard": "Mas éli aínda nãu provô u pavê!",
+     "en": "But he hasn't tried the pavê yet!"
+    },
+    {
+     "speaker": "George",
+     "pt": "Calma, as duas! Eu vou provar o pavê. Mas primeiro, um brinde: saúde! Obrigado por me receber, e feliz Natal!",
+     "heard": "Cauma, as duas! Eu vô prová u pavê. Mas primêru, um brindji: saúdji! Obrigadu pur mi recebê, i felis Natau!",
+     "en": "Calm down, both of you! I'll try the pavê. But first, a toast: cheers! Thank you for having me, and Happy Christmas!"
+    },
+    {
+     "speaker": "Mãe",
+     "pt": "Saúde, George! Que bom ter você aqui na nossa mesa!",
+     "heard": "Saúdji, George! Ki bom tê você akí na nóssa mêza!",
+     "en": "Cheers, George! How lovely to have you here at our table!"
+    }
+   ],
+   "chunks": [
+    {
+     "pt": "Ceia é o jantar de Natal.",
+     "heard": "Séia é u jantá dji Natau.",
+     "en": "Ceia is the Christmas dinner.",
+     "note": "lit: ceia is the dinner of Christmas"
+    },
+    {
+     "pt": "Obrigado, mas eu não como peixe. Vou querer mais arroz!",
+     "heard": "Obrigadu, mas eu nãu comu pêixi. Vô keré mais arrôs!",
+     "en": "Thanks, but I don't eat fish. I'll have more rice!",
+     "note": "lit: I-go to-want more rice"
+    },
+    {
+     "pt": "Tá tudo uma delícia!",
+     "heard": "Tá tudu uma delícia!",
+     "en": "Everything is delicious!",
+     "note": "lit: is all a delight"
+    },
+    {
+     "pt": "Na Inglaterra faz muito frio no Natal.",
+     "heard": "Na Inglaterra fais muintu frio nu Natau.",
+     "en": "In England it's very cold at Christmas.",
+     "note": "lit: in-the England makes much cold at-the Christmas"
+    },
+    {
+     "pt": "Saúde! Obrigado por me receber.",
+     "heard": "Saúdji! Obrigadu pur mi recebê.",
+     "en": "Cheers! Thank you for having me.",
+     "note": "lit: thanks for me to-receive"
+    }
+   ],
+   "speak": [
+    {
+     "speaker": "Mãe",
+     "q": "George, senta do meu lado! Cê já experimentou a farofa? Tá gostando?",
+     "q_en": "George, sit next to me! Have you tried the farofa? Are you enjoying it?",
+     "model": "Tá uma delícia! A senhora cozinha muito bem!",
+     "model_en": "It's delicious! You cook really well!"
+    },
+    {
+     "speaker": "Mãe",
+     "q": "Hoje tem peru, arroz, farofa, e esse bacalhau que é a minha especialidade, que eu faço com batata e azeite e todo mundo adora, então pega um pedaço, vai!",
+     "q_en": "Today there's turkey, rice, farofa, and this salt cod that's my speciality, which I make with potatoes and olive oil and everybody loves it, so take a piece, go on!",
+     "model": "Obrigado, mas eu não como peixe. Vou querer mais arroz!",
+     "model_en": "Thanks, but I don't eat fish. I'll have more rice!"
+    },
+    {
+     "speaker": "Mãe",
+     "q": "E na Inglaterra, como é o Natal? Faz frio? O que cês comem?",
+     "q_en": "And in England, what's Christmas like? Is it cold? What do you eat?",
+     "model": "Na Inglaterra faz muito frio no Natal. A gente come peru e batata.",
+     "model_en": "In England it's very cold at Christmas. We eat turkey and potatoes."
+    },
+    {
+     "speaker": "Mãe",
+     "q": "Vamos fazer um brinde? Quer dizer alguma coisa?",
+     "q_en": "Shall we make a toast? Do you want to say something?",
+     "model": "Saúde! Obrigado por me receber. Feliz Natal!",
+     "model_en": "Cheers! Thank you for having me. Happy Christmas!"
+    }
+   ],
+   "task": "Sit at the Christmas table out loud for 3 minutes: compliment the food, politely refuse the fish and ask for more rice, ask O que significa...? about one word, describe Christmas in England in three sentences, and finish with a toast of at least three sentences. Then run the scene in Treino."
+  },
+  {
+   "ep": 35,
+   "title": "Perguntas pessoais",
+   "intro": "Friday morning at Seu Zé's bakery: everyone is curious about George's job, girlfriend and plans, and the questions come fast. Your goal: answer personal questions politely with a bit of humour, and slow people down when they pile questions on.",
+   "lines": [
+    {
+     "speaker": "Narrador",
+     "pt": "Sexta de manhã. O George passa na padaria do Seu Zé, e hoje todo mundo tá curioso.",
+     "heard": "Sesta dji manhã. U George passa na padaria du Séu Zé, i ôji tôdu mundu tá curiôzu.",
+     "en": "Friday morning. George drops by Seu Zé's bakery, and today everybody is curious."
+    },
+    {
+     "speaker": "Seu Zé",
+     "pt": "Bom dia, George! O que vai ser hoje?",
+     "heard": "Bom djia, George! U ki vai sê ôji?",
+     "en": "Good morning, George! What'll it be today?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Bom dia, Seu Zé! Me vê um café com leite, por favor.",
+     "heard": "Bom djia, Séu Zé! Mi vê um café cum lêitchi, pur favô.",
+     "en": "Good morning, Seu Zé! Can I get a coffee with milk, please."
+    },
+    {
+     "speaker": "Seu Zé",
+     "pt": "Saindo! E me conta, cê trabalha com o quê lá em Londres? Ganha bem?",
+     "heard": "Saíndu! I mi conta, cê trabalha cum u kê lá ein Londris? Ganha bein?",
+     "en": "Coming right up! And tell me, what do you do in London? Do you earn well?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Trabalho com câmbio. Dá pra viver, mas não dá pra comprar a padaria!",
+     "heard": "Trabalhu cum câmbju. Dá pra viví, mas nãu dá pra comprá a padaria!",
+     "en": "I work in FX. I can live on it, but I can't buy the bakery!"
+    },
+    {
+     "speaker": "Estranho",
+     "pt": "Câmbio, que chique! E cê é casado? Porque aqui na padaria a gente quer saber tudo, e cê tem namorada, e ela é brasileira, e quando cês vão casar, hein?",
+     "heard": "Câmbju, ki chíqui! I cê é casadu? Purki akí na padaria a genchi kér sabê tudu, i cê tein namorada, i éla é brasilêira, i kuandu cêis vãu casá, ein?",
+     "en": "FX, how posh! And are you married? Because here at the bakery we want to know everything, and do you have a girlfriend, and is she Brazilian, and when are you two getting married, eh?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Como se diz \"nosy\" em português? Todo mundo aqui quer saber tudo!",
+     "heard": "Comu si djiz \"nôuzi\" ein portuguêis? Tôdu mundu akí kér sabê tudu!",
+     "en": "How do you say \"nosy\" in Portuguese? Everyone here wants to know everything!"
+    },
+    {
+     "speaker": "Seu Zé",
+     "pt": "Curioso! A gente é curioso mesmo, né? Me conta, cê tem irmão?",
+     "heard": "Curiôzu! A genchi é curiôzu mézmu, né? Mi conta, cê tein irmãu?",
+     "en": "Curious! We really are curious, aren't we? Tell me, have you got a brother?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Uma pergunta de cada vez! Tenho namorada, mas não sou casado. Um dia, quem sabe! E tenho um irmão e duas irmãs.",
+     "heard": "Uma pergunta dji cada vêis! Tenhu namorada, mas nãu sô casadu. Um djia, kein sabi! I tenhu um irmãu i duas irmãs.",
+     "en": "One question at a time! I have a girlfriend, but I'm not married. One day, who knows! And I have one brother and two sisters."
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "O Seu Zé e o cliente perguntam ao mesmo tempo.",
+     "heard": "U Séu Zé i u cliente perguntam au mézmu tempu.",
+     "en": "Seu Zé and the customer ask at the same time."
+    },
+    {
+     "speaker": "Seu Zé",
+     "pt": "Cê fala português tão bem! Cê estudou onde?",
+     "heard": "Cê fala portuguêis tão bein! Cê istudô ondji?",
+     "en": "You speak Portuguese so well! Where did you study?"
+    },
+    {
+     "speaker": "Estranho",
+     "pt": "E cê vai ficar quanto tempo aqui no Brasil?",
+     "heard": "I cê vai fiká kuantu tempu akí nu Brazíu?",
+     "en": "And how long are you staying here in Brazil?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Calma, os dois! Tô aprendendo há quatro meses, e é bem difícil, mas tô tentando. Vou ficar três semanas, depois vou pro Rio.",
+     "heard": "Cauma, us dois! Tô aprendeno á kuatru mêzis, i é bein djifíciu, mas tô tentano. Vô fiká trêis semanas, dipois vô pru Riu.",
+     "en": "Calm down, both of you! I've been learning for four months, and it's quite hard, but I'm trying. I'm staying three weeks, then I'm going to Rio."
+    },
+    {
+     "speaker": "Seu Zé",
+     "pt": "Então volta sempre! Seu café tá no balcão.",
+     "heard": "Entãu vôuta sempri! Séu café tá nu baucãu.",
+     "en": "Then come back any time! Your coffee's on the counter."
+    }
+   ],
+   "chunks": [
+    {
+     "pt": "Dá pra viver, mas não dá pra comprar a padaria!",
+     "heard": "Dá pra viví, mas nãu dá pra comprá a padaria!",
+     "en": "I can live on it, but I can't buy the bakery!",
+     "note": "lit: gives to live, but not gives to buy the bakery"
+    },
+    {
+     "pt": "Como se diz \"nosy\" em português?",
+     "heard": "Comu si djiz \"nôuzi\" ein portuguêis?",
+     "en": "How do you say \"nosy\" in Portuguese?",
+     "note": "lit: how oneself says nosy in Portuguese"
+    },
+    {
+     "pt": "Uma pergunta de cada vez!",
+     "heard": "Uma pergunta dji cada vêis!",
+     "en": "One question at a time!",
+     "note": "lit: one question of each time"
+    },
+    {
+     "pt": "Tenho namorada, mas não sou casado.",
+     "heard": "Tenhu namorada, mas nãu sô casadu.",
+     "en": "I have a girlfriend, but I'm not married.",
+     "note": "lit: I-have girlfriend, but not I-am married"
+    },
+    {
+     "pt": "Um dia, quem sabe!",
+     "heard": "Um djia, kein sabi!",
+     "en": "One day, who knows!",
+     "note": "lit: one day, who knows"
+    }
+   ],
+   "speak": [
+    {
+     "speaker": "Seu Zé",
+     "q": "Bom dia, George! O que vai ser hoje?",
+     "q_en": "Good morning, George! What'll it be today?",
+     "model": "Bom dia, Seu Zé! Me vê um café com leite, por favor.",
+     "model_en": "Good morning, Seu Zé! Can I get a coffee with milk, please."
+    },
+    {
+     "speaker": "Seu Zé",
+     "q": "Cê trabalha com o quê lá em Londres? Ganha bem?",
+     "q_en": "What do you do in London? Do you earn well?",
+     "model": "Trabalho com câmbio. Dá pra viver, mas não dá pra comprar a padaria!",
+     "model_en": "I work in FX. I can live on it, but I can't buy the bakery!"
+    },
+    {
+     "speaker": "Estranho",
+     "q": "E cê é casado? Porque aqui a gente quer saber tudo, e cê tem namorada, e ela é brasileira, e quando cês vão casar, hein?",
+     "q_en": "And are you married? Because here we want to know everything, and do you have a girlfriend, and is she Brazilian, and when are you two getting married, eh?",
+     "model": "Uma pergunta de cada vez! Tenho namorada, mas não sou casado. Um dia, quem sabe!",
+     "model_en": "One question at a time! I have a girlfriend, but I'm not married. One day, who knows!"
+    },
+    {
+     "speaker": "Seu Zé",
+     "q": "Cê fala bem pra quem tá aprendendo! É difícil? Cê tem família na Inglaterra?",
+     "q_en": "You speak well for someone who's learning! Is it hard? Have you got family in England?",
+     "model": "É bem difícil, mas tô tentando. Tenho um irmão e duas irmãs.",
+     "model_en": "It's quite hard, but I'm trying. I have one brother and two sisters."
+    }
+   ],
+   "task": "Be at Seu Zé's bakery for 3 minutes: order a coffee with Me vê..., then answer five nosy questions out loud in full sentences: your job, your girlfriend, marriage, your family and your plans. Use Um dia, quem sabe! once and ask Como se diz...? for one word. Then run the scene in Treino."
+  },
+  {
+   "ep": 36,
+   "title": "Futebol e F1",
+   "intro": "Sunday afternoon in a bar in Pinheiros: a Corinthians fan teases George about Tottenham, then the Formula 1 race starts and the banter gets louder. Your goal: defend your team with humour, give opinions and comparisons, and stop two people shouting over each other.",
+   "lines": [
+    {
+     "speaker": "Narrador",
+     "pt": "Domingo à tarde, num bar em Pinheiros. Passa o jogo do Corinthians, e depois tem corrida de Fórmula 1.",
+     "heard": "Domingu à tardji, num bá ein Pinhêirus. Passa u jôgu du Corintians, i dipois tein corrida dji Fórmula Um.",
+     "en": "Sunday afternoon, in a bar in Pinheiros. The Corinthians match is on, and afterwards there's a Formula 1 race."
+    },
+    {
+     "speaker": "Garçom",
+     "pt": "Boa tarde! Mesa pra quantas pessoas?",
+     "heard": "Boa tardji! Mêza pra kuantas pessôas?",
+     "en": "Good afternoon! Table for how many people?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Mesa pra três, por favor. Me vê uma porção de batata frita também, por favor.",
+     "heard": "Mêza pra trêis, pur favô. Mi vê uma porssãu dji batata frita tambein, pur favô.",
+     "en": "A table for three, please. Can I get a portion of chips too, please."
+    },
+    {
+     "speaker": "Estranho",
+     "pt": "Cê torce pro Tottenham, né? Então cê sofre mais que corintiano, porque o Spurs perde muito e nunca ganha nada, e ainda vem pro Brasil falar de futebol, meu, cê tem coragem, tô zoando!",
+     "heard": "Cê torci pru Tótenam, né? Entãu cê sofri mais ki corintiânu, purki u Spârs pérdji muintu i nunca ganha nada, i aínda vein pru Brasiu falá dji futebôu, méu, cê tein corájin, tô zoanu!",
+     "en": "You support Tottenham, right? Then you suffer more than a Corinthians fan, because Spurs lose a lot and never win anything, and you still come to Brazil to talk about football, mate, you've got nerve, I'm joking!"
+    },
+    {
+     "speaker": "George",
+     "pt": "O que significa \"zoar\"? Mas olha: o Spurs perde muito, mas ganhou a Liga Europa!",
+     "heard": "U ki significa \"zuá\"? Mas ólha: u Spârs pérdji muintu, mas ganhô a Liga Eurôpa!",
+     "en": "What does \"zoar\" mean? But look: Spurs lose a lot, but they won the Europa League!"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Zoar é brincar, tirar sarro! Vou no balcão. Cê quer uma cerveja?",
+     "heard": "Zuá é brincá, tirá sarru! Vô nu baucãu. Cê kér uma servêja?",
+     "en": "Zoar is joking, teasing! I'm going to the counter. Do you want a beer?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Quero, sim! Pega uma cerveja pra mim?",
+     "heard": "Kéru, sim! Péga uma servêja pra mim?",
+     "en": "Yes please! Can you grab me a beer?"
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "A Bia volta com as bebidas. Começa a corrida de Fórmula 1.",
+     "heard": "A Bia vôuta cum as bebidas. Começa a corrida dji Fórmula Um.",
+     "en": "Bia comes back with the drinks. The Formula 1 race begins."
+    },
+    {
+     "speaker": "Bia",
+     "pt": "E a Fórmula 1, George? Eu acho que o Senna foi o melhor piloto da história. Cê concorda?",
+     "heard": "I a Fórmula Um, George? Eu acho ki u Sena foi u melhó pilôtu da istória. Cê concorda?",
+     "en": "And Formula 1, George? I think Senna was the best driver in history. Do you agree?"
+    },
+    {
+     "speaker": "George",
+     "pt": "Concordo! Ele foi um ídolo. Mas prefiro a Fórmula 1 de hoje, porque os carros são mais rápidos.",
+     "heard": "Concordu! Éli foi um ídulu. Mas prefíru a Fórmula Um dji ôji, purki us carrus sãu mais rápidus.",
+     "en": "I agree! He was an idol. But I prefer Formula 1 today, because the cars are faster."
+    },
+    {
+     "speaker": "Narrador",
+     "pt": "O cara do Corinthians e a Bia gritam ao mesmo tempo.",
+     "heard": "U cara du Corintians i a Bia gritam au mézmu tempu.",
+     "en": "The Corinthians guy and Bia shout at the same time."
+    },
+    {
+     "speaker": "Estranho",
+     "pt": "O Corinthians é mais forte que o Spurs, tá na cara!",
+     "heard": "U Corintians é mais fortchi ki u Spârs, tá na cara!",
+     "en": "Corinthians are stronger than Spurs, it's obvious!"
+    },
+    {
+     "speaker": "Bia",
+     "pt": "Que nada! O Spurs tem o estádio mais bonito, eu vi na TV!",
+     "heard": "Ki nada! U Spârs tein u istádju mais bunitu, eu vi na têvê!",
+     "en": "No way! Spurs have the nicer stadium, I saw it on TV!"
+    },
+    {
+     "speaker": "George",
+     "pt": "Peraí, cês falam rápido demais! O Corinthians é grande, mas o Spurs é meu time, e a gente não perde sempre!",
+     "heard": "Peraí, cêis falam rápidu demais! U Corintians é grandji, mas u Spârs é méu tchimi, i a genchi nãu pérdji sempri!",
+     "en": "Hang on, you two talk too fast! Corinthians are big, but Spurs are my team, and we don't always lose!"
+    }
+   ],
+   "chunks": [
+    {
+     "pt": "Zoar é brincar, tirar sarro.",
+     "heard": "Zuá é brincá, tirá sarru.",
+     "en": "Zoar is joking, teasing.",
+     "note": "lit: to-tease is to-play, to-take mockery"
+    },
+    {
+     "pt": "Mesa pra três, por favor.",
+     "heard": "Mêza pra trêis, pur favô.",
+     "en": "A table for three, please.",
+     "note": "lit: table for three, please"
+    },
+    {
+     "pt": "Acho que o Senna foi o melhor piloto da história.",
+     "heard": "Acho ki u Sena foi u melhó pilôtu da istória.",
+     "en": "I think Senna was the best driver in history.",
+     "note": "lit: I-think that Senna was the best driver of-the history"
+    },
+    {
+     "pt": "O Corinthians é mais forte que o Spurs.",
+     "heard": "U Corintians é mais fortchi ki u Spârs.",
+     "en": "Corinthians are stronger than Spurs.",
+     "note": "mais...que = more...than; lit: more strong than"
+    },
+    {
+     "pt": "A gente não perde sempre!",
+     "heard": "A genchi nãu pérdji sempri!",
+     "en": "We don't always lose!",
+     "note": "lit: the people not lose always"
+    }
+   ],
+   "speak": [
+    {
+     "speaker": "Garçom",
+     "q": "Boa tarde! Mesa pra quantas pessoas? Vão querer comer alguma coisa?",
+     "q_en": "Good afternoon! Table for how many people? Will you want something to eat?",
+     "model": "Mesa pra três, por favor. Me vê uma porção de batata frita, por favor.",
+     "model_en": "A table for three, please. Can I get a portion of chips, please."
+    },
+    {
+     "speaker": "Estranho",
+     "q": "Cê torce pro Tottenham, né? Então cê sofre mais que corintiano, porque o Spurs perde muito e nunca ganha nada, meu, cê tem coragem, tô só zoando!",
+     "q_en": "You support Tottenham, right? Then you suffer more than a Corinthians fan, because Spurs lose a lot and never win anything, mate, you've got nerve, I'm just joking!",
+     "model": "O Spurs perde muito, mas ganhou a Liga Europa! A gente não perde sempre!",
+     "model_en": "Spurs lose a lot, but they won the Europa League! We don't always lose!"
+    },
+    {
+     "speaker": "Bia",
+     "q": "Vou no balcão. Cê quer uma cerveja? E o que cê acha do Senna?",
+     "q_en": "I'm going to the counter. Do you want a beer? And what do you think of Senna?",
+     "model": "Quero, sim! Pega uma cerveja pra mim? Acho que o Senna foi o melhor piloto da história.",
+     "model_en": "Yes please! Can you grab me a beer? I think Senna was the best driver in history."
+    },
+    {
+     "speaker": "Estranho",
+     "q": "O Corinthians é mais forte que o Spurs, tá na cara! Cê concorda?",
+     "q_en": "Corinthians are stronger than Spurs, it's obvious! Do you agree?",
+     "model": "Peraí, cê fala rápido demais! O Corinthians é grande, mas o Spurs é meu time.",
+     "model_en": "Hang on, you talk too fast! Corinthians are big, but Spurs are my team."
+    }
+   ],
+   "task": "Argue about football and F1 out loud for 3 minutes: ask for a table and chips with Me vê..., defend Spurs with humour and one comparison using mais...que, say who you think was the best F1 driver with acho que, and stop two people shouting with Peraí, cês falam rápido demais! Then run the scene in Treino."
+  }
+ ],
+ "drills": [
+  {
+   "en": "No, that's great, thanks.",
+   "pt": "Não, tá ótimo, obrigado."
+  },
+  {
+   "en": "Hi, Rafa! I'm George, I'm Gabi's friend.",
+   "pt": "Oi, Rafa! Eu sou o George, sou amigo da Gabi."
+  },
+  {
+   "en": "Can I get a coffee with milk, please?",
+   "pt": "Me vê um café com leite, por favor."
+  },
+  {
+   "en": "A table for two, please.",
+   "pt": "Mesa pra dois, por favor."
+  },
+  {
+   "en": "I worked all day.",
+   "pt": "Trabalhei o dia inteiro."
+  },
+  {
+   "en": "Today I'm off from the gym.",
+   "pt": "Hoje eu tô de folga da academia."
+  },
+  {
+   "en": "Spurs lose a lot.",
+   "pt": "O Spurs perde muito."
+  },
+  {
+   "en": "Gabi isn't very good at it.",
+   "pt": "A Gabi não é muito boa nisso."
+  },
+  {
+   "en": "Everyone gives three hints.",
+   "pt": "Cada um dá três dicas."
+  },
+  {
+   "en": "This person talks very fast.",
+   "pt": "Essa pessoa fala muito rápido."
+  },
+  {
+   "en": "Thanks, but I don't eat fish. I'll have more rice!",
+   "pt": "Obrigado, mas eu não como peixe. Vou querer mais arroz!"
+  },
+  {
+   "en": "Everything is delicious!",
+   "pt": "Tá tudo uma delícia!"
+  },
+  {
+   "en": "Cheers! Thank you for having me.",
+   "pt": "Saúde! Obrigado por me receber."
+  },
+  {
+   "en": "I can live on it, but I can't buy the bakery!",
+   "pt": "Dá pra viver, mas não dá pra comprar a padaria!"
+  },
+  {
+   "en": "One question at a time!",
+   "pt": "Uma pergunta de cada vez!"
+  },
+  {
+   "en": "I have a girlfriend, but I'm not married.",
+   "pt": "Tenho namorada, mas não sou casado."
+  },
+  {
+   "en": "One day, who knows!",
+   "pt": "Um dia, quem sabe!"
+  },
+  {
+   "en": "Zoar is joking, teasing.",
+   "pt": "Zoar é brincar, tirar sarro."
+  },
+  {
+   "en": "I think Senna was the best driver in history.",
+   "pt": "Acho que o Senna foi o melhor piloto da história."
+  },
+  {
+   "en": "Corinthians are stronger than Spurs.",
+   "pt": "O Corinthians é mais forte que o Spurs."
+  },
+  {
+   "en": "You won't believe it!",
+   "pt": "Cê não vai acreditar!"
+  },
+  {
+   "en": "I'm going to spend Christmas in São Paulo.",
+   "pt": "Vou passar o Natal em São Paulo."
+  },
+  {
+   "en": "Excuse me, where's the metro?",
+   "pt": "Com licença, onde fica o metrô?"
+  },
+  {
+   "en": "I'll send you a message.",
+   "pt": "Eu te mando uma mensagem."
+  },
+  {
+   "en": "I think São Paulo is really cool.",
+   "pt": "Acho que São Paulo é mó legal."
+  },
+  {
+   "en": "What does \"de boa\" mean?",
+   "pt": "O que significa \"de boa\"?"
+  },
+  {
+   "en": "One at a time, please!",
+   "pt": "Uma de cada vez, por favor!"
+  },
+  {
+   "en": "Can you gift-wrap it?",
+   "pt": "Pode embrulhar pra presente?"
+  }
+ ],
+ "talk": [
+  {
+   "en": "Secret Santa: who you drew, the three hints you would give, what you would buy",
+   "pt": "George, cê já fez amigo secreto? Quem cê tirou, que dicas cê deu e que presente cê comprou?"
+  },
+  {
+   "en": "Christmas dinner: what you ate, how it differs from England, what you would say in a toast",
+   "pt": "Como foi a ceia de Natal pra cê? O que cê comeu, e como isso é diferente do Natal na Inglaterra?"
+  },
+  {
+   "en": "Football and F1: your team, your best driver, how Brazilians tease you about Spurs",
+   "pt": "George, me conta: pra qual time cê torce, quem foi o melhor piloto da Fórmula 1 e como o pessoal te zoa por causa do time?"
+  }
+ ]
+}
