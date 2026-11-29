@@ -164,11 +164,17 @@ def collect():
             clip(l.get("pt"), l.get("speaker", "rafa"))
         for b in x.get("before", []):
             card({"k": "chunk", "aula": n, "topic": "aula", "en": b.get("en"), "pt": b.get("pt"), "note": b.get("note")})
+        g = x.get("grammar") or {}
+        for ex in g.get("examples", []):
+            clip(ex.get("pt"), "george")
+        for pr in g.get("practice", []):
+            card({"k": "drill", "aula": n, "topic": "grammar", "en": pr.get("en"), "pt": pr.get("pt"), "note": g.get("title")})
         aulas.append({"id": x.get("id") or f"aula-{n:03d}", "n": n, "date": x.get("date", ""), "title": x.get("title", ""),
                       "level": x.get("level", ""), "topic": x.get("topic", ""), "intro": x.get("intro", ""),
                       "audio": aud[0].name if aud else "", "before": x.get("before", []),
                       "lines": [{k: l[k] for k in ("speaker", "pt", "en") if l.get(k)} for l in x.get("lines", [])],
-                      "sounds": x.get("sounds", []), "questions": x.get("questions", []), "retell": x.get("retell", "")})
+                      "sounds": x.get("sounds", []), "questions": x.get("questions", []), "retell": x.get("retell", ""),
+                      "fala": x.get("fala"), "scene": x.get("scene"), "grammar": x.get("grammar")})
     AULAS[:] = aulas
     if SITS.exists():
         for st in _load(SITS).get("situations", []):

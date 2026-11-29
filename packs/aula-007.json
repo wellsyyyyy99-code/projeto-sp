@@ -153,5 +153,52 @@
    "a": "A 30-month contract might get a lower price."
   }
  ],
- "retell": "Ask an agent about a flat, out loud: how many rooms, the rent, what's included, and try to negotiate."
+ "retell": "Ask an agent about a flat, out loud: how many rooms, the rent, what's included, and try to negotiate.",
+ "fala": {
+  "pt": "A casa dos seus sonhos",
+  "en": "Your ideal flat: where, how many rooms, what it has, how much"
+ },
+ "scene": {
+  "char": "vendedor",
+  "place": "visitando um apartamento",
+  "brief": "An estate agent shows George a flat. George asks about rooms, rent and costs, points out a problem and tries to negotiate.",
+  "goals": [
+   "Ask how many bedrooms there are",
+   "Ask the rent and what's included",
+   "Point out something you don't like (só que...)",
+   "Try to negotiate (dá pra...?) and say you'll think about it"
+  ]
+ },
+ "grammar": {
+  "title": "Dá pra... (can / is it possible)",
+  "rule": "'Dá pra + infinitive' is the everyday way to ask or say if something is possible: dá pra negociar?, não dá pra ir hoje. More natural than 'é possível' in speech.",
+  "examples": [
+   {
+    "pt": "Dá pra negociar o valor?",
+    "en": "Can we negotiate the price?"
+   },
+   {
+    "pt": "Não dá pra ir hoje.",
+    "en": "I can't make it today."
+   },
+   {
+    "pt": "Dá pra ir a pé daqui?",
+    "en": "Can you walk there from here?"
+   }
+  ],
+  "practice": [
+   {
+    "en": "Can I pay by card?",
+    "pt": "Dá pra pagar no cartão?"
+   },
+   {
+    "en": "I can't today.",
+    "pt": "Hoje não dá."
+   },
+   {
+    "en": "Is it possible to change the date?",
+    "pt": "Dá pra mudar a data?"
+   }
+  ]
+ }
 }

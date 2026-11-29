@@ -158,5 +158,52 @@
    "a": "Before Christmas."
   }
  ],
- "retell": "Explain your real job to a Brazilian colleague in 4–5 sentences: what you do, who you work with, and one thing you're working on this week."
+ "retell": "Explain your real job to a Brazilian colleague in 4–5 sentences: what you do, who you work with, and one thing you're working on this week.",
+ "fala": {
+  "pt": "O seu trabalho esta semana",
+  "en": "What you're working on this week, who with, and what's urgent"
+ },
+ "scene": {
+  "char": "Bia",
+  "place": "numa videochamada de trabalho",
+  "brief": "Bia from a São Paulo bank has a quick call with George about a project: a delay, booking a test, and a deadline.",
+  "goals": [
+   "Start the call and check she can hear you",
+   "Explain what you need from her team",
+   "Agree a time (mention the time difference)",
+   "Close the call politely"
+  ]
+ },
+ "grammar": {
+  "title": "Ficar de + verb (supposed to) / se + plans",
+  "rule": "'Ficar de + infinitive' = someone said they would do something: ele ficou de mandar (he was supposed to send). For simple conditions in speech: 'Se você mandar hoje, a gente testa amanhã.'",
+  "examples": [
+   {
+    "pt": "O TI ficou de mandar os dados.",
+    "en": "IT were supposed to send the details."
+   },
+   {
+    "pt": "Eu fiquei de ligar pra ela.",
+    "en": "I said I'd call her."
+   },
+   {
+    "pt": "Se der tempo, a gente faz hoje.",
+    "en": "If there's time, we'll do it today."
+   }
+  ],
+  "practice": [
+   {
+    "en": "She was supposed to call me.",
+    "pt": "Ela ficou de me ligar."
+   },
+   {
+    "en": "I said I'd send the email.",
+    "pt": "Eu fiquei de mandar o e-mail."
+   },
+   {
+    "en": "If there's time, I'll go to the gym.",
+    "pt": "Se der tempo, eu vou pra academia."
+   }
+  ]
+ }
 }

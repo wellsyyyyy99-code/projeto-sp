@@ -158,5 +158,52 @@
    "a": "Gym on Saturday, studied Portuguese at home on Sunday."
   }
  ],
- "retell": "Tell Rafa about YOUR weekend, in the past: No sábado eu... No domingo eu... Use 'a gente' at least once."
+ "retell": "Tell Rafa about YOUR weekend, in the past: No sábado eu... No domingo eu... Use 'a gente' at least once.",
+ "fala": {
+  "pt": "O seu último fim de semana",
+  "en": "Everything you did last weekend, Saturday then Sunday"
+ },
+ "scene": {
+  "char": "Rafa",
+  "place": "no trabalho, segunda de manhã",
+  "brief": "Rafa asks George about his weekend and keeps asking follow-up questions: who with, where, and was it good.",
+  "goals": [
+   "Say two things you did on Saturday (past tense)",
+   "Say what you did on Sunday",
+   "Ask Rafa about his weekend",
+   "React to his story (que sorte!, sério?)"
+  ]
+ },
+ "grammar": {
+  "title": "Talking about the past (-ei, -ou, fui, fiz)",
+  "rule": "Regular past: -AR verbs end in -ei for 'I' (trabalhei, joguei) and -ou for he/she/a gente (trabalhou). Two irregulars you need all the time: fui/foi (went / was) and fiz/fez (did/made).",
+  "examples": [
+   {
+    "pt": "No sábado eu joguei futebol.",
+    "en": "On Saturday I played football."
+   },
+   {
+    "pt": "A gente foi no estádio.",
+    "en": "We went to the stadium."
+   },
+   {
+    "pt": "O que você fez no domingo?",
+    "en": "What did you do on Sunday?"
+   }
+  ],
+  "practice": [
+   {
+    "en": "I worked all day.",
+    "pt": "Eu trabalhei o dia inteiro."
+   },
+   {
+    "en": "We went to a barbecue.",
+    "pt": "A gente foi num churrasco."
+   },
+   {
+    "en": "What did you do yesterday?",
+    "pt": "O que você fez ontem?"
+   }
+  ]
+ }
 }

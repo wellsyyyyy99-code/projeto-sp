@@ -158,5 +158,52 @@
    "a": "A fruit salad, and she'll help with the turkey."
   }
  ],
- "retell": "Imagine you're at the table: thank Gabi's mum for the dinner and say what you liked most, out loud, in 3–4 sentences."
+ "retell": "Imagine you're at the table: thank Gabi's mum for the dinner and say what you liked most, out loud, in 3–4 sentences.",
+ "fala": {
+  "pt": "O Natal na sua família",
+  "en": "How your family does Christmas: who comes, what you eat, what you do"
+ },
+ "scene": {
+  "char": "Mãe",
+  "place": "na cozinha da casa da Gabi",
+  "brief": "Gabi's mum is planning Christmas Eve dinner and asks George for help and opinions: what he eats, what the English eat at Christmas, what he can bring.",
+  "goals": [
+   "Say what you don't eat, politely",
+   "Describe one English Christmas tradition",
+   "Offer to help with something (eu posso...)",
+   "Say what you're going to do on the 24th (vou + verb)"
+  ]
+ },
+ "grammar": {
+  "title": "The easy future: vou + verb",
+  "rule": "To talk about plans, use IR in the present + infinitive: eu vou fazer, a gente vai viajar, vai ser ótimo. It's how Brazilians normally talk about the future in speech.",
+  "examples": [
+   {
+    "pt": "Vai ser aqui em casa.",
+    "en": "It's going to be here at home."
+   },
+   {
+    "pt": "Eu vou levar uma sobremesa.",
+    "en": "I'm going to bring a dessert."
+   },
+   {
+    "pt": "A gente vai passar o Natal juntos.",
+    "en": "We're going to spend Christmas together."
+   }
+  ],
+  "practice": [
+   {
+    "en": "I'm going to help with the turkey.",
+    "pt": "Eu vou ajudar com o peru."
+   },
+   {
+    "en": "It's going to be great.",
+    "pt": "Vai ser ótimo."
+   },
+   {
+    "en": "We're going to travel in January.",
+    "pt": "A gente vai viajar em janeiro."
+   }
+  ]
+ }
 }

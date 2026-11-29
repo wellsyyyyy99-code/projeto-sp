@@ -163,5 +163,52 @@
    "a": "The mortadella sandwich at the Mercadão."
   }
  ],
- "retell": "Be the passenger: tell the driver where you're from, what you think of São Paulo, and ask for one tip. Out loud, 4–5 sentences."
+ "retell": "Be the passenger: tell the driver where you're from, what you think of São Paulo, and ask for one tip. Out loud, 4–5 sentences.",
+ "fala": {
+  "pt": "A sua cidade",
+  "en": "Where you're from: the weather, the traffic, what to see and eat there"
+ },
+ "scene": {
+  "char": "motorista",
+  "place": "num Uber em São Paulo",
+  "brief": "A chatty Uber driver asks George where he's from, what he thinks of São Paulo, and gives tips. Traffic and rain come up.",
+  "goals": [
+   "Say where you're going and ask to be dropped off",
+   "Say where you're from and compare the weather",
+   "Give your opinion of São Paulo",
+   "Ask for and react to a tip (já ouvi falar, vale a pena?)"
+  ]
+ },
+ "grammar": {
+  "title": "Já... ? / Ainda não",
+  "rule": "'Já' + past asks or says if something has ever happened: você já foi no Rio? Answer 'Já, já fui' (yes) or 'Ainda não' (not yet). 'Já' at the start of a statement = already: já comi.",
+  "examples": [
+   {
+    "pt": "Você já foi no Mercadão?",
+    "en": "Have you been to the Mercadão?"
+   },
+   {
+    "pt": "Já, fui duas vezes.",
+    "en": "Yes, I've been twice."
+   },
+   {
+    "pt": "Ainda não, mas quero ir.",
+    "en": "Not yet, but I want to go."
+   }
+  ],
+  "practice": [
+   {
+    "en": "Have you ever been to Rio?",
+    "pt": "Você já foi pro Rio?"
+   },
+   {
+    "en": "Not yet.",
+    "pt": "Ainda não."
+   },
+   {
+    "en": "I've already eaten.",
+    "pt": "Eu já comi."
+   }
+  ]
+ }
 }

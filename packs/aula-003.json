@@ -163,5 +163,52 @@
    "a": "A photo ID, and arrive 15 minutes early."
   }
  ],
- "retell": "Phone the clinic yourself, out loud: book an appointment for a different problem (e.g. dor nas costas) and ask how much it costs."
+ "retell": "Phone the clinic yourself, out loud: book an appointment for a different problem (e.g. dor nas costas) and ask how much it costs.",
+ "fala": {
+  "pt": "A última vez que você ficou doente",
+  "en": "The last time you were ill: what you had, what you did, how long it lasted"
+ },
+ "scene": {
+  "char": "atendente",
+  "place": "ao telefone com uma clínica",
+  "brief": "George phones a clinic. The receptionist asks what's wrong, offers times, takes his name and explains what to bring.",
+  "goals": [
+   "Say you'd like to book an appointment (eu queria...)",
+   "Describe a symptom with 'tô com' and say since when",
+   "Choose a time",
+   "Ask how much it costs"
+  ]
+ },
+ "grammar": {
+  "title": "Polite requests: eu queria... / tô com...",
+  "rule": "'Eu queria' (I wanted) is the polite 'I'd like': eu queria marcar, eu queria um café. For symptoms and states use TÔ COM + noun: tô com dor de cabeça, tô com febre, tô com fome. Since when: 'faz + time + que'.",
+  "examples": [
+   {
+    "pt": "Eu queria marcar uma consulta.",
+    "en": "I'd like to book an appointment."
+   },
+   {
+    "pt": "Tô com dor nas costas.",
+    "en": "My back hurts."
+   },
+   {
+    "pt": "Faz dois dias que eu tô com febre.",
+    "en": "I've had a fever for two days."
+   }
+  ],
+  "practice": [
+   {
+    "en": "I'd like a table for two.",
+    "pt": "Eu queria uma mesa pra dois."
+   },
+   {
+    "en": "I've got a headache.",
+    "pt": "Tô com dor de cabeça."
+   },
+   {
+    "en": "I've been ill for three days.",
+    "pt": "Faz três dias que eu tô doente."
+   }
+  ]
+ }
 }

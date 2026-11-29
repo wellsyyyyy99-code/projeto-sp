@@ -142,6 +142,16 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 .hint{font-size:20px;font-weight:600;letter-spacing:.04em;color:var(--blue);background:rgba(31,79,191,.08);border-radius:12px;padding:8px 12px}
 .pill.brand{background:var(--brand);color:var(--surface)} .pill.blue{background:var(--blue);color:#fff}
 nav.tabs button[aria-current="page"]{color:var(--brand)}
+.today{display:flex;flex-direction:column;gap:10px;border:2px solid var(--brand)}
+.today.done{border-color:var(--line)}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:9px 12px;text-align:left;width:100%}
+.step .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--soft);flex:none}
+.step.ok .dot{background:var(--good);color:var(--surface)} .step.ok{opacity:.75}
+.step.cur{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,207,46,.5)}
+details.more{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+details.more summary{font-weight:700;cursor:pointer}
+a.btn{color:inherit}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.meter i{transition:none}}
 </style>
 </head>
@@ -368,7 +378,7 @@ function focusCards(){
 }
 function buildQueue(){
   var t=today(),dn=dayNum(),foc={};focusCards().forEach(function(c){foc[c.id]=1;});
-  var avail=S.cards.filter(function(c){return !hidden(c)&&c.pt&&c.en&&(!c.ep||c.ep<dn||(c.ep===dn&&epDone(dn)))&&(!c.aula||aulaDone(c.aula));}); /* today's episode cards unlock once it's listened to */
+  var avail=S.cards.filter(function(c){return !hidden(c)&&c.pt&&c.en&&(!c.ep||c.ep<dn||(c.ep===dn&&epDone(dn)))&&aulaCardOpen(c);}); /* today's episode cards unlock once it's listened to */
   var due=avail.filter(function(c){var st=S.srs[c.id];return st&&st.n>0&&st.d<=t;});
   due.sort(function(a,b){var x=S.srs[a.id],y=S.srs[b.id];return (foc[b.id]||0)-(foc[a.id]||0)||(y.l||0)-(x.l||0)||(x.d<y.d?-1:x.d>y.d?1:0);});
   var fresh=avail.filter(function(c){var st=S.srs[c.id];return !st||!st.n;});
@@ -377,7 +387,7 @@ function buildQueue(){
   var mist=fresh.filter(function(c){return isMistake(c)&&!(c.added===t&&(S.srs[c.id]||{}).d>t);}),rest=fresh.filter(function(c){return !isMistake(c);});
   var sit=todaySit(),must={};if(sit)(sit.must||[]).forEach(function(m){must[norm(m.pt)]=1;});
   rest.sort(function(a,b){return (must[norm(b.pt)]||0)-(must[norm(a.pt)]||0)||rank(a)-rank(b);});
-  function rank(c){return c.topic==='sobre-mim'?-1:c.k==='core'?0:c.k==='speak'?1:c.k==='chunk'?2:3;}
+  function rank(c){var au=aulaNow();return au&&c.aula===au.n?-3:c.aula?-2:c.topic==='sobre-mim'?-1:c.k==='core'?0:c.k==='speak'?1:c.k==='chunk'?2:3;}
   return due.slice(0,60).concat(mist.slice(0,12),rest.slice(0,room)).slice(0,70);
 }
 function dueCount(){return buildQueue().length;}
@@ -683,7 +693,7 @@ function drillEnd(){
   var M=S.mode;M.done=true;if(M.seen){var x=theDay();x.r1=1;S.days[x.date]=x;save('days/'+x.date,x);}$('#mright').textContent='';
   var more=buildQueue().length;
   setBody('<div class="eyebrow">Drills done</div><div class="big num">'+M.right+' / '+M.seen+'</div><p class="muted">right first time'+(M.extra?', plus '+M.extra+' sentence-building and shadowing':'')+'. The ones you missed come back soon.</p>');
-  setFoot('<button class="btn pri wide" data-a="next">Done</button>'+(more?'<button class="btn wide" data-a="drillmore">Keep going: '+Math.min(15,more)+' more</button>':''));
+  setFoot('<button class="btn pri wide" data-a="next">'+(S.chain==='today'?'Continue':'Done')+'</button>'+(more?'<button class="btn wide" data-a="drillmore">Keep going: '+Math.min(15,more)+' more</button>':''));
 }
 
 /* ---------- round 2: conversa ---------- */
@@ -890,7 +900,8 @@ var lastAct=Date.now(),tAcc={};
 function epPlaying(){try{return !!epPlayer.src&&!epPlayer.paused&&!epPlayer.ended;}catch(e){return false;}}
 function bucket(){var M=S.mode;if(!M)return null;var k=M.k;
   if(k==='drill')return 'tDr';
-  if(k==='fala')return 'tSp';
+  if(k==='fala'||k==='conv')return 'tSp';
+  if(k==='loop')return 'tLi';
   if(k==='aula')return epPlaying()?'tLi':(S.mode.tab==='reconta'?'tSp':'tRe');
   if(k==='shadowpl')return 'tLi';
   if(k==='chat'||k==='rafa'||k==='diario'||k==='exam'||k==='vlog')return 'tSp';
@@ -991,7 +1002,7 @@ function rafaPrompt(msg,turns,said,foc){
   'Then coach him. JSON only:\n{"pt":"Rafa\'s reply","en":"English translation of the reply","ok":"his whole message as a Paulistano would say it","fixes":[up to 3 of {"said":"the wrong part as he said it","ok":"the whole sentence corrected","en":"its meaning","why":"the rule in 12 English words or fewer","type":"grammar|vocab|pronunciation"}],"used":[numbers of training phrases he used correctly]}\nIf his message was already natural, fixes is [] and ok repeats it.';
 }
 function makeRafaPrompt(foc){
-  return 'Write Rafa\'s morning WhatsApp voice-note text to George. Rafa is his friend from São Paulo, a Corinthians fan who teases him about Tottenham. '+ME+' Level: '+level()+'. Today is day '+dayNum()+' of 44 before George flies to São Paulo on 17 December; today\'s episode is "'+titleFor(dayNum())+'".\n'+
+  return 'Write Rafa\'s morning WhatsApp voice-note text to George. Rafa is his friend from São Paulo, a Corinthians fan who teases him about Tottenham. '+ME+' Level: '+level()+'. '+(aulaNow()?'This week George is studying a lesson called "'+aulaNow().title+'". Use two of these phrases naturally: '+lessonPhrases().map(function(b){return b.pt;}).join(' | ')+'.':'')+'\n'+
   '3 to 5 short sentences in spoken São Paulo Portuguese, then ONE question for George to answer out loud. Make the question one whose natural answer uses one of these phrases (do not say so): '+foc.map(function(c){return c.pt;}).join(' | ')+'. No invented facts about George. Never mention Gabi or her mum practising with him.\n'+
   'JSON only: {"lines":[{"pt":"one sentence","en":"translation"}],"q":{"pt":"the question","en":"translation"}}';
 }
@@ -1055,6 +1066,7 @@ function startDiario(){
   var t=today(),p=diarioPrompt(),n=S.notes[t+'-diario'];
   S.mode={k:'diario',p:p,t0:Date.now()};
   var h='<div class="eyebrow">Tonight\'s prompt</div><div class="row"><button class="play" data-a="say" data-t="'+esc(p.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="prompt grow">'+esc(p.pt)+'</div></div><div class="small muted">'+esc(p.en)+'</div><p class="small muted">Three sentences about your real day, in the past tense (fui, foi, trabalhei, comi…). Then write them in your notepad too.</p>';
+  var lp=lessonPhrases().slice(0,4);if(lp.length)h+='<div><div class="eyebrow" style="margin-bottom:6px">Try to use one from this lesson</div><div class="chips">'+lp.map(function(b){return '<span class="chip">'+esc(b.pt)+'</span>';}).join('')+'</div></div>';
   if(n&&n.ok)h+=diarioResult(n);
   openMode('Diário',h,'<div class="row" style="gap:8px;align-items:stretch"><textarea id="ans" rows="5" lang="pt-BR" placeholder="Hoje eu…"></textarea>'+micHtml()+'</div><button class="btn pri wide" data-a="diariosend">'+(n&&n.ok?'Send another':'Send')+'</button><div class="tiny muted">'+esc(micTip())+'</div>');
   dictBox=$('#ans');dictDone=null;focusAns();
@@ -1117,12 +1129,12 @@ function logVoice(r,s,t){
     if(pass){if(st.pass&&r.twist)st.pass2=st.pass2||t;else st.pass=st.pass||t;}
     S.sitState[s.id]=st;save('me/sits',{s:S.sitState});}
   var fx=(r.fixes||[]).filter(function(f){return f&&f.ok&&realFix(f.said,f.ok);});fx.forEach(function(f){addMistake(f,'voice:'+(s?s.id:'chat'));});saveSrs();
-  var m=clamp(+r.mins||8,1,90),secs=Math.round(m*60*0.6),o={speakSecs:secs,tSp:m*60};if(s){o.chats=1;}
+  var m=clamp(+r.mins||8,1,90),secs=Math.round(m*60*0.6),o={speakSecs:secs,tSp:m*60};if(s||r.aula){o.chats=1;}
   if(r.kind==='exam')o.exam=1;
-  bumpOn(t,o);if(s&&t===today())theDay().r2=1;
+  bumpOn(t,o);if((s||r.aula)&&t===today())theDay().r2=1;
   var id=t+'-v'+Date.now().toString(36);
-  if(s)S.sessions.push({date:t,score:score});
-  save('sessions/'+id,{date:t,ts:Date.now(),kind:s?'voice':'voicechat',sit:s?s.id:'',char:s?s.char:(r.char||'Rafa'),twist:r.twist?'voice-mode twist':'',mins:m,speakSecs:secs,turns:0,score:score,pass:pass,goalsDone:gd,goalsAll:ga,fixes:fx,used:[],words:r.words||[],better:[],summary:r.summary||'',log:[],synced:false});
+  if(s||r.aula)S.sessions.push({date:t,score:score});
+  save('sessions/'+id,{date:t,ts:Date.now(),kind:s?'voice':r.aula?'aula':'voicechat',sit:s?s.id:(r.aula?'aula-'+r.aula:''),char:s?s.char:(r.char||'Rafa'),twist:r.twist?'voice-mode twist':'',mins:m,speakSecs:secs,turns:0,score:score,pass:pass,goalsDone:gd,goalsAll:ga,fixes:fx,used:[],words:r.words||[],better:[],summary:r.summary||'',log:[],synced:false});
   return {score:score,pass:pass,gd:gd,ga:ga,fx:fx,secs:secs};
 }
 function importVoice(){
@@ -1292,7 +1304,7 @@ var TOPICS=[
  {pt:'O Natal e o Réveillon',en:'How you spend Christmas and New Year, and this year\'s plans',help:['No Natal a gente…','Esse ano eu vou…','O que eu mais gosto é…']}
 ];
 var FALA_T=[120,90,60];
-function topicToday(){var n=diffDays('2026-11-01',today());return TOPICS[((n%TOPICS.length)+TOPICS.length)%TOPICS.length];}
+function topicToday(){var a=S.ready&&aulaNow();if(a&&a.fala)return {pt:a.fala.pt,en:a.fala.en,help:(a.before||[]).slice(0,4).map(function(b){return b.pt;})};var n=diffDays('2026-11-01',today());return TOPICS[((n%TOPICS.length)+TOPICS.length)%TOPICS.length];}
 function beep(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=beep.ac||(beep.ac=new A()),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=0.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.35);}catch(e){}try{navigator.vibrate&&navigator.vibrate(300);}catch(e){}}
 function startFala(){
   var tp=topicToday();S.mode={k:'fala',tp:tp,r:0,left:FALA_T[0],run:false};
@@ -1303,7 +1315,7 @@ function drawFala(){
   var dots=FALA_T.map(function(s,i){return '<span class="pill '+(i<M.r?'good':i===M.r?'warn':'off')+'">'+(i+1)+' · '+(s>=60?(s/60)+' min':s+' s')+'</span>';}).join(' ');
   if(M.r>=FALA_T.length){
     setBody('<div class="eyebrow">Done: same talk, three times, faster each go</div><div class="prompt">'+esc(tp.pt)+'</div><p class="muted">The third go is usually the most fluent: the words you needed are already warmed up. Want corrections? Dictate or type what you said in round 3 (keyboard mic is fine), and you\'ll get up to 3 fixes. They become drills.</p><div id="fres"></div>');
-    setFoot(answerFoot('falacheck',''));return;
+    setFoot(answerFoot('falacheck','')+'<button class="btn wide" data-a="next">'+(S.chain==='today'?'Skip corrections, continue':'Skip corrections')+'</button>');return;
   }
   setBody('<div class="eyebrow">Talk about</div><div class="prompt">'+esc(tp.pt)+'</div><div class="small muted">'+esc(tp.en)+'</div><div class="chips">'+tp.help.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div><div class="chips" style="margin-top:4px">'+dots+'</div>'+
     '<div class="timer" id="ftime" aria-live="off">'+fmtT(M.left)+'</div>'+
@@ -1330,7 +1342,7 @@ function falaCheck(){
     fx.forEach(function(f){addMistake({said:f.said,ok:f.ok,en:f.en,why:f.why,type:'grammar'},'fala');});if(fx.length)saveSrs();
     var h='<div class="eyebrow">Corrections</div>'+(fx.length?fx.map(function(f){return '<div class="fix" style="align-self:stretch;max-width:none"><s>'+esc(f.said)+'</s> → <b>'+esc(f.ok)+'</b><br><span class="muted">'+esc(f.why||'')+'</span></div>';}).join(''):'<p>Nothing big to fix. Boa!</p>')+
       (r&&r.better?'<div class="eyebrow" style="margin-top:8px">How a Paulistano would say it</div><div class="row"><button class="play" data-a="say" data-t="'+esc(r.better)+'" aria-label="Play">'+ICON.play+'</button><div class="grow">'+esc(r.better)+'</div></div><p class="small muted">Read it aloud once. The fixes come back as drills.</p>':'');
-    $('#fres').innerHTML=h;setFoot('<button class="btn pri wide" data-a="close">Done</button>');
+    $('#fres').innerHTML=h;setFoot('<button class="btn pri wide" data-a="next">'+(S.chain==='today'?'Continue':'Done')+'</button>');
   },function(){toast('Couldn\'t check that just now.');setFoot(answerFoot('falacheck',''));});
 }
 
@@ -1338,7 +1350,8 @@ function falaCheck(){
 function shadowLines(){
   var t=today(),q=buildQueue().filter(function(c){return c.pt&&S.clips[fnv(c.pt)]&&c.mode!=='open';});
   var known=seeded(S.cards.filter(function(c){return !hidden(c)&&c.pt&&S.clips[fnv(c.pt)]&&(S.srs[c.id]||{}).n>0&&c.mode!=='open';}),t+'p');
-  var seen={},out=[];q.concat(known).forEach(function(c){if(!seen[c.id]&&out.length<25){seen[c.id]=1;out.push(c);}});
+  var au=aulaNow(),al=au?au.lines.filter(function(l){return S.clips[fnv(l.pt)];}).slice(0,12).map(function(l,i){return {id:'al'+au.n+'-'+i,pt:l.pt,en:l.en,who:l.speaker};}):[];
+  var seen={},out=[];al.concat(q,known).forEach(function(c){if(!seen[c.id]&&out.length<25){seen[c.id]=1;out.push(c);}});
   return out;
 }
 function startShadow(){
@@ -1356,7 +1369,7 @@ function shadowLoop(){
   var M=S.mode;if(!M||M.k!=='shadowpl'||!M.play)return;var c=M.lines[M.i],tok=M.tok=(M.tok||0)+1,t0=Date.now();
   function live(){return S.mode===M&&M.play&&M.tok===tok;}
   function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
-  say(c.pt,0.95).then(function(){if(!live())throw 0;var len=Date.now()-t0;return wait(clamp(len*1.15,1500,7000));})
+  say(c.pt,0.95,c.who||'').then(function(){if(!live())throw 0;var len=Date.now()-t0;return wait(clamp(len*1.15,1500,7000));})
    .then(function(){if(!live())throw 0;lastAct=Date.now();return say(c.pt,0.95);})
    .then(function(){if(!live())throw 0;return wait(900);})
    .then(function(){if(!live())throw 0;M.n++;if(M.i+1>=M.lines.length){M.play=false;var x=theDay();x.shadow=(x.shadow||0)+M.n;S.days[x.date]=x;save('days/'+x.date,x);M.n=0;drawShadow();toast('Playlist done ✓');return;}M.i++;drawShadow();shadowLoop();})
@@ -1389,37 +1402,6 @@ function scoreBars(){
   var last=s[s.length-1],prev=s[s.length-2];
   return '<div class="row" style="align-items:flex-end;gap:14px"><div><div class="big num">'+last.t+'<span class="muted" style="font-size:22px">/25</span></div><div class="small muted">'+(prev?(last.t>prev.t?'▲ ':last.t<prev.t?'▼ ':'= ')+(last.t-prev.t>0?'+':'')+(last.t-prev.t)+' on last week':'first score')+'</div></div><div class="bars grow" style="height:64px">'+s.map(function(x){return '<div class="b'+(x===last?' hit':'')+'" style="height:'+Math.max(4,x.t/25*100)+'%" title="'+esc(x.d)+': '+x.t+'"></div>';}).join('')+'</div></div>';
 }
-function viewHoje(){
-  var d=theDay(),m=studyMin(today()),goal=S.cfg.studyMin||60,sit=todaySit(),L=S.ready?myLevel():null;
-  var isSun=new Date(today()+'T12:00:00').getDay()===0,ex=S.exams[today()],exDone=ex&&ex.result,hr=new Date().getHours();
-  var note=S.plan&&S.plan.date===today()&&S.plan.note,dl=daysLeft();
-  var greet=hr<12&&hr>=CUTOVER_H?'Bom dia':hr<18&&hr>=12?'Boa tarde':'Boa noite';
-  var h='<section class="hero"><div class="row" style="align-items:flex-start"><div class="grow"><div class="hello">'+greet+', George</div><h1 class="disp">Treino</h1></div>'+(L?'<div class="lvl"><span>Nível</span><b>'+esc(L.name)+'</b></div>':'')+'</div>';
-  if(L)h+='<div class="hl small">'+(L.next?'Next: <b>'+esc(L.next.n)+'</b> · '+L.own+' / '+L.next.own+' phrases owned · Sunday score '+(L.ex?L.ex.toFixed(0):'–')+' / '+L.next.ex+' needed':'Top level')+'</div><div class="meter" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(L.p*100)+'"><i style="width:'+Math.round(L.p*100)+'%"></i></div>';
-  h+='<div class="row hstats"><div><b class="num">'+m+'</b><span>/ '+goal+' min today</span></div><div><b class="num">'+streak()+'</b><span>day streak</span></div>'+(dl>0?'<div><b class="num">'+dl+'</b><span>days to SP</span></div>':'')+'</div></section>';
-  if(note)h+='<p class="note"><span class="eyebrow">Coach</span><br>'+esc(note)+'</p>';
-  if(!S.ready)return h+'<p class="muted"><span class="spin"></span> Loading today…</p>';
-  var q=mixQueue(),rm=rafaMsg(),rn=S.notes[today()+'-rafa'],rDone=!!(rn&&rn.turns&&rn.turns.length),tp=topicToday(),dn2=S.notes[today()+'-diario'];
-  var drillDone=!!d.r1,chatDone=(d.r2||d.chats>0),falaDone=(d.fala||0)>0,realDone=(d.real||0)>0||(d.shadow||0)>=10;
-  h+='<div class="sec"><h2>🎧 Ouvir</h2><span class="tiny muted">train · gym · walking</span></div>';
-  h+=blk({a:'rafa',ic:'☀️',c:'y',t:'Rafa\'s voice note',s:rm?esc((rm.q&&rm.q.pt)||rm.lines[0].pt):'Arrives at 05:40'+(S.ai?' · tap to get one now':''),done:rDone,min:'5 min'});
-  h+=blk({a:'shadow',ic:'🔁',c:'b',t:'Shadowing playlist',s:'Hands-free: hear it, say it, say it along. '+Math.min(25,shadowLines().length)+' lines',done:(d.shadow||0)>=10,min:'10 min'});
-  var au=aulaNow();if(au){var ag=aulaStage(au.n);h+=blk({a:'aula',attr:' data-n="'+au.n+'"',ic:'🎓',c:'g',t:'Aula '+au.n+' · '+esc(au.title),s:(ag>=3?'All done ✓ New lessons arrive on Sunday':esc(AST[Math.min(ag,2)].lab))+' · transcript, phrases, how it sounds',done:ag>=3||(d.aula||0)>0,min:'15 min'});}
-  h+=blk({a:'tab',attr:' data-v="eps"',ic:'🇧🇷',c:'b',t:'Real Brazilian audio',s:(d.real?d.real+' min logged today · ':'Optional · ')+'podcasts and YouTube picked for '+(L?L.name:'your level'),done:(d.real||0)>=20});
-  h+='<div class="sec"><h2>🗣️ Falar</h2><span class="tiny muted">at home · out loud</span></div>';
-  h+=blk({a:'drill',ic:'⚡',c:'y',t:'Drills',s:drillDone?(d.drillOk||0)+' / '+(d.drills||0)+' right · tap for more':q.length+' items: recall, build your own sentences, shadow',done:drillDone,min:'10 min'});
-  h+=blk({a:'fala',ic:'⏱️',c:'g',t:'Fala livre · '+esc(tp.pt),s:'Talk 2 min, then again in 1½, then 1. Builds fluency fast',done:falaDone,min:'6 min'});
-  h+='<section class="card conv'+(chatDone?' done':'')+'"><div class="row"><span class="ic b">💬</span><div class="grow"><b>Conversa in Claude voice mode</b>'+(chatDone?' <span class="pill good">✓</span>':'')+'<div class="small muted">'+(sit?esc(sit.title)+' with '+esc(sit.char):'')+(chatDone&&bestScore(today())>=0?' · best '+bestScore(today())+'/10':'')+'</div></div></div>'+
-    '<div class="say">"Bora praticar, Treino '+(sit?sit.n:1)+'"</div><div class="row" style="gap:8px"><button class="btn grow" data-a="copyphrase" data-t="Bora praticar, Treino '+(sit?sit.n:1)+'">Copy phrase</button><a class="btn pri grow" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open Claude</a></div><div class="tiny muted">Start voice mode, say the phrase, say <b>fim</b> to finish. It logs here. Or <button class="link tiny" data-a="chat" data-id="'+(sit?sit.id:'')+'">type it here instead</button>.</div></section>';
-  h+=blk({a:'diario',ic:'🌙',c:'b',t:'Diário',s:esc(diarioPrompt().pt),done:!!dn2,min:'5 min',attr:(hr>=18||hr<CUTOVER_H)&&!dn2?' style="border-color:var(--accent)"':''});
-  h+='<div class="sec"><h2>📈 Semana</h2><span class="tiny muted">Sunday speaking score</span></div><section class="card">'+scoreBars()+(isSun||exDone?'<button class="btn '+(exDone?'':'pri ')+'wide" data-a="exam" style="margin-top:10px">'+(exDone?'Redo the exam':'Take this week\'s exam')+'</button><div class="tiny muted" style="margin-top:6px">Or in voice mode say <b>"Exame de domingo"</b>.</div>':'')+'</section>';
-  var lb=S.bonus[S.bonus.length-1];if(isSun&&lb)h+=blk({a:'bonus',attr:' data-id="'+esc(lb.id)+'"',ic:'⭐',c:'y',t:'Bonus audio',s:esc(lb.title),done:!!d.bonus});
-  var foc=focusCards();if(foc.length)h+='<section><div class="eyebrow" style="margin-bottom:6px">Your mistakes in focus</div><div class="chips">'+foc.map(function(c){return '<span class="chip">'+esc(c.pt)+'</span>';}).join('')+'</div></section>';
-  h+='<button class="link" data-a="guide" style="align-self:flex-start">How it works, and why</button>';
-  if(('speechSynthesis' in window)&&!S.tts&&!hasGoodVoice())h+='<p class="note small"><span class="eyebrow">Better live voices</span><br>On iPhone: Settings → Accessibility → Spoken Content → Voices → Portuguese (Brazil), then download an Enhanced or Premium voice.</p>';
-  return h+syncLine();
-}
-
 /* ---------- Ouvir tab ---------- */
 function viewOuvir(){
   var L=S.ready?myLevel():{name:'',i:0},d=theDay();
@@ -1435,8 +1417,8 @@ function viewOuvir(){
 }
 
 /* ---------- Aulas: one dense listening lesson, worked through over about three days ---------- */
-var AST=[{k:'s1',lab:'Day 1 · Get the gist',tabs:['antes','ouvir','perguntas']},{k:'s2',lab:'Day 2 · Every word',tabs:['texto','soa','ouvir']},{k:'s3',lab:'Day 3 · Make it yours',tabs:['ouvir','reconta']}];
-var ATAB={antes:'Phrases',ouvir:'Listen',perguntas:'Questions',texto:'Transcript',soa:'How it sounds',reconta:'Retell'};
+var AST=[{k:'s1',lab:'Day 1 · Get the gist',tabs:['antes','ouvir','perguntas']},{k:'s2',lab:'Day 2 · Every word',tabs:['texto','gramatica','soa','ouvir']},{k:'s3',lab:'Day 3 · Make it yours',tabs:['ouvir','reconta']}];
+var ATAB={gramatica:'Grammar',antes:'Phrases',ouvir:'Listen',perguntas:'Questions',texto:'Transcript',soa:'How it sounds',reconta:'Retell'};
 function aulaSt(n){var a=(S.prefs.aulas||{})[n];return a&&typeof a==='object'?a:{};}
 function aulaStage(n){var st=aulaSt(n);return st.s3?3:st.s2?2:st.s1?1:0;}
 function aulaDone(n){return aulaStage(n)>=3;}
@@ -1466,6 +1448,10 @@ function drawAula(){
   }else if(T==='texto'){
     h+='<div class="row" style="gap:8px"><span class="eyebrow grow">Tap ▶ to hear a line · shadow the ones you like</span><button class="btn'+(M.pt?' pri':'')+'" data-a="aulatog" data-v="pt" style="padding:6px 12px">PT</button><button class="btn'+(M.en?' pri':'')+'" data-a="aulatog" data-v="en" style="padding:6px 12px">EN</button></div>'+
       '<div style="display:flex;flex-direction:column;gap:8px">'+a.lines.map(function(l){return '<div class="row" style="align-items:flex-start;gap:10px"><button class="play" data-a="say" data-w="'+esc(l.speaker)+'" data-t="'+esc(l.pt)+'" aria-label="Play this line">'+ICON.play+'</button><div class="grow"><div class="eyebrow">'+esc(l.speaker)+'</div>'+(M.pt?'<div>'+esc(l.pt)+'</div>':'')+(M.en?'<div class="small muted">'+esc(l.en)+'</div>':'')+'</div></div>';}).join('')+'</div>';
+  }else if(T==='gramatica'){
+    var g=a.grammar||{};
+    h+=g.title?'<div class="prompt">'+esc(g.title)+'</div><p>'+esc(g.rule)+'</p><div class="eyebrow">Examples</div>'+(g.examples||[]).map(function(x){return '<div class="row"><button class="play" data-a="say" data-t="'+esc(x.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="grow"><b>'+esc(x.pt)+'</b><br><span class="small muted">'+esc(x.en)+'</span></div></div>';}).join('')+
+      '<div class="eyebrow" style="margin-top:6px">Your turn · say it out loud, then check</div>'+(g.practice||[]).map(function(x,i){return '<div class="card"><b>'+esc(x.en)+'</b><div style="margin-top:6px">'+(M.shown['g'+i]?'<span class="row" style="gap:8px"><button class="play" data-a="say" data-t="'+esc(x.pt)+'" aria-label="Play">'+ICON.play+'</button><span class="pt">'+esc(x.pt)+'</span></span>':'<button class="link" data-a="aulaq" data-i="g'+i+'">Check</button>')+'</div></div>';}).join('')+'<p class="small muted">These come back in your drills from tomorrow.</p>':'<p class="muted">No grammar point in this lesson.</p>';
   }else if(T==='soa'){
     h+='<p class="muted">Why it\'s hard to catch at full speed: what\'s written vs what you actually hear.</p>'+a.sounds.map(function(x){return '<div class="card"><div class="row" style="gap:10px;flex-wrap:wrap"><span class="chip">'+esc(x.written)+'</span><span>→</span><b style="color:var(--blue);font-size:18px">'+esc(x.said)+'</b></div><div class="small muted" style="margin-top:6px">'+esc(x.tip)+'</div></div>';}).join('');
   }else if(T==='reconta'){
@@ -1479,8 +1465,8 @@ function drawAula(){
 function aulaFinish(){
   var M=S.mode,a=M.a,cur=AST[M.stage];S.prefs.aulas=S.prefs.aulas||{};var st=Object.assign({},aulaSt(a.n));st[cur.k]=today();S.prefs.aulas[a.n]=st;save('me/prefs',S.prefs);
   var x=theDay();x.aula=(x.aula||0)+1;S.days[x.date]=x;save('days/'+x.date,x);
-  toast(M.stage===2?'Lesson done ✓ Its phrases join your drills.':cur.lab.split(' · ')[0]+' done ✓ Come back tomorrow for the next stage.');
-  drawAula();
+  toast(M.stage===2?'Lesson done ✓ Its phrases join your drills.':cur.lab.split(' · ')[0]+' done ✓ Next stage tomorrow.');
+  drawAula();if(S.chain==='today')setFoot('<button class="btn pri wide" data-a="next">Continue: '+esc((nextStep()||{lab:'done'}).lab)+'</button>');
 }
 function aulaRetell(){
   var M=S.mode,a=M.a,said=($('#ans')&&$('#ans').value||'').trim();if(!said){toast('Dictate or type what you said first.');return;}
@@ -1499,20 +1485,125 @@ function aulasHtml(){
   return L.map(function(a){var g=aulaStage(a.n);return blk({a:'aula',attr:' data-n="'+a.n+'"',ic:g>=3?'✅':'🎓',c:'g',t:'Aula '+a.n+' · '+esc(a.title),s:esc(a.level+' · '+a.topic)+' · '+(g>=3?'done':g?'stage '+(g+1)+' of 3 next':'3 short stages over 3 days'),done:g>=3});}).join('');
 }
 
+/* ================= v3: one lesson drives the day ================= */
+function lessonPhrases(n){var a=n?aulaById(n):aulaNow();return a?(a.before||[]):[];}
+function aulaCardOpen(c){if(!c.aula)return true;var g=aulaStage(c.aula);return c.topic==='grammar'?g>=2:g>=1;}
+
+/* role-play in Claude voice mode, built from the lesson's scene */
+function rolePrompt(a){
+  var sc=a.scene||{},L=S.ready?myLevel():{name:'A2'};
+  return 'Treino role-play · Aula '+a.n+': '+a.title+'.\n'+
+  'You are '+(sc.char||'a local')+', '+(sc.place||'in São Paulo')+'. '+(sc.brief||'')+'\n'+
+  'Speak only spoken São Paulo Portuguese (tô, tá, cê, pra, a gente, né) at level '+L.name+': short turns, one question at a time, never English. I am George, an English learner. Wait for me to answer.\n'+
+  'Make me do these, one at a time:\n'+(sc.goals||[]).map(function(g,i){return (i+1)+'. '+g;}).join('\n')+'\n'+
+  'Use these phrases yourself so I hear them again: '+(a.before||[]).map(function(b){return b.pt;}).join(' | ')+'\n'+
+  'If my message looks cut off, reply only "Uhum... continua!". If I say "pera", reply only "Fica à vontade".\n'+
+  'When I say "fim": stop the role-play. In English, tell me what went well, then up to 5 fixes as ✗ what I said → ✓ the natural version, a score out of 10, and how many of the '+(sc.goals||[]).length+' goals I did. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), aula: '+a.n+', mins, score, goalsDone, goalsAll: '+(sc.goals||[]).length+', fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the whole result as a block starting 📋 TREINO LOG instead.\n'+
+  'Start now: greet me in character.';
+}
+function startConv(){
+  var a=aulaNow(),sit=todaySit(),d=theDay();S.mode={k:'conv'};
+  var h='';
+  if(a&&a.scene){h+='<div class="eyebrow">Today\'s role-play · from Aula '+a.n+'</div><div class="prompt">'+esc(a.scene.char)+' · '+esc(a.scene.place)+'</div><p class="muted">'+esc(a.scene.brief)+'</p><div class="goals">'+(a.scene.goals||[]).map(function(g){return '<span>☐ '+esc(g)+'</span>';}).join('')+'</div>'+
+    '<ol class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px"><li>Tap <b>Copy role-play</b>.</li><li>Open Claude, start a <b>new chat</b>, paste it and send.</li><li>Tap the <b>voice mode</b> button and talk. Say <b>fim</b> to finish: it logs here.</li></ol>';}
+  h+='<p class="small muted">Prefer a São Paulo situation? In voice mode say <b>"Bora praticar, Treino '+(sit?sit.n:1)+'"</b> ('+(sit?esc(sit.title):'')+').</p>';
+  openMode('Conversa','<div style="display:flex;flex-direction:column;gap:12px">'+h+'</div>',
+    (a&&a.scene?'<button class="btn pri wide" data-a="copyrole" data-n="'+a.n+'" style="min-height:56px">Copy role-play</button>':'')+'<a class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open Claude</a>'+
+    '<button class="btn wide" data-a="convdone">'+((d.chats||0)>0?'Done ✓':'I\'ve done it')+'</button>');
+}
+
+/* listening loop: the current lesson, then older ones again on a spaced schedule */
+function loopList(){
+  var L=(S.aulas||[]).filter(function(a){return a.audio;}),cur=aulaNow(),out=[],t=today();
+  if(cur&&cur.audio)out.push(cur);
+  L.filter(function(a){var st=aulaSt(a.n);return a!==cur&&st.s1;}).map(function(a){var st=aulaSt(a.n),dd=diffDays(st.s3||st.s2||st.s1,t);return {a:a,w:[1,3,7,14,30].reduce(function(m,x){return Math.min(m,Math.abs(dd-x));},99)};})
+   .sort(function(x,y){return x.w-y.w;}).slice(0,3).forEach(function(x){out.push(x.a);});
+  if(out.length<2)L.filter(function(a){return out.indexOf(a)<0&&a.n<(cur?cur.n:99);}).slice(-2).forEach(function(a){out.push(a);});
+  return out;
+}
+function startLoop(){
+  var list=loopList();if(!list.length){toast('No lesson audio yet.');return;}
+  S.mode={k:'loop',list:list,i:0};openMode('Listening loop','','');drawLoop();loadLoop(true);
+}
+function drawLoop(){
+  var M=S.mode;
+  setBody('<p class="muted">Today\'s lesson first, then older ones again. Hearing the same audio on spaced days is how it sinks in. Screen can stay on in your pocket.</p><div class="card" id="epaudio"><p class="small muted"><span class="spin"></span> Loading…</p></div>'+
+    M.list.map(function(a,i){return '<button class="blk'+(i===M.i?'':' done')+'" data-a="loopgo" data-i="'+i+'"><span class="ic '+(i===M.i?'g':'b')+'">'+(i===M.i?'▶':'🎧')+'</span><span class="grow"><b>Aula '+a.n+' · '+esc(a.title)+'</b><br><span class="small muted">'+(i===0&&a===aulaNow()?'current lesson':'replay')+'</span></span></button>';}).join(''));
+  setFoot('<button class="btn wide" data-a="loopnext">Next track</button>');
+  if(epPlayer.src)drawPlayer();
+}
+function loadLoop(play){
+  var M=S.mode,a=M.list[M.i];
+  fetch('aula/'+a.audio).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+    if(S.mode!==M)return;if(epUrl)URL.revokeObjectURL(epUrl);epUrl=URL.createObjectURL(b);epPlayer.src=epUrl;epPlayer.playbackRate=S.prefs.epRate||1;drawLoop();
+    if(play){stopAudio();var p=epPlayer.play();if(p&&p.catch)p.catch(function(){});}
+  }).catch(function(){toast('Couldn\'t load that one.');});
+}
+epPlayer.addEventListener('ended',function(){var M=S.mode;if(M&&M.k==='loop'&&M.i+1<M.list.length){M.i++;loadLoop(true);}else if(M&&M.k==='loop'){var x=theDay();x.loop=(x.loop||0)+1;S.days[x.date]=x;save('days/'+x.date,x);toast('Loop done ✓');}});
+
+/* the guided day */
+var STEPS=[{k:'aula',lab:'Lesson stage',min:15},{k:'drill',lab:'Drills',min:10},{k:'fala',lab:'Fala livre',min:6},{k:'conv',lab:'Conversa',min:10}];
+function stepDone(k,d){d=d||theDay();return k==='aula'?(d.aula||0)>0||(aulaNow()&&aulaDone(aulaNow().n)&&!aulaNow().next):k==='drill'?!!d.r1:k==='fala'?(d.fala||0)>0:(d.chats||0)>0;}
+function nextStep(){var d=theDay();for(var i=0;i<STEPS.length;i++)if(!stepDone(STEPS[i].k,d))return STEPS[i];return null;}
+function runStep(s){if(!s){S.chain=false;closeMode();toast('Today\'s session is done ✓ Boa!');return;}
+  if(s.k==='aula'){var a=aulaNow();if(a)return startAula(a.n);}
+  if(s.k==='drill')return startDrill();if(s.k==='fala')return startFala();return startConv();}
+function viewHoje(){
+  var d=theDay(),m=studyMin(today()),goal=S.cfg.studyMin||60,L=S.ready?myLevel():null,hr=new Date().getHours();
+  var isSun=new Date(today()+'T12:00:00').getDay()===0,ex=S.exams[today()],exDone=ex&&ex.result;
+  var note=S.plan&&S.plan.date===today()&&S.plan.note,dl=daysLeft();
+  var greet=hr<12&&hr>=CUTOVER_H?'Bom dia':hr<18&&hr>=12?'Boa tarde':'Boa noite';
+  var h='<section class="hero"><div class="row" style="align-items:flex-start"><div class="grow"><div class="hello">'+greet+', George</div><h1 class="disp">Treino</h1></div>'+(L?'<div class="lvl"><span>Nível</span><b>'+esc(L.name)+'</b></div>':'')+'</div>';
+  if(L)h+='<div class="hl small">'+(L.next?'Next: <b>'+esc(L.next.n)+'</b> · '+L.own+' / '+L.next.own+' phrases owned · Sunday score '+(L.ex?L.ex.toFixed(0):'–')+' / '+L.next.ex+' needed':'Top level')+'</div><div class="meter" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(L.p*100)+'"><i style="width:'+Math.round(L.p*100)+'%"></i></div>';
+  h+='<div class="row hstats"><div><b class="num">'+m+'</b><span>/ '+goal+' min today</span></div><div><b class="num">'+streak()+'</b><span>day streak</span></div>'+(dl>0?'<div><b class="num">'+dl+'</b><span>days to SP</span></div>':'')+'</div></section>';
+  if(note)h+='<p class="note"><span class="eyebrow">Coach</span><br>'+esc(note)+'</p>';
+  if(!S.ready)return h+'<p class="muted"><span class="spin"></span> Loading today…</p>';
+  var a=aulaNow(),ns=nextStep(),allDone=!ns,started=STEPS.some(function(s){return stepDone(s.k,d);});
+  h+='<section class="card today'+(allDone?' done':'')+'"><div class="row" style="align-items:baseline"><h2 class="disp grow" style="font-size:26px">Hoje</h2><span class="tiny muted">at home · out loud · ~40 min</span></div>'+
+    (a?'<div class="small muted">Built around <b>Aula '+a.n+' · '+esc(a.title)+'</b>'+(aulaDone(a.n)?'':' · '+esc(AST[Math.min(aulaStage(a.n),2)].lab))+'</div>':'')+
+    '<div class="steps">'+STEPS.map(function(s,i){var ok=stepDone(s.k,d);return '<button class="step'+(ok?' ok':'')+(ns&&ns.k===s.k?' cur':'')+'" data-a="step" data-k="'+s.k+'"><span class="dot">'+(ok?'✓':i+1)+'</span><span class="grow">'+esc(s.k==='aula'&&a?'Aula '+a.n+' · '+(aulaDone(a.n)?'replay':AST[Math.min(aulaStage(a.n),2)].lab.split(' · ')[1]):s.lab)+'</span><span class="tiny muted">'+s.min+' min</span></button>';}).join('')+'</div>'+
+    (allDone?'<div class="verdict right" style="text-align:center">Session done ✓</div>':'<button class="btn pri wide" data-a="today" style="min-height:58px;font-size:19px">'+(started?'Continue':'Start today')+'</button>')+'</section>';
+  var rm=rafaMsg(),rn=S.notes[today()+'-rafa'],rDone=!!(rn&&rn.turns&&rn.turns.length),dn2=S.notes[today()+'-diario'];
+  h+='<div class="sec"><h2>🎧 On the move</h2><span class="tiny muted">train · gym · walking</span></div>';
+  h+=blk({a:'rafa',ic:'☀️',c:'y',t:'Rafa\'s voice note',s:rm?esc((rm.q&&rm.q.pt)||rm.lines[0].pt):'Arrives at 05:40'+(S.ai?' · tap to get one now':''),done:rDone,min:'5 min'});
+  h+=blk({a:'loop',ic:'🔁',c:'g',t:'Listening loop',s:'Today\'s lesson, then older ones again. Hands-free',done:(d.loop||0)>0||(d.tLi||0)>=1800,min:'20+ min'});
+  h+='<div class="sec"><h2>🌙 Tonight</h2></div>';
+  h+=blk({a:'diario',ic:'🌙',c:'b',t:'Diário',s:esc(diarioPrompt().pt),done:!!dn2,min:'5 min',attr:(hr>=18||hr<CUTOVER_H)&&!dn2?' style="border-color:var(--accent)"':''});
+  h+='<div class="sec"><h2>📈 Semana</h2><span class="tiny muted">Sunday speaking score</span></div><section class="card">'+scoreBars()+(isSun||exDone?'<button class="btn '+(exDone?'':'pri ')+'wide" data-a="exam" style="margin-top:10px">'+(exDone?'Redo the exam':'Take this week\'s exam')+'</button><div class="tiny muted" style="margin-top:6px">Or in voice mode say <b>"Exame de domingo"</b>.</div>':'')+'</section>';
+  var foc=focusCards(),lb=S.bonus[S.bonus.length-1];
+  h+='<details class="more"><summary>More practice</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">'+
+    blk({a:'shadow',ic:'🗣️',c:'b',t:'Shadowing playlist',s:'Today\'s lesson lines, then your drills, hands-free',done:(d.shadow||0)>=10})+
+    blk({a:'tab',attr:' data-v="eps"',ic:'🇧🇷',c:'y',t:'Real Brazilian audio',s:(d.real?d.real+' min logged today':'Podcasts and YouTube for your level'),done:(d.real||0)>=20})+
+    (isSun&&lb?blk({a:'bonus',attr:' data-id="'+esc(lb.id)+'"',ic:'⭐',c:'y',t:'Bonus audio',s:esc(lb.title),done:!!d.bonus}):'')+
+    (foc.length?'<div><div class="eyebrow" style="margin-bottom:6px">Your mistakes in focus</div><div class="chips">'+foc.map(function(c){return '<span class="chip">'+esc(c.pt)+'</span>';}).join('')+'</div></div>':'')+
+    '<button class="link" data-a="guide" style="align-self:flex-start">How it works, and why</button></div></details>';
+  if(('speechSynthesis' in window)&&!S.tts&&!hasGoodVoice())h+='<p class="note small"><span class="eyebrow">Better live voices</span><br>On iPhone: Settings → Accessibility → Spoken Content → Voices → Portuguese (Brazil), then download an Enhanced or Premium voice.</p>';
+  return h+syncLine();
+}
+
 /* ---------- actions ---------- */
 function next(){
   var M=S.mode||{},k=M.k;
+  if(S.chain==='today'){$('#mode').hidden=true;$('#mode').innerHTML='';flushTime();stopAudio();if(epUrl){try{epPlayer.removeAttribute('src');epPlayer.load();}catch(e){}URL.revokeObjectURL(epUrl);epUrl=null;}S.mode=null;return runStep(nextStep());}
   $('#mode').hidden=true;$('#mode').innerHTML='';S.mode=null;stopAudio();
   if(S.chain&&k==='drill'){var s=todaySit();if(s&&S.ai)return sitSheet(s.id);k='chat';}
   if(S.chain&&(k==='chat'||k==='sheet'))return startListen();
   S.chain=false;render();
 }
 var A={
+  today:function(){S.chain='today';runStep(nextStep());},
+  step:function(d){S.chain='today';runStep(STEPS.filter(function(s){return s.k===d.k;})[0]);},
+  loop:function(){S.chain=false;startLoop();},
+  loopnext:function(){var M=S.mode;if(M.i+1<M.list.length){M.i++;loadLoop(true);}else toast('That was the last one.');},
+  loopgo:function(d){var M=S.mode;M.i=+d.i;loadLoop(true);},
+  conv:function(){S.chain=false;startConv();},
+  copyrole:function(d){var a=aulaById(d.n),t=rolePrompt(a);try{navigator.clipboard.writeText(t).then(function(){toast('Copied. Paste it into a new Claude chat, then tap voice mode.');},function(){toast('Couldn\'t copy. Long-press to select instead.');});}catch(e){toast('Couldn\'t copy here.');}},
+  convdone:function(){var x=theDay();if(!(x.chats>0)){x.chats=1;x.r2=1;S.days[x.date]=x;save('days/'+x.date,x);}next();},
   aula:function(d){S.chain=false;startAula(d.n);},
   aulatab:function(d){S.mode.tab=d.v;drawAula();},
   aulastage:function(d){var M=S.mode,i=+d.v,st=aulaSt(M.a.n);if(i>0&&!st[AST[i-1].k]){toast('Finish '+AST[i-1].lab.split(' · ')[0]+' first.');return;}M.stage=i;M.tab=AST[i].tabs[0];drawAula();},
   aulatog:function(d){S.mode[d.v]=!S.mode[d.v];drawAula();},
-  aulaq:function(d){S.mode.shown[+d.i]=1;drawAula();},
+  aulaq:function(d){S.mode.shown[/^g/.test(d.i)?d.i:+d.i]=1;drawAula();},
   aulafin:function(){aulaFinish();},
   aularetell:function(){aulaRetell();},
   mixnext:function(){mixNext();},

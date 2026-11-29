@@ -163,5 +163,52 @@
    "a": "By debit card (tapping it)."
   }
  ],
- "retell": "Retell the scene as George, in the past: Hoje de manhã eu fui na padaria... Say what you ordered, what you talked about and how you paid."
+ "retell": "Retell the scene as George, in the past: Hoje de manhã eu fui na padaria... Say what you ordered, what you talked about and how you paid.",
+ "fala": {
+  "pt": "As suas manhãs",
+  "en": "Your morning routine before work: what you eat, where you go, how you get there"
+ },
+ "scene": {
+  "char": "Seu Zé",
+  "place": "a padaria de bairro, de manhã",
+  "brief": "George comes in before work. Seu Zé chats while serving: asks what he wants, about his job and his weekend, then the bill.",
+  "goals": [
+   "Order a drink and something to eat with 'me vê'",
+   "Say you're in a hurry or late",
+   "Answer what you do for work",
+   "Ask how much it is and pay by card"
+  ]
+ },
+ "grammar": {
+  "title": "Ser vs estar (tô / tá)",
+  "rule": "Use SER for what something IS (job, nationality, character): sou inglês, sou gerente. Use ESTAR for how something is RIGHT NOW (mood, being late, busy): tô atrasado, tá puxado. In speech, estou → tô and está → tá.",
+  "examples": [
+   {
+    "pt": "Sou inglês, mas tô morando no Brasil.",
+    "en": "I'm English, but I'm living in Brazil."
+   },
+   {
+    "pt": "Hoje eu tô cansado.",
+    "en": "Today I'm tired."
+   },
+   {
+    "pt": "O café tá quente.",
+    "en": "The coffee is hot."
+   }
+  ],
+  "practice": [
+   {
+    "en": "I'm late today.",
+    "pt": "Hoje eu tô atrasado."
+   },
+   {
+    "en": "I'm English.",
+    "pt": "Eu sou inglês."
+   },
+   {
+    "en": "Work is tough this week.",
+    "pt": "O trabalho tá puxado essa semana."
+   }
+  ]
+ }
 }

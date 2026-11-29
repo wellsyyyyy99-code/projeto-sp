@@ -116,6 +116,12 @@ audio before George sees them: rewrite `packs/treino-cards.json` as `{"about": �
 (indent 1, UTF-8; leave out cards George removed), and commit it together with `packs/treino-daily.json` in step 1, so one build records
 everything and the publish sync at the end brings it to the app.
 
+## One lesson drives the day (since 29 Nov 2026)
+The current lesson is the lowest-numbered `packs/aula-NNN.json` that `me/prefs.aulas[n].s3` does not mark done.
+Build Rafa's note on it: same topic or a follow-up to its story, using 2–3 of its `before` phrases naturally,
+and a question whose natural answer reuses one of them (or one of his Focus now mistakes). Make the Diário prompt
+invite one of those phrases too. Set `sit` as usual; the app's own Conversa role-play comes from the lesson.
+
 ## 6. Set today's plan
 
 `db_write` `sys/plan` with `set` (pass `ifVersion` if it exists):
