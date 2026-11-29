@@ -358,7 +358,12 @@ function examPrompt(items){
 }
 
 /* ---------- cards ---------- */
-function hidden(c){var st=S.srs[c.id];return (st&&st.s==='removed')||(c.k==='mistake'&&c.said&&c.said.charAt(0)!=='('&&!realFix(c.said,c.pt));}
+function retiredSet(){
+  if(S.retired)return S.retired;var R={},cz=S.curate||{};(cz.drop||[]).forEach(function(id){R[id]=1;});
+  (cz.dup||[]).forEach(function(g){var best=g.slice().sort(function(a,b){var x=S.srs[a]||{},y=S.srs[b]||{};return ((y.ok||[]).length-(x.ok||[]).length)||((y.n||0)-(x.n||0));})[0];g.forEach(function(id){if(id!==best)R[id]=1;});});
+  if(S.ready)S.retired=R;return R;
+}
+function hidden(c){var st=S.srs[c.id];return !!retiredSet()[c.id]||(st&&st.s==='removed')||(c.k==='mistake'&&c.said&&c.said.charAt(0)!=='('&&!realFix(c.said,c.pt));}
 function indexCards(){S.byId={};S.cards.forEach(function(c){S.byId[c.id]=c;});}
 function isMistake(c){return (c.k==='mistake'||c.k==='pattern')&&!hidden(c);}
 function okCount(c){var st=S.srs[c.id];return st&&st.ok?st.ok.length:0;}
@@ -404,7 +409,7 @@ function todaySit(){
 /* ---------- loading ---------- */
 function getJSON(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 function use(n){try{return window.claude&&window.claude.use?window.claude.use(n).catch(function(){return null;}):Promise.resolve(null);}catch(e){return Promise.resolve(null);}}
-function mergeSrs(remote){
+function mergeSrs(remote){S.retired=null;
   var ahead=false,id;
   for(id in remote){var a=S.srs[id],b=remote[id];if(!a||(b.n||0)>(a.n||0)||((b.n||0)===(a.n||0)&&(b.t||'')>(a.t||'')))S.srs[id]=b;else if((a.n||0)>(b.n||0))ahead=true;}
   for(id in S.srs)if(!remote[id])ahead=true;
@@ -466,7 +471,7 @@ function boot(){
   S.srs=(LS.get('me/srs')||{}).c||{};S.epsDone=(LS.get('me/eps')||{}).d||{};['rafa','diario'].forEach(function(k){var x=LS.get('notes/'+today()+'-'+k);if(x)S.notes[today()+'-'+k]=x;});S.sitState=(LS.get('me/sits')||{}).s||{};S.prefs=Object.assign(S.prefs,LS.get('me/prefs')||{});
   var ld=LS.get('days/'+today());if(ld)S.days[ld.date]=ld;
   render();
-  Promise.all(['data/cards.json','data/eps.json','data/sits.json','b/index.json','data/meta.json','data/bonus.json','data/aulas.json'].map(getJSON)).then(function(r){S.meta=r[4]||{};S.bonus=r[5]||[];S.aulas=r[6]||[];
+  Promise.all(['data/cards.json','data/eps.json','data/sits.json','b/index.json','data/meta.json','data/bonus.json','data/aulas.json','data/curate.json'].map(getJSON)).then(function(r){S.meta=r[4]||{};S.bonus=r[5]||[];S.aulas=r[6]||[];S.curate=r[7]||{drop:[],dup:[]};S.retired=null;
     S.cards=r[0]||[];S.eps=r[1]||[];S.sits=(r[2]&&r[2].situations)||[];if(r[3]&&r[3].clips){S.clips=r[3].clips;S.bundles=r[3].bundles||[];}
     indexCards();S.ready=true;render();
     return Promise.all(['db','sample','tts','dictation'].map(use));
@@ -1233,7 +1238,7 @@ function startGuide(){
 /* ---------- level: rises with the phrases you own and your Sunday speaking score ---------- */
 var LEVELS=[{n:'A1',own:0,ex:0},{n:'A1+',own:80,ex:10},{n:'A2',own:180,ex:13},{n:'A2+',own:320,ex:16},{n:'B1',own:500,ex:18},{n:'B1+',own:750,ex:20},{n:'B2',own:1050,ex:22},{n:'B2+',own:1400,ex:23.5}];
 var LDESC=['A1: very short sentences, the most common words, max 10 words per sentence','A1+: short everyday sentences, common words, max 12 words per sentence','A2: everyday sentences, some slang (mó, meu, rolê), max 16 words per sentence','A2+: everyday sentences at a relaxed natural pace, common slang, max 18 words per sentence','B1: natural speed and length, São Paulo slang, occasional longer turns','B1+: natural speed, idioms and slang, longer turns','B2: native speed and range, idioms, jokes','B2+: native speed and range'];
-function owned(){var n=0;for(var id in S.srs){var x=S.srs[id];if(x&&x.s!=='removed'&&(x.s==='beaten'||(x.r||0)>=3))n++;}return n;}
+function owned(){var n=0,R=retiredSet();for(var id in S.srs){var x=S.srs[id];if(x&&!R[id]&&x.s!=='removed'&&(x.s==='beaten'||(x.r||0)>=3))n++;}return n;}
 function examScores(){return Object.keys(S.exams).sort().map(function(d){var e=S.exams[d];return e&&e.result&&typeof e.result.total==='number'?{d:d,t:e.result.total}:null;}).filter(Boolean);}
 function examNow(){var s=examScores().slice(-2);return s.length?s.reduce(function(a,b){return a+b.t;},0)/s.length:0;}
 function myLevel(){

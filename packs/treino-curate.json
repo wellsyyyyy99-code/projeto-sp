@@ -1,0 +1,253 @@
+{
+ "about": "Card clean-up, 29 Nov 2026. drop: retired cards (by pt). dup: near-duplicates; the app keeps the one George has practised most and retires the rest.",
+ "drop": [
+  "A cidade é grande.",
+  "A gente se conheceu em... (where) ... em (year). Add one funny detail!",
+  "Ah! Pra viagem, por favor. Obrigado!",
+  "Ah, entendi! Um café, por favor.",
+  "Ah, tá! Um coado, então. E o que significa coxinha?",
+  "Ana, por que todo mundo fala 'tô' e não 'estou'?",
+  "Aqui são onze. Tá tarde, mas pode ser!",
+  "Boa noite! Só pra mim.",
+  "Bom dia! Aqui ainda é madrugada, hein!",
+  "Bom dia! O que vai ser hoje? Tem pão de queijo quentinho, coxinha, e o café tá saindo agora!",
+  "Bom dia, tia!",
+  "Boxe? Ih, então não vou brigar com você!",
+  "Boxe? Nossa! Bora assistir o próximo jogo junto?",
+  "Brasil.",
+  "Calma! Ainda falta muito.",
+  "Claro! O que... você... quer?",
+  "Claro! Tô muito animado pra conhecer a senhora.",
+  "Comi um hambúrguer. Sem queijo, claro.",
+  "Desculpa! Agora vou pra academia.",
+  "Domingo eu durmo até tarde e depois estudo português.",
+  "E 'cê'? É 'você'?",
+  "E 'pra'? É 'para'?",
+  "E aí, George! Como foi o fim de semana?",
+  "E falou bem, viu! O Rafa me contou tudo.",
+  "E o 'né' no final de tudo?",
+  "Ele é assim mesmo. Pode trazer dois pra mim!",
+  "Entendi. Então... cê tá cansada?",
+  "Eu também! Sou brasileiro, mas sou Spurs.",
+  "Exato. 'Vou pra casa', 'vou pro trabalho'.",
+  "Fica oito libras. Peraí... cê é o inglês da coxinha?",
+  "Fica tranquilo. Eu nem conheço ela!",
+  "Foi bom! Sábado eu fui numa festa, né? Conheci você!",
+  "Frango? Então quero uma coxinha!",
+  "Fácil! Tô ficando paulistano, né?",
+  "Gosto de Fórmula 1 e boxe. Eu treino boxe.",
+  "Gosto, mas sinto falta do sol. E a sua namorada sabe que cê tá aprendendo?",
+  "Isso! 'Cê tá bem?' é 'você está bem?'.",
+  "Já fui pra... (São Paulo / o Rio) em... / Ainda não, mas vou em dezembro!",
+  "Leite quente.",
+  "Me mudei faz dois anos. Vim pra estudar inglês... e fiquei!",
+  "Meu, cê tem que contar isso pra sua namorada.",
+  "Meus pais moram em... É perto de / longe de Londres.",
+  "Minha avó e meu avô.",
+  "Minha mãe.",
+  "Muito obrigado.",
+  "Muito pequeno! E ele conta tudo pra todo mundo.",
+  "Na praia! Longe de casa. Às onze da noite!",
+  "Nada! Dormi o dia inteiro. Bora tomar um café essa semana? Minha amiga trabalha numa cafeteria brasileira.",
+  "Nossa, que chique! Você gosta?",
+  "Nossa, que disciplina! E à noite?",
+  "Não! É surpresa. Não conta pra ninguém!",
+  "Oi! Me vê um café com leite, por favor.",
+  "Oi! Tudo bem, e a senhora?",
+  "Oi! Tudo bem? Eu sou a Ana.",
+  "Oi, Ana! Tudo bem, e você? Eu sou o George.",
+  "Oi, George! Tudo bem?",
+  "Ou amanhã às três da tarde? Aí são seis.",
+  "Peraí... cê é o inglês amigo do Rafa?",
+  "Porque é mais rápido! Ninguém fala 'estou' no dia a dia.",
+  "Pra viagem: pra levar.",
+  "Que demais! Eu sou o Rafa, sou de São Paulo.",
+  "Que golaço! Finalmente!",
+  "Quer pão?",
+  "Rafa! Não conta pra ninguém, lembra?",
+  "Relaxa, eu só bato no saco!",
+  "Sofredor, hein! E comeu o quê?",
+  "Sou de São Paulo. E você fala português?",
+  "Sou eu! Cê conhece o Rafa?",
+  "Sou eu! Hoje eu falei mais devagar que você.",
+  "Southend? Na praia?",
+  "Sério? Que legal! Você é de onde?",
+  "Só em português! Em dezembro.",
+  "Também tem.",
+  "Tenho um irmão / uma irmã / dois irmãos... or: Sou filho único.",
+  "Tá uma delícia! Picanha eu não recuso.",
+  "Tô estudando sozinho faz dois meses. Queria fazer uma surpresa!",
+  "Tô morta! Trabalhei o dia inteiro.",
+  "Tô tentando! Falta pouco pra dezembro.",
+  "Um pouco. Tô aprendendo.",
+  "Vai ser a melhor história da viagem.",
+  "Você fala bem! Bora praticar toda semana?",
+  "Você fala português! Você é de onde?",
+  "É a minha primeira vez! / Não, já vim uma vez, em...",
+  "É o café de filtro, tradicional.",
+  "É tipo 'right?' em inglês. Fácil, né?"
+ ],
+ "dup": [
+  [
+   "Tenho, sim! Um irmão e duas irmãs.",
+   "Tenho um irmão e duas irmãs."
+  ],
+  [
+   "A gente se conheceu na internet, e depois a gente se viu pessoalmente em Londres.",
+   "A gente se conheceu pela internet, e depois a gente se viu pessoalmente em Londres.",
+   "A gente se conheceu pela internet. E depois a gente se viu pessoalmente em Londres."
+  ],
+  [
+   "Trabalho com câmbio numa fintech.",
+   "Trabalho com câmbio, numa fintech em Londres."
+  ],
+  [
+   "Tô indo pra casa.",
+   "Vou pra casa."
+  ],
+  [
+   "Tô muito animado de estar aqui!",
+   "Tô muito animado de estar aqui."
+  ],
+  [
+   "Falta pouco pra dezembro!",
+   "Falta pouco pra dezembro."
+  ],
+  [
+   "Gosto de Fórmula 1 e de boxe.",
+   "Gosto de Fórmula 1 e boxe."
+  ],
+  [
+   "Bora! Me passa seu número.",
+   "Me passa seu número.",
+   "Bora marcar! Me passa seu número."
+  ],
+  [
+   "Não! O Spurs perde muito.",
+   "O Spurs perde muito."
+  ],
+  [
+   "Me vê um café com leite, por favor. Sem açúcar.",
+   "Me vê um café com leite, por favor."
+  ],
+  [
+   "O que significa 'rolê'?",
+   "O que significa...?",
+   "O que significa \"galera\"?"
+  ],
+  [
+   "Danço muito mal!",
+   "Eu danço muito mal!",
+   "Eu danço muito mal."
+  ],
+  [
+   "Eu não sou muito bom.",
+   "Eu não sou muito bom nisso."
+  ],
+  [
+   "Vou, sim! Muitas festas em dezembro!",
+   "Tem muitas festas em dezembro."
+  ],
+  [
+   "Eu era muito bagunceiro!",
+   "Eu era muito bagunceiro."
+  ],
+  [
+   "Tudo bem, e a senhora?",
+   "Tô bem, e a senhora?"
+  ],
+  [
+   "Tô muito animado pra conhecer a senhora.",
+   "Um pouco! Mas tô muito animado pra conhecer a senhora."
+  ],
+  [
+   "Vou pra São Paulo em dezembro.",
+   "Porque vou pra São Paulo em dezembro!"
+  ],
+  [
+   "À noite eu janto, estudo português e durmo.",
+   "À noite eu janto, estudo português e durmo cedo."
+  ],
+  [
+   "Tô morto!",
+   "Tô morto"
+  ],
+  [
+   "Vou! Um brigadeiro, por favor.",
+   "Me vê um brigadeiro, por favor."
+  ],
+  [
+   "Torço pro Tottenham.",
+   "Eu torço pro Tottenham."
+  ],
+  [
+   "Pode ser!",
+   "Pode ser."
+  ],
+  [
+   "Desculpa, não entendi tudo. Pode repetir mais devagar?",
+   "Pode repetir? Mais devagar, por favor.",
+   "Desculpa, não entendi. Pode repetir? Mais devagar, por favor.",
+   "Não entendi. Pode repetir? Mais devagar, por favor."
+  ],
+  [
+   "Moro em Brentwood, perto de Londres. Pego o trem todo dia.",
+   "Moro perto de Londres. Pego o trem todo dia."
+  ],
+  [
+   "Como foi o fim de semana?",
+   "E aí, como foi o fim de semana?"
+  ],
+  [
+   "Pra tomar aqui ou pra viagem?",
+   "Pra comer aqui ou pra viagem?"
+  ],
+  [
+   "Peguei outro trem de volta e cheguei em casa à meia-noite e meia.",
+   "Peguei outro trem de volta. Cheguei em casa à meia-noite e meia."
+  ],
+  [
+   "O Spurs perde muito! Mas a gente não perde sempre.",
+   "O Spurs perde muito. Mas a gente não perde sempre!"
+  ],
+  [
+   "Tô, sim! Onde fica o metrô? É perto ou longe?",
+   "Com licença, onde fica o metrô? É perto ou longe?"
+  ],
+  [
+   "Hoje eu tô de folga da academia.",
+   "Amanhã eu tô de folga da academia."
+  ],
+  [
+   "Uma mesa pra dois, por favor.",
+   "Mesa pra três, por favor.",
+   "Mesa pra dois, por favor."
+  ],
+  [
+   "Como se diz \"worst\" em português?",
+   "Como se diz \"gift-wrap\" em português?",
+   "Como se diz \"nosy\" em português?"
+  ],
+  [
+   "Na sexta prefiro trabalhar de casa porque durmo mais.",
+   "Prefiro trabalhar de casa porque durmo mais."
+  ],
+  [
+   "Eu danço muito mal, mas eu vou!",
+   "Eu danço muito mal! Mas eu vou, sim."
+  ],
+  [
+   "Tô procurando um presente pra minha sogra.",
+   "Tô, sim! Tô procurando um presente pra minha sogra."
+  ],
+  [
+   "Eu sou o George, sou amigo da Gabi.",
+   "Prazer! Eu sou o George, sou amigo da Gabi.",
+   "Oi, Rafa! Eu sou o George, sou amigo da Gabi."
+  ],
+  [
+   "Gosto muito. É corrido, mas é legal.",
+   "Gosto, sim. É corrido, mas é legal."
+  ]
+ ]
+}

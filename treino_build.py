@@ -221,6 +221,13 @@ def write_data():
         (d / "sits.json").write_text(dump(_load(SITS)), encoding="utf-8")
     (d / "bonus.json").write_text(dump(BONUS), encoding="utf-8")
     (d / "aulas.json").write_text(dump(AULAS), encoding="utf-8")
+    cur = PACKS / "treino-curate.json"      # retired cards and near-duplicate groups, matched by their Portuguese
+    if cur.exists():
+        cz, have = _load(cur), {c["id"] for c in cards}
+        cid = lambda pt: "c" + fnv(pt)
+        (d / "curate.json").write_text(dump({
+            "drop": [cid(p) for p in cz.get("drop", []) if cid(p) in have],
+            "dup": [g for g in ([cid(p) for p in grp if cid(p) in have] for grp in cz.get("dup", [])) if len(g) > 1]}), encoding="utf-8")
     meta = ROOT / "curriculum" / "episodes.json"
     if meta.exists():
         (d / "meta.json").write_text(dump(_load(meta)), encoding="utf-8")
