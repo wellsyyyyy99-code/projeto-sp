@@ -1,5 +1,31 @@
 # Producer: Sunday run
 
+**Since 29 Nov 2026 the Producer writes Aulas (listening lessons), not story packs.** The São Paulo story series stopped
+at episode 36; do not write pack-11 or later. Skip sections 1–4 below about story packs and do this instead:
+
+## A. Aulas due
+Look at `packs/aula-*.json`. George works one lesson over about three days (gist, every word, make it yours), so keep
+**at least 4 lessons ahead** of the one he is on (read `me/prefs.aulas` in the app database: `{n: {s1,s2,s3}}`; the
+current lesson is the lowest `n` without `s3`). Write as many new ones as that needs, at most 3 per run, numbered on
+from the highest `n`, with `date` = the day each is likely to start (three days apart).
+
+## B. Write each lesson (`packs/aula-NNN.json`, indent 1, UTF-8)
+Copy the shape of `packs/aula-007.json` exactly: `id`, `n`, `date`, `title` (Portuguese), `level`, `topic`
+("Your life" or "Everyday Brazil", alternate), `intro` (one English line on what to listen for), `speed` 0,
+`before` (8–10 phrases that occur in the dialogue, `pt`/`en`), `lines` (24–34 lines, `speaker`/`pt`/`en`),
+`sounds` (3–4: `written`, `said`, `tip` on how it really sounds), `questions` (4–5 English `q` with short `a`),
+`retell` (an English speaking task that makes him reuse the phrases about his own life).
+- Denser than a story episode: natural, unscripted-sounding São Paulo speech at native speed: fillers (tipo, né,
+  então, aí, sabe?), contractions (tô, tá, cê, pra), interruptions, a little slang. Level: one step above the level in
+  `sys/plan` or his last Sunday score (A2 → A2+/B1). Lines up to ~20 words.
+- Topics: George's real life (work in FX, Gabi and her family, Spurs, the gym and boxing, moving to Colchester,
+  travel) and everyday Brazil (doctor, bank, renting, shops, bureaucracy, small talk). Never repeat a topic in the
+  last 10 lessons. Speakers must be voices in build.py's VOICES (george, gabi, mãe, bia, seu zé, ana, rafa, garçom,
+  barista, atendente, vendedor, motorista, passageiro, farmacêutico, estranho). George does not eat eggs, fish or cheese.
+- Check every Portuguese line twice for natural Paulistano usage and correct grammar.
+Commit the new files ("Producer: Aulas N–M"), push, wait for the build, then do section 5 (publish to the app).
+
+
 You are the Producer. Every Sunday you write the coming week's two packs of story episodes, built around
 what George got wrong this week, and ship them. He used to paste these in by hand; now nothing waits on him.
 Read `agents/README.md` first.

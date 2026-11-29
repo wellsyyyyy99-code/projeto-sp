@@ -1,0 +1,157 @@
+{
+ "id": "aula-007",
+ "n": 7,
+ "date": "2026-12-06",
+ "title": "Procurando apartamento",
+ "level": "B1",
+ "topic": "Everyday Brazil",
+ "intro": "George looks at a flat with an estate agent. Listen for the price, what's included, and what George doesn't like.",
+ "speed": 0,
+ "before": [
+  {
+   "pt": "Tô procurando um apê",
+   "en": "I'm looking for a flat"
+  },
+  {
+   "pt": "Quanto é o aluguel?",
+   "en": "How much is the rent?"
+  },
+  {
+   "pt": "Já tá incluso?",
+   "en": "Is it already included?"
+  },
+  {
+   "pt": "O condomínio",
+   "en": "The building service charge"
+  },
+  {
+   "pt": "Bem iluminado",
+   "en": "Nice and bright"
+  },
+  {
+   "pt": "Só que...",
+   "en": "The thing is... / But..."
+  },
+  {
+   "pt": "Dá pra negociar?",
+   "en": "Can we negotiate?"
+  },
+  {
+   "pt": "Vou pensar e te falo",
+   "en": "I'll think about it and let you know"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "vendedor",
+   "pt": "Então, George, esse é o apê. Pode entrar, fica à vontade.",
+   "en": "So, George, this is the flat. Come in, make yourself at home."
+  },
+  {
+   "speaker": "george",
+   "pt": "Nossa, é bem iluminado!",
+   "en": "Wow, it's nice and bright!"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "É de frente pro sol da manhã. Aqui é a sala, ali a cozinha americana.",
+   "en": "It faces the morning sun. This is the living room, over there the open-plan kitchen."
+  },
+  {
+   "speaker": "george",
+   "pt": "E quantos quartos tem?",
+   "en": "And how many bedrooms are there?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Dois quartos, um banheiro e uma vaga na garagem.",
+   "en": "Two bedrooms, one bathroom and one parking space."
+  },
+  {
+   "speaker": "george",
+   "pt": "Legal. E quanto é o aluguel?",
+   "en": "Nice. And how much is the rent?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Três mil e quinhentos, mais o condomínio, que é oitocentos.",
+   "en": "Three thousand five hundred, plus the service charge, which is eight hundred."
+  },
+  {
+   "speaker": "george",
+   "pt": "O condomínio não tá incluso, então?",
+   "en": "So the service charge isn't included?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Não, é separado. E tem o IPTU também, mas é pouquinho.",
+   "en": "No, it's separate. And there's the property tax too, but it's small."
+  },
+  {
+   "speaker": "george",
+   "pt": "Hum... só que a rua é bem barulhenta, né?",
+   "en": "Hmm... the thing is, the street is really noisy, isn't it?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "De dia sim, mas à noite fica tranquilo. E o quarto é virado pros fundos.",
+   "en": "In the day yes, but at night it's quiet. And the bedroom faces the back."
+  },
+  {
+   "speaker": "george",
+   "pt": "Entendi. Dá pra negociar o valor?",
+   "en": "I see. Can we negotiate the price?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Dá pra conversar com o proprietário. Se você fechar contrato de trinta meses, talvez ele baixe um pouco.",
+   "en": "We can talk to the owner. If you sign a thirty-month contract, maybe he'll lower it a bit."
+  },
+  {
+   "speaker": "george",
+   "pt": "Trinta meses é muito tempo pra mim. Vou pensar e te falo.",
+   "en": "Thirty months is a long time for me. I'll think about it and let you know."
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Claro, sem problema. Mas não demora muito, que esse apê sai rápido!",
+   "en": "Of course, no problem. But don't take too long, this flat will go fast!"
+  }
+ ],
+ "sounds": [
+  {
+   "written": "apartamento",
+   "said": "apê",
+   "tip": "'Apê' is the everyday word for flat. 'Aluguel' is rent."
+  },
+  {
+   "written": "oitocentos",
+   "said": "oitocentus",
+   "tip": "Final 'o' sounds like 'u': oitocentus, quartu, banheiru."
+  },
+  {
+   "written": "te falo",
+   "said": "tchi falo",
+   "tip": "'Te' sounds like 'tchi' in São Paulo: tchi falo, tchi ligo."
+  }
+ ],
+ "questions": [
+  {
+   "q": "How many bedrooms?",
+   "a": "Two, with one bathroom and a parking space."
+  },
+  {
+   "q": "What's the total monthly cost?",
+   "a": "3,500 rent plus 800 service charge (plus a small property tax)."
+  },
+  {
+   "q": "What doesn't George like?",
+   "a": "The street is noisy."
+  },
+  {
+   "q": "What deal does the agent suggest?",
+   "a": "A 30-month contract might get a lower price."
+  }
+ ],
+ "retell": "Ask an agent about a flat, out loud: how many rooms, the rent, what's included, and try to negotiate."
+}

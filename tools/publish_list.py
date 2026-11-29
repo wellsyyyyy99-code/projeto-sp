@@ -47,6 +47,12 @@ def current():
             f = ROOT / "docs" / "audio" / (b.get("audio") or "-")
             if b.get("audio") and f.exists():
                 files[f"bonus/{b['audio']}"] = f
+    aulas = ROOT / "docs" / "treino" / "data" / "aulas.json"
+    if aulas.exists():      # listening lessons, each worked through over about three days
+        for a in json.loads(aulas.read_text(encoding="utf-8")):
+            f = ROOT / "docs" / "audio" / (a.get("audio") or "-")
+            if a.get("audio") and f.exists():     # small (~1-2 MB each): keep them all
+                files[f"aula/{a['audio']}"] = f
     return files
 
 

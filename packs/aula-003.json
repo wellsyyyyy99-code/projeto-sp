@@ -1,0 +1,167 @@
+{
+ "id": "aula-003",
+ "n": 3,
+ "date": "2026-12-02",
+ "title": "Marcando uma consulta",
+ "level": "A2",
+ "topic": "Everyday Brazil",
+ "intro": "George phones a clinic to book a doctor's appointment. Phone calls are hard: listen for the day, the time and what he needs to bring.",
+ "speed": 0,
+ "before": [
+  {
+   "pt": "Eu queria marcar uma consulta",
+   "en": "I'd like to book an appointment"
+  },
+  {
+   "pt": "Tô com dor de garganta",
+   "en": "I've got a sore throat"
+  },
+  {
+   "pt": "Faz três dias",
+   "en": "It's been three days"
+  },
+  {
+   "pt": "Tem horário amanhã?",
+   "en": "Is there a slot tomorrow?"
+  },
+  {
+   "pt": "Qual o seu nome completo?",
+   "en": "What's your full name?"
+  },
+  {
+   "pt": "Pode soletrar?",
+   "en": "Can you spell it?"
+  },
+  {
+   "pt": "Chega quinze minutos antes",
+   "en": "Arrive fifteen minutes early"
+  },
+  {
+   "pt": "Traz um documento",
+   "en": "Bring some ID"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "atendente",
+   "pt": "Clínica Bem Estar, bom dia, Juliana falando.",
+   "en": "Bem Estar Clinic, good morning, Juliana speaking."
+  },
+  {
+   "speaker": "george",
+   "pt": "Bom dia. Eu queria marcar uma consulta com um clínico geral, por favor.",
+   "en": "Good morning. I'd like to book an appointment with a GP, please."
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Claro. É primeira vez aqui na clínica?",
+   "en": "Of course. Is it your first time at the clinic?"
+  },
+  {
+   "speaker": "george",
+   "pt": "É, sim. Eu sou inglês, tô aqui de visita.",
+   "en": "Yes. I'm English, I'm here visiting."
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Tá bom. E o que você tá sentindo?",
+   "en": "OK. And what are you feeling?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Tô com dor de garganta e um pouco de febre. Faz três dias.",
+   "en": "I've got a sore throat and a bit of a fever. It's been three days."
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Entendi. Deixa eu ver a agenda... Amanhã eu tenho às dez e meia ou às quatro da tarde.",
+   "en": "I see. Let me check the diary... Tomorrow I have ten thirty or four in the afternoon."
+  },
+  {
+   "speaker": "george",
+   "pt": "Às dez e meia tá ótimo.",
+   "en": "Ten thirty is great."
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Perfeito. Qual o seu nome completo?",
+   "en": "Perfect. What's your full name?"
+  },
+  {
+   "speaker": "george",
+   "pt": "George Wells. Quer que eu soletre?",
+   "en": "George Wells. Do you want me to spell it?"
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Por favor, o sobrenome.",
+   "en": "The surname, please."
+  },
+  {
+   "speaker": "george",
+   "pt": "W, E, L, L, S. Wells.",
+   "en": "W, E, L, L, S. Wells."
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Anotado. É particular ou tem convênio?",
+   "en": "Got it. Is it private, or do you have health insurance?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Particular. Quanto fica a consulta?",
+   "en": "Private. How much is the appointment?"
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Fica trezentos reais. Chega quinze minutos antes e traz um documento com foto, tá?",
+   "en": "It's three hundred reais. Arrive fifteen minutes early and bring a photo ID, OK?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Pode deixar. Muito obrigado, Juliana.",
+   "en": "Will do. Thanks very much, Juliana."
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Imagina! Melhoras, viu? Até amanhã.",
+   "en": "No problem! Get well soon. See you tomorrow."
+  }
+ ],
+ "sounds": [
+  {
+   "written": "dez e meia",
+   "said": "dez i meia",
+   "tip": "'E' (and) between numbers is just 'i': dez i meia, quatro i quinze."
+  },
+  {
+   "written": "tô com",
+   "said": "tô cum",
+   "tip": "'Com' often shrinks to 'cum' before a noun: tô cum fome, tô cum dor."
+  },
+  {
+   "written": "pode deixar",
+   "said": "pódi dexá",
+   "tip": "Final 'r' on verbs often vanishes: deixar → dexá, falar → falá."
+  }
+ ],
+ "questions": [
+  {
+   "q": "What symptoms does George have?",
+   "a": "A sore throat and a slight fever, for three days."
+  },
+  {
+   "q": "What time is the appointment?",
+   "a": "Tomorrow at 10:30."
+  },
+  {
+   "q": "How much does it cost?",
+   "a": "300 reais (private)."
+  },
+  {
+   "q": "What must he bring?",
+   "a": "A photo ID, and arrive 15 minutes early."
+  }
+ ],
+ "retell": "Phone the clinic yourself, out loud: book an appointment for a different problem (e.g. dor nas costas) and ask how much it costs."
+}

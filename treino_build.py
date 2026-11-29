@@ -44,6 +44,7 @@ def _load(p):
 
 
 BONUS = []
+AULAS = []
 DEFAULT_EXAM = [
     "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
     "Me conta como foi a sua semana. O que cê fez?",
@@ -150,6 +151,25 @@ def collect():
         bonus.append({"id": x.get("id"), "date": x.get("date", ""), "title": x.get("title", ""), "intro": x.get("intro", ""),
                       "audio": aud[0].name if aud else "", "items": items})
     BONUS[:] = bonus
+    aulas = []
+    for ap in sorted(PACKS.glob("aula-*.json")):
+        try:
+            x = _load(ap)
+        except json.JSONDecodeError:
+            continue
+        n = int(x.get("n", 0))
+        grp[0] = f"a{(n - 1) // 7:02d}"
+        aud = sorted((ROOT / "docs" / "audio").glob(f"aula-{n:03d}-*.mp3"))
+        for l in x.get("lines", []):
+            clip(l.get("pt"), l.get("speaker", "rafa"))
+        for b in x.get("before", []):
+            card({"k": "chunk", "aula": n, "topic": "aula", "en": b.get("en"), "pt": b.get("pt"), "note": b.get("note")})
+        aulas.append({"id": x.get("id") or f"aula-{n:03d}", "n": n, "date": x.get("date", ""), "title": x.get("title", ""),
+                      "level": x.get("level", ""), "topic": x.get("topic", ""), "intro": x.get("intro", ""),
+                      "audio": aud[0].name if aud else "", "before": x.get("before", []),
+                      "lines": [{k: l[k] for k in ("speaker", "pt", "en") if l.get(k)} for l in x.get("lines", [])],
+                      "sounds": x.get("sounds", []), "questions": x.get("questions", []), "retell": x.get("retell", "")})
+    AULAS[:] = aulas
     if SITS.exists():
         for st in _load(SITS).get("situations", []):
             clip(st.get("open", {}).get("pt"), st.get("char", "rafa"))
@@ -187,6 +207,7 @@ def write_data():
     if SITS.exists():
         (d / "sits.json").write_text(dump(_load(SITS)), encoding="utf-8")
     (d / "bonus.json").write_text(dump(BONUS), encoding="utf-8")
+    (d / "aulas.json").write_text(dump(AULAS), encoding="utf-8")
     meta = ROOT / "curriculum" / "episodes.json"
     if meta.exists():
         (d / "meta.json").write_text(dump(_load(meta)), encoding="utf-8")

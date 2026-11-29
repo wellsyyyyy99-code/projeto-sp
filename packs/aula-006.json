@@ -1,0 +1,162 @@
+{
+ "id": "aula-006",
+ "n": 6,
+ "date": "2026-12-05",
+ "title": "Uma reunião rápida",
+ "level": "B1",
+ "topic": "Your life",
+ "intro": "A short video call between George and Bia, who works at a bank in São Paulo. Work talk is fast and full of English words said the Brazilian way.",
+ "speed": 0,
+ "before": [
+  {
+   "pt": "Tá me ouvindo?",
+   "en": "Can you hear me?"
+  },
+  {
+   "pt": "Você travou",
+   "en": "You froze"
+  },
+  {
+   "pt": "Vamos direto ao ponto",
+   "en": "Let's get straight to the point"
+  },
+  {
+   "pt": "Ficou de mandar",
+   "en": "(Someone) was supposed to send"
+  },
+  {
+   "pt": "Até o fim do dia",
+   "en": "By the end of the day"
+  },
+  {
+   "pt": "Faz sentido",
+   "en": "That makes sense"
+  },
+  {
+   "pt": "Fechado",
+   "en": "Deal / Agreed"
+  },
+  {
+   "pt": "Qualquer coisa, me chama",
+   "en": "If you need anything, give me a shout"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "bia",
+   "pt": "Oi, George! Tá me ouvindo?",
+   "en": "Hi George! Can you hear me?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Oi, Bia! Tô te ouvindo, sim. Mas a sua câmera travou.",
+   "en": "Hi Bia! Yes, I can hear you. But your camera froze."
+  },
+  {
+   "speaker": "bia",
+   "pt": "Ai, essa internet... E agora, voltou?",
+   "en": "Oh, this internet... And now, is it back?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Voltou. Bom, vamos direto ao ponto? Eu sei que você tá corrida.",
+   "en": "It's back. Shall we get straight to the point? I know you're busy."
+  },
+  {
+   "speaker": "bia",
+   "pt": "Por favor! Então, a gente quer começar a operar o real pela plataforma.",
+   "en": "Please! So, we want to start trading the real on the platform."
+  },
+  {
+   "speaker": "george",
+   "pt": "Ótimo. Vocês já fizeram os testes de conexão?",
+   "en": "Great. Have you done the connection tests?"
+  },
+  {
+   "speaker": "bia",
+   "pt": "Ainda não. O pessoal de TI ficou de mandar os dados ontem, mas não mandou.",
+   "en": "Not yet. The IT team was supposed to send the details yesterday, but they didn't."
+  },
+  {
+   "speaker": "george",
+   "pt": "Sem problema. Se eles mandarem até o fim do dia, a gente testa amanhã de manhã.",
+   "en": "No problem. If they send them by the end of the day, we'll test tomorrow morning."
+  },
+  {
+   "speaker": "bia",
+   "pt": "Faz sentido. E o horário de Londres, como fica?",
+   "en": "Makes sense. And London time, how does that work?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Amanhã eu começo às oito, que pra vocês são cinco da manhã. Melhor às duas da tarde aqui, onze aí.",
+   "en": "Tomorrow I start at eight, which is five a.m. for you. Better two p.m. here, eleven there."
+  },
+  {
+   "speaker": "bia",
+   "pt": "Onze horas, perfeito. Vou mandar o convite agora.",
+   "en": "Eleven, perfect. I'll send the invite now."
+  },
+  {
+   "speaker": "george",
+   "pt": "Fechado. E quando vocês quiserem entrar em produção?",
+   "en": "Deal. And when do you want to go live?"
+  },
+  {
+   "speaker": "bia",
+   "pt": "A ideia é antes do Natal, mas sem pressão, tá?",
+   "en": "The idea is before Christmas, but no pressure, OK?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Hahaha, sem pressão nenhuma. A gente consegue, sim.",
+   "en": "Ha, no pressure at all. We can do it."
+  },
+  {
+   "speaker": "bia",
+   "pt": "Adorei. Qualquer coisa, me chama no WhatsApp.",
+   "en": "Love it. If you need anything, message me on WhatsApp."
+  },
+  {
+   "speaker": "george",
+   "pt": "Pode deixar. Bom fim de semana, Bia!",
+   "en": "Will do. Have a good weekend, Bia!"
+  }
+ ],
+ "sounds": [
+  {
+   "written": "internet",
+   "said": "intchernétchi",
+   "tip": "English words get Brazilian sounds: internet → 'intchernétchi', WhatsApp → 'uótsápi'."
+  },
+  {
+   "written": "de manhã",
+   "said": "dji manhã",
+   "tip": "'De' and 'te' before an 'i' sound become 'dji' and 'tchi': dji manhã, tchi ligo."
+  },
+  {
+   "written": "tá corrida",
+   "said": "tá corrida",
+   "tip": "'Tá corrido/corrida' = busy, rushed. Very common at work."
+  }
+ ],
+ "questions": [
+  {
+   "q": "What problem does Bia's video have?",
+   "a": "Her camera froze."
+  },
+  {
+   "q": "What did the IT team fail to do?",
+   "a": "Send the connection details yesterday."
+  },
+  {
+   "q": "When is the test?",
+   "a": "Tomorrow at 11 a.m. São Paulo time (2 p.m. London)."
+  },
+  {
+   "q": "When do they want to go live?",
+   "a": "Before Christmas."
+  }
+ ],
+ "retell": "Explain your real job to a Brazilian colleague in 4–5 sentences: what you do, who you work with, and one thing you're working on this week."
+}

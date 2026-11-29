@@ -1,0 +1,162 @@
+{
+ "id": "aula-002",
+ "n": 2,
+ "date": "2026-12-01",
+ "title": "O fim de semana do Rafa",
+ "level": "A2",
+ "topic": "Your life",
+ "intro": "Monday morning: Rafa tells George about his weekend. Listen for what he did on Saturday and on Sunday.",
+ "speed": 0,
+ "before": [
+  {
+   "pt": "E aí, como foi o fim de semana?",
+   "en": "So, how was the weekend?"
+  },
+  {
+   "pt": "Foi corrido",
+   "en": "It was busy"
+  },
+  {
+   "pt": "A gente fez um churrasco",
+   "en": "We had a barbecue"
+  },
+  {
+   "pt": "Fiquei até tarde",
+   "en": "I stayed up late"
+  },
+  {
+   "pt": "Tô morto",
+   "en": "I'm shattered (lit. I'm dead)"
+  },
+  {
+   "pt": "Que sorte!",
+   "en": "How lucky!"
+  },
+  {
+   "pt": "Você perdeu",
+   "en": "You missed it"
+  },
+  {
+   "pt": "Nem me fala",
+   "en": "Don't even get me started"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "george",
+   "pt": "E aí, Rafa! Como foi o fim de semana?",
+   "en": "Hey Rafa! How was the weekend?"
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Cara, foi corrido demais. No sábado a gente fez um churrasco lá em casa.",
+   "en": "Man, it was so busy. On Saturday we had a barbecue at my place."
+  },
+  {
+   "speaker": "george",
+   "pt": "Churrasco? Que inveja! Quem foi?",
+   "en": "A barbecue? I'm jealous! Who went?"
+  },
+  {
+   "speaker": "rafa",
+   "pt": "A família da Ana, uns amigos do trabalho... Acho que tinha umas vinte pessoas.",
+   "en": "Ana's family, some friends from work... I think there were about twenty people."
+  },
+  {
+   "speaker": "george",
+   "pt": "Vinte pessoas! E quem ficou na churrasqueira?",
+   "en": "Twenty people! And who did the grilling?"
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Eu, né? Fiquei umas cinco horas na frente da churrasqueira.",
+   "en": "Me, obviously. I was in front of the grill for about five hours."
+  },
+  {
+   "speaker": "george",
+   "pt": "E no domingo, você descansou?",
+   "en": "And on Sunday, did you rest?"
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Nada! No domingo teve jogo do Corinthians. Fui no estádio com o meu irmão.",
+   "en": "No way! On Sunday there was a Corinthians game. I went to the stadium with my brother."
+  },
+  {
+   "speaker": "george",
+   "pt": "E aí? Ganharam?",
+   "en": "And? Did you win?"
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Ganhamos de dois a um, no último minuto. O estádio veio abaixo!",
+   "en": "We won two-one, in the last minute. The stadium went wild!"
+  },
+  {
+   "speaker": "george",
+   "pt": "Que sorte! O Spurs perdeu de novo, nem me fala.",
+   "en": "Lucky you! Spurs lost again, don't even get me started."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Hahaha, sofredor! E você, fez o quê?",
+   "en": "Ha, sufferer! And you, what did you do?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Eu fui pra academia no sábado e no domingo fiquei em casa estudando português.",
+   "en": "I went to the gym on Saturday and on Sunday I stayed home studying Portuguese."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Olha só, que disciplina! Por isso que você tá falando tão bem.",
+   "en": "Look at that, what discipline! That's why you're speaking so well."
+  },
+  {
+   "speaker": "george",
+   "pt": "Valeu, cara. Mas e hoje, você tá cansado?",
+   "en": "Thanks, man. But today, are you tired?"
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Tô morto! Fiquei até tarde comemorando. Preciso de um café urgente.",
+   "en": "I'm shattered! I stayed up late celebrating. I need a coffee urgently."
+  }
+ ],
+ "sounds": [
+  {
+   "written": "cara",
+   "said": "cara",
+   "tip": "'Cara' (dude, man) is everywhere in São Paulo between friends."
+  },
+  {
+   "written": "demais",
+   "said": "dimais",
+   "tip": "'Demais' means 'too much' but also 'really / so': 'corrido demais' = really busy."
+  },
+  {
+   "written": "a gente",
+   "said": "a genti",
+   "tip": "'A gente' (we) takes the 'ele' verb form: a gente fez, a gente vai."
+  }
+ ],
+ "questions": [
+  {
+   "q": "What did Rafa do on Saturday?",
+   "a": "He had a barbecue at home with about twenty people and did the grilling."
+  },
+  {
+   "q": "Who did he go to the stadium with?",
+   "a": "His brother."
+  },
+  {
+   "q": "What was the score?",
+   "a": "Corinthians won 2–1 in the last minute."
+  },
+  {
+   "q": "What did George do?",
+   "a": "Gym on Saturday, studied Portuguese at home on Sunday."
+  }
+ ],
+ "retell": "Tell Rafa about YOUR weekend, in the past: No sábado eu... No domingo eu... Use 'a gente' at least once."
+}

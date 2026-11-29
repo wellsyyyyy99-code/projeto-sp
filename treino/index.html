@@ -368,7 +368,7 @@ function focusCards(){
 }
 function buildQueue(){
   var t=today(),dn=dayNum(),foc={};focusCards().forEach(function(c){foc[c.id]=1;});
-  var avail=S.cards.filter(function(c){return !hidden(c)&&c.pt&&c.en&&(!c.ep||c.ep<dn||(c.ep===dn&&epDone(dn)));}); /* today's episode cards unlock once it's listened to */
+  var avail=S.cards.filter(function(c){return !hidden(c)&&c.pt&&c.en&&(!c.ep||c.ep<dn||(c.ep===dn&&epDone(dn)))&&(!c.aula||aulaDone(c.aula));}); /* today's episode cards unlock once it's listened to */
   var due=avail.filter(function(c){var st=S.srs[c.id];return st&&st.n>0&&st.d<=t;});
   due.sort(function(a,b){var x=S.srs[a.id],y=S.srs[b.id];return (foc[b.id]||0)-(foc[a.id]||0)||(y.l||0)-(x.l||0)||(x.d<y.d?-1:x.d>y.d?1:0);});
   var fresh=avail.filter(function(c){var st=S.srs[c.id];return !st||!st.n;});
@@ -456,7 +456,7 @@ function boot(){
   S.srs=(LS.get('me/srs')||{}).c||{};S.epsDone=(LS.get('me/eps')||{}).d||{};['rafa','diario'].forEach(function(k){var x=LS.get('notes/'+today()+'-'+k);if(x)S.notes[today()+'-'+k]=x;});S.sitState=(LS.get('me/sits')||{}).s||{};S.prefs=Object.assign(S.prefs,LS.get('me/prefs')||{});
   var ld=LS.get('days/'+today());if(ld)S.days[ld.date]=ld;
   render();
-  Promise.all(['data/cards.json','data/eps.json','data/sits.json','b/index.json','data/meta.json','data/bonus.json'].map(getJSON)).then(function(r){S.meta=r[4]||{};S.bonus=r[5]||[];
+  Promise.all(['data/cards.json','data/eps.json','data/sits.json','b/index.json','data/meta.json','data/bonus.json','data/aulas.json'].map(getJSON)).then(function(r){S.meta=r[4]||{};S.bonus=r[5]||[];S.aulas=r[6]||[];
     S.cards=r[0]||[];S.eps=r[1]||[];S.sits=(r[2]&&r[2].situations)||[];if(r[3]&&r[3].clips){S.clips=r[3].clips;S.bundles=r[3].bundles||[];}
     indexCards();S.ready=true;render();
     return Promise.all(['db','sample','tts','dictation'].map(use));
@@ -891,6 +891,7 @@ function epPlaying(){try{return !!epPlayer.src&&!epPlayer.paused&&!epPlayer.ende
 function bucket(){var M=S.mode;if(!M)return null;var k=M.k;
   if(k==='drill')return 'tDr';
   if(k==='fala')return 'tSp';
+  if(k==='aula')return epPlaying()?'tLi':(S.mode.tab==='reconta'?'tSp':'tRe');
   if(k==='shadowpl')return 'tLi';
   if(k==='chat'||k==='rafa'||k==='diario'||k==='exam'||k==='vlog')return 'tSp';
   if(k==='listen')return 'tLi';
@@ -1159,8 +1160,8 @@ function bestScore(date){var b=-1;S.sessions.forEach(function(x){if(x.date===dat
 function parts(date){
   var d=S.days[date]||{},hi=S.hist[date]||{},n=diffDays(S.cfg.start,date)+1,sun=new Date(date+'T12:00:00').getDay()===0,v2=date>='2026-11-29';
   var P=[{k:'rafa',ic:'☀',lab:'Rafa\'s note',done:!!(d.rafa||hi.rafa),val:d.rafa||hi.rafa?'answered':''}];
-  if(v2)P.push({k:'shadow',ic:'🔁',lab:'Shadowing',done:(d.shadow||0)>=10,val:d.shadow?d.shadow+' lines':''},
-               {k:'real',ic:'🇧🇷',lab:'Real audio',done:(d.real||0)>=20,val:d.real?d.real+' min':''});
+  if(v2)P.push({k:'aula',ic:'🎓',lab:'Aula',done:(d.aula||0)>0,val:d.aula?'stage done':''},{k:'shadow',ic:'🔁',lab:'Shadowing',done:(d.shadow||0)>=10,val:d.shadow?d.shadow+' lines':''},
+               {k:'real',ic:'🇧🇷',lab:'Real audio (optional)',done:(d.real||0)>=20,val:d.real?d.real+' min':''});
   else P.push({k:'ep',ic:'▶',lab:'Episode '+n,done:epDone(n),val:epDone(n)?'listened':''});
   P.push({k:'drill',ic:'⚡',lab:'Drills',done:!!d.r1||(d.drills||0)>=10,val:d.drills?(d.drillOk||0)+' / '+d.drills+' right':''});
   if(v2)P.push({k:'fala',ic:'⏱',lab:'Fala livre',done:(d.fala||0)>0,val:d.fala?'done':''});
@@ -1179,7 +1180,7 @@ function startGuide(){
   function say(p){return '<div class="note" style="margin:6px 0"><b>"'+esc(p)+'"</b></div>';}
   var h=sec('Your day (about an hour, in short pieces)',
     '<div class="small" style="display:flex;flex-direction:column;gap:6px">'+
-    '<div><b>🎧 On the move</b> (train, gym, walking): Rafa\'s voice note, the shadowing playlist (hands-free), and 20+ minutes of real Brazilian audio from the Ouvir tab. Log what you listened to.</div>'+
+    '<div><b>🎧 On the move</b> (train, gym, walking): Rafa\'s voice note, today\'s stage of your <b>Aula</b> (one lesson, worked over three days: gist, every word, make it yours), and the shadowing playlist. Real Brazilian audio is there too whenever you want it.</div>'+
     '<div><b>🗣️ At home, out loud</b>: Drills (about 10 minutes, then stop), Fala livre (6 minutes), and one Conversa in Claude voice mode.</div>'+
     '<div><b>🌙 Night</b>: the Diário, three sentences about your day.</div>'+
     '<div><b>📈 Sunday</b>: the exam. Its score, plus the phrases you own, sets your level.</div></div>')+
@@ -1403,7 +1404,8 @@ function viewHoje(){
   h+='<div class="sec"><h2>🎧 Ouvir</h2><span class="tiny muted">train · gym · walking</span></div>';
   h+=blk({a:'rafa',ic:'☀️',c:'y',t:'Rafa\'s voice note',s:rm?esc((rm.q&&rm.q.pt)||rm.lines[0].pt):'Arrives at 05:40'+(S.ai?' · tap to get one now':''),done:rDone,min:'5 min'});
   h+=blk({a:'shadow',ic:'🔁',c:'b',t:'Shadowing playlist',s:'Hands-free: hear it, say it, say it along. '+Math.min(25,shadowLines().length)+' lines',done:(d.shadow||0)>=10,min:'10 min'});
-  h+=blk({a:'tab',attr:' data-v="eps"',ic:'🇧🇷',c:'g',t:'Real Brazilian audio',s:(d.real?d.real+' min logged today · ':'')+'Podcasts and YouTube picked for '+(L?L.name:'your level'),done:(d.real||0)>=20,min:'20+ min'});
+  var au=aulaNow();if(au){var ag=aulaStage(au.n);h+=blk({a:'aula',attr:' data-n="'+au.n+'"',ic:'🎓',c:'g',t:'Aula '+au.n+' · '+esc(au.title),s:(ag>=3?'All done ✓ New lessons arrive on Sunday':esc(AST[Math.min(ag,2)].lab))+' · transcript, phrases, how it sounds',done:ag>=3||(d.aula||0)>0,min:'15 min'});}
+  h+=blk({a:'tab',attr:' data-v="eps"',ic:'🇧🇷',c:'b',t:'Real Brazilian audio',s:(d.real?d.real+' min logged today · ':'Optional · ')+'podcasts and YouTube picked for '+(L?L.name:'your level'),done:(d.real||0)>=20});
   h+='<div class="sec"><h2>🗣️ Falar</h2><span class="tiny muted">at home · out loud</span></div>';
   h+=blk({a:'drill',ic:'⚡',c:'y',t:'Drills',s:drillDone?(d.drillOk||0)+' / '+(d.drills||0)+' right · tap for more':q.length+' items: recall, build your own sentences, shadow',done:drillDone,min:'10 min'});
   h+=blk({a:'fala',ic:'⏱️',c:'g',t:'Fala livre · '+esc(tp.pt),s:'Talk 2 min, then again in 1½, then 1. Builds fluency fast',done:falaDone,min:'6 min'});
@@ -1423,11 +1425,78 @@ function viewOuvir(){
   var L=S.ready?myLevel():{name:'',i:0},d=theDay();
   var h='<header class="top"><h1 class="disp">Ouvir</h1><div class="meta"><b class="num">'+Math.round((d.tLi||0)/60)+' min</b>listening today</div></header>';
   h+='<p class="small muted">Lots of listening you mostly understand is what builds your ear. Pick something at your level, '+esc(L.name)+', and log it.</p>';
+  h+='<div class="sec"><h2>🎓 Aulas</h2><span class="tiny muted">one lesson, three days</span></div>'+aulasHtml();
+  h+='<div class="sec"><h2>🔁 Practice</h2></div>';
   h+=blk({a:'shadow',ic:'🔁',c:'b',t:'Shadowing playlist',s:'Hands-free on the train or at the gym',done:(d.shadow||0)>=10});
   h+=blk({a:'listen',ic:'👂',c:'g',t:'Ouvido quiz',s:'10 lines, no text: pick the meaning · 3 min',done:!!d.r3});
   h+='<div class="sec"><h2>🇧🇷 Real Brazilian audio</h2></div>'+realHtml(true);
   h+='<div class="sec"><h2>📖 Story episodes</h2><span class="tiny muted">the São Paulo series</span></div>';
   return h+viewEps().replace(/^<header[\s\S]*?<\/header>/,'');
+}
+
+/* ---------- Aulas: one dense listening lesson, worked through over about three days ---------- */
+var AST=[{k:'s1',lab:'Day 1 · Get the gist',tabs:['antes','ouvir','perguntas']},{k:'s2',lab:'Day 2 · Every word',tabs:['texto','soa','ouvir']},{k:'s3',lab:'Day 3 · Make it yours',tabs:['ouvir','reconta']}];
+var ATAB={antes:'Phrases',ouvir:'Listen',perguntas:'Questions',texto:'Transcript',soa:'How it sounds',reconta:'Retell'};
+function aulaSt(n){var a=(S.prefs.aulas||{})[n];return a&&typeof a==='object'?a:{};}
+function aulaStage(n){var st=aulaSt(n);return st.s3?3:st.s2?2:st.s1?1:0;}
+function aulaDone(n){return aulaStage(n)>=3;}
+function aulaNow(){var L=S.aulas||[];for(var i=0;i<L.length;i++)if(!aulaDone(L[i].n))return L[i];return L[L.length-1]||null;}
+function aulaById(n){return (S.aulas||[]).filter(function(a){return a.n===+n;})[0];}
+function startAula(n){
+  var a=aulaById(n);if(!a){toast('That lesson isn\'t ready yet.');return;}
+  var stg=Math.min(aulaStage(a.n),2);
+  S.mode={k:'aula',a:a,stage:stg,tab:AST[stg].tabs[0],pt:true,en:false,shown:{}};
+  openMode('Aula '+a.n+' · '+a.title,'','');drawAula();
+  if(a.audio)fetch('aula/'+a.audio).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+    if(!S.mode||S.mode.a!==a)return;if(epUrl)URL.revokeObjectURL(epUrl);epUrl=URL.createObjectURL(b);epPlayer.src=epUrl;epPlayer.playbackRate=S.prefs.epRate||1;drawPlayer();
+  }).catch(function(){var x=$('#epaudio');if(x)x.innerHTML='<p class="small muted">Couldn\'t load the recording. Tap any line in the transcript to hear it.</p>';});
+}
+function drawAula(){
+  var M=S.mode,a=M.a,st=aulaSt(a.n),cur=AST[M.stage],h='';
+  h+='<div class="chips">'+AST.map(function(s,i){var ok=!!st[s.k];return '<button class="pill '+(ok?'good':i===M.stage?'warn':'off')+'" data-a="aulastage" data-v="'+i+'" style="border:0">'+(ok?'✓ ':'')+esc(s.lab)+'</button>';}).join('')+'</div>';
+  h+='<div class="row" style="gap:6px;flex-wrap:wrap">'+cur.tabs.map(function(t){return '<button class="btn'+(M.tab===t?' pri':'')+'" data-a="aulatab" data-v="'+t+'" style="padding:8px 12px;min-height:40px">'+ATAB[t]+'</button>';}).join('')+'</div>';
+  var T=M.tab;
+  if(T==='antes'){
+    h+='<p class="muted">'+esc(a.intro)+'</p><div class="eyebrow">Phrases you\'ll hear · say each one out loud</div>'+a.before.map(function(c){return '<div class="row"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="grow"><b>'+esc(c.pt)+'</b><br><span class="small muted">'+esc(c.en)+'</span></div></div>';}).join('')+
+      '<div class="note"><span class="eyebrow">Listen out for</span><br>'+a.questions.map(function(q){return '• '+esc(q.q);}).join('<br>')+'</div><p class="small muted">Next: <b>Listen</b>, without the text.</p>';
+  }else if(T==='ouvir'){
+    h+='<div class="card" id="epaudio"><p class="small muted"><span class="spin"></span> Loading…</p></div><p class="small muted">'+(M.stage===0?'First time: no text. Just get the gist. Don\'t worry about every word; listen twice.':M.stage===1?'Now listen with the transcript open in your head: you\'ve read it, so try to hear every word. Try ×0.9 if it\'s fast.':'Last time: full speed, no text. You should follow almost all of it now.')+'</p>';
+  }else if(T==='perguntas'){
+    h+=a.questions.map(function(q,i){return '<div class="card"><b>'+esc(q.q)+'</b><div class="small" style="margin-top:6px">'+(M.shown[i]?esc(q.a):'<button class="link" data-a="aulaq" data-i="'+i+'">Answer it out loud, then check</button>')+'</div></div>';}).join('');
+  }else if(T==='texto'){
+    h+='<div class="row" style="gap:8px"><span class="eyebrow grow">Tap ▶ to hear a line · shadow the ones you like</span><button class="btn'+(M.pt?' pri':'')+'" data-a="aulatog" data-v="pt" style="padding:6px 12px">PT</button><button class="btn'+(M.en?' pri':'')+'" data-a="aulatog" data-v="en" style="padding:6px 12px">EN</button></div>'+
+      '<div style="display:flex;flex-direction:column;gap:8px">'+a.lines.map(function(l){return '<div class="row" style="align-items:flex-start;gap:10px"><button class="play" data-a="say" data-w="'+esc(l.speaker)+'" data-t="'+esc(l.pt)+'" aria-label="Play this line">'+ICON.play+'</button><div class="grow"><div class="eyebrow">'+esc(l.speaker)+'</div>'+(M.pt?'<div>'+esc(l.pt)+'</div>':'')+(M.en?'<div class="small muted">'+esc(l.en)+'</div>':'')+'</div></div>';}).join('')+'</div>';
+  }else if(T==='soa'){
+    h+='<p class="muted">Why it\'s hard to catch at full speed: what\'s written vs what you actually hear.</p>'+a.sounds.map(function(x){return '<div class="card"><div class="row" style="gap:10px;flex-wrap:wrap"><span class="chip">'+esc(x.written)+'</span><span>→</span><b style="color:var(--blue);font-size:18px">'+esc(x.said)+'</b></div><div class="small muted" style="margin-top:6px">'+esc(x.tip)+'</div></div>';}).join('');
+  }else if(T==='reconta'){
+    h+='<div class="note"><span class="eyebrow">Your task</span><br>'+esc(a.retell)+'</div><p class="small muted">Say it out loud first, at least twice. Then dictate or type your best go for corrections. The fixes become drills.</p><div id="fres"></div>';
+  }
+  setBody(h);
+  if(T==='ouvir'){if(epPlayer.src)drawPlayer();else if(!a.audio)$('#epaudio').innerHTML='<p class="small muted">The recording is still being made. Use the transcript lines for now.</p>';}
+  var last=cur.tabs[cur.tabs.length-1]===T,done=!!st[cur.k];
+  setFoot((T==='reconta'&&!M.checked?answerFoot('aularetell',''):'')+(last?(done?'<p class="small muted" style="text-align:center">'+esc(cur.lab)+' done ✓'+(M.stage<2?' · next stage tomorrow':'')+'</p>':'<button class="btn '+(T==='reconta'?'':'pri ')+'wide" data-a="aulafin">Finish '+esc(cur.lab.split(' · ')[0])+'</button>'):'<button class="btn pri wide" data-a="aulatab" data-v="'+cur.tabs[cur.tabs.indexOf(T)+1]+'">Next: '+ATAB[cur.tabs[cur.tabs.indexOf(T)+1]]+'</button>'));
+}
+function aulaFinish(){
+  var M=S.mode,a=M.a,cur=AST[M.stage];S.prefs.aulas=S.prefs.aulas||{};var st=Object.assign({},aulaSt(a.n));st[cur.k]=today();S.prefs.aulas[a.n]=st;save('me/prefs',S.prefs);
+  var x=theDay();x.aula=(x.aula||0)+1;S.days[x.date]=x;save('days/'+x.date,x);
+  toast(M.stage===2?'Lesson done ✓ Its phrases join your drills.':cur.lab.split(' · ')[0]+' done ✓ Come back tomorrow for the next stage.');
+  drawAula();
+}
+function aulaRetell(){
+  var M=S.mode,a=M.a,said=($('#ans')&&$('#ans').value||'').trim();if(!said){toast('Dictate or type what you said first.');return;}
+  if(!S.ai){toast('Claude isn\'t reachable in this view.');return;}
+  setFoot('<p class="muted"><span class="spin"></span> Checking…</p>');
+  ask('George, an English speaker learning Brazilian Portuguese (level '+myLevel().name+'), did a retell task after a listening lesson called "'+a.title+'". Task: '+a.retell+'\nThis is his own answer, dictated by a phone keyboard: never correct punctuation, capitals, accents or spelling, and ignore obvious speech-to-text slips.\n'+ME+'\nHis answer: "'+said+'"\nPick up to 3 of the most useful errors (wrong words, grammar, unnatural phrasing). Spoken São Paulo forms (tô, tá, cê, pra, a gente) are correct. Then write his answer as a Paulistano would say it, at his level, reusing phrases from the lesson where they fit.\nReply with JSON only: {"fixes":[{"said":"his words","ok":"corrected words","en":"English","why":"rule in 12 words or fewer"}],"better":"natural version"}','quick').then(function(r){
+    var fx=(r&&r.fixes||[]).filter(function(f){return f&&f.ok&&realFix(f.said||'',f.ok);}).slice(0,3);
+    fx.forEach(function(f){addMistake({said:f.said,ok:f.ok,en:f.en,why:f.why,type:'grammar'},'aula');});if(fx.length)saveSrs();
+    bump({speakSecs:60});M.checked=true;drawAula();
+    $('#fres').innerHTML='<div class="eyebrow">Corrections</div>'+(fx.length?fx.map(function(f){return '<div class="fix" style="align-self:stretch;max-width:none"><s>'+esc(f.said)+'</s> → <b>'+esc(f.ok)+'</b><br><span class="muted">'+esc(f.why||'')+'</span></div>';}).join(''):'<p>Nothing big to fix. Boa!</p>')+
+      (r&&r.better?'<div class="eyebrow" style="margin-top:8px">How a Paulistano would say it</div><div class="row"><button class="play" data-a="say" data-t="'+esc(r.better)+'" aria-label="Play">'+ICON.play+'</button><div class="grow">'+esc(r.better)+'</div></div><p class="small muted">Read it aloud once, then finish the lesson.</p>':'');
+  },function(){toast('Couldn\'t check that just now.');drawAula();});
+}
+function aulasHtml(){
+  var L=S.aulas||[];if(!L.length)return '<p class="small muted">Lessons are on their way.</p>';
+  return L.map(function(a){var g=aulaStage(a.n);return blk({a:'aula',attr:' data-n="'+a.n+'"',ic:g>=3?'✅':'🎓',c:'g',t:'Aula '+a.n+' · '+esc(a.title),s:esc(a.level+' · '+a.topic)+' · '+(g>=3?'done':g?'stage '+(g+1)+' of 3 next':'3 short stages over 3 days'),done:g>=3});}).join('');
 }
 
 /* ---------- actions ---------- */
@@ -1439,6 +1508,13 @@ function next(){
   S.chain=false;render();
 }
 var A={
+  aula:function(d){S.chain=false;startAula(d.n);},
+  aulatab:function(d){S.mode.tab=d.v;drawAula();},
+  aulastage:function(d){var M=S.mode,i=+d.v,st=aulaSt(M.a.n);if(i>0&&!st[AST[i-1].k]){toast('Finish '+AST[i-1].lab.split(' · ')[0]+' first.');return;}M.stage=i;M.tab=AST[i].tabs[0];drawAula();},
+  aulatog:function(d){S.mode[d.v]=!S.mode[d.v];drawAula();},
+  aulaq:function(d){S.mode.shown[+d.i]=1;drawAula();},
+  aulafin:function(){aulaFinish();},
+  aularetell:function(){aulaRetell();},
   mixnext:function(){mixNext();},
   mixshow:function(){var M=S.mode,c=M&&M.cur&&M.cur.x&&M.cur.x.c;if(!c)return;$('#ex').innerHTML='<div class="eyebrow">For example</div><div class="row"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="pt grow">'+esc(c.pt)+'</div></div><div class="small muted">'+esc(c.en)+'</div>';say(c.pt);},
   hint:function(d,el){el.outerHTML='<div class="hint">'+esc(d.t)+'</div>';},

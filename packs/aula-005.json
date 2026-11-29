@@ -1,0 +1,167 @@
+{
+ "id": "aula-005",
+ "n": 5,
+ "date": "2026-12-04",
+ "title": "Papo com o motorista",
+ "level": "A2+",
+ "topic": "Everyday Brazil",
+ "intro": "George takes an Uber in São Paulo. The driver wants to know everything. Listen for where George is going and what the driver says about the city.",
+ "speed": 0,
+ "before": [
+  {
+   "pt": "Pra onde a gente vai?",
+   "en": "Where are we going?"
+  },
+  {
+   "pt": "Pode ir pelo caminho mais rápido",
+   "en": "You can take the fastest route"
+  },
+  {
+   "pt": "O trânsito tá parado",
+   "en": "The traffic's at a standstill"
+  },
+  {
+   "pt": "Vai cair um temporal",
+   "en": "There's going to be a downpour"
+  },
+  {
+   "pt": "De onde você é?",
+   "en": "Where are you from?"
+  },
+  {
+   "pt": "Eu já ouvi falar",
+   "en": "I've heard of it"
+  },
+  {
+   "pt": "Vale a pena",
+   "en": "It's worth it"
+  },
+  {
+   "pt": "Pode me deixar aqui",
+   "en": "You can drop me here"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "motorista",
+   "pt": "Boa tarde! George, né? Pra Vila Madalena?",
+   "en": "Good afternoon! George, right? To Vila Madalena?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Isso. Pode ir pelo caminho mais rápido.",
+   "en": "That's it. You can take the fastest route."
+  },
+  {
+   "speaker": "motorista",
+   "pt": "O mais rápido hoje é difícil, viu? O trânsito tá parado na Rebouças.",
+   "en": "The fastest is tricky today, you know? Traffic's at a standstill on Rebouças."
+  },
+  {
+   "speaker": "george",
+   "pt": "Sério? Por quê?",
+   "en": "Really? Why?"
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Sexta-feira, fim de tarde, e ainda vai cair um temporal. Olha o céu!",
+   "en": "Friday, late afternoon, and there's a downpour coming. Look at the sky!"
+  },
+  {
+   "speaker": "george",
+   "pt": "Nossa, tá bem escuro mesmo.",
+   "en": "Wow, it really is dark."
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Você não é daqui, né? De onde você é?",
+   "en": "You're not from here, are you? Where are you from?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Sou da Inglaterra. Moro perto de Londres.",
+   "en": "I'm from England. I live near London."
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Londres! Lá chove todo dia, né? Então você tá acostumado.",
+   "en": "London! It rains every day there, right? So you're used to it."
+  },
+  {
+   "speaker": "george",
+   "pt": "Mais ou menos. Lá chove muito, mas é uma chuvinha. Aqui é um dilúvio!",
+   "en": "Sort of. It rains a lot, but it's drizzle. Here it's a flood!"
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Hahaha, verdade. E o que você tá achando de São Paulo?",
+   "en": "Ha, true. And what do you think of São Paulo?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Tô adorando. O pessoal é muito simpático e a comida é incrível.",
+   "en": "I'm loving it. People are really friendly and the food is amazing."
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Já foi no Mercadão? Tem que comer o sanduíche de mortadela.",
+   "en": "Have you been to the Mercadão? You have to eat the mortadella sandwich."
+  },
+  {
+   "speaker": "george",
+   "pt": "Já ouvi falar! Vale a pena?",
+   "en": "I've heard of it! Is it worth it?"
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Vale muito a pena. É gigante, dá pra dividir com a namorada.",
+   "en": "Totally worth it. It's huge, you can share it with your girlfriend."
+  },
+  {
+   "speaker": "george",
+   "pt": "Boa dica. Ó, pode me deixar aqui na esquina, por favor.",
+   "en": "Good tip. Look, you can drop me here on the corner, please."
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Beleza. Corre que já tá começando a chover! Boa tarde!",
+   "en": "Sure. Run, it's starting to rain! Good afternoon!"
+  }
+ ],
+ "sounds": [
+  {
+   "written": "né?",
+   "said": "né?",
+   "tip": "'Né' (= não é?) ends half of all sentences, like 'right?' or 'innit'."
+  },
+  {
+   "written": "tá bem escuro",
+   "said": "tá bein iscuro",
+   "tip": "'Bem' before an adjective means 'really': bem escuro, bem longe."
+  },
+  {
+   "written": "chuvinha",
+   "said": "chuvinha",
+   "tip": "'-inha/-inho' makes things small or friendly: chuvinha (drizzle), cafezinho."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Where is George going?",
+   "a": "Vila Madalena."
+  },
+  {
+   "q": "Why is the traffic bad?",
+   "a": "It's Friday late afternoon and a storm is coming."
+  },
+  {
+   "q": "How does George compare the rain?",
+   "a": "In London it's drizzle; in São Paulo it's a flood."
+  },
+  {
+   "q": "What does the driver recommend?",
+   "a": "The mortadella sandwich at the Mercadão."
+  }
+ ],
+ "retell": "Be the passenger: tell the driver where you're from, what you think of São Paulo, and ask for one tip. Out loud, 4–5 sentences."
+}

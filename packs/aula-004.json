@@ -1,0 +1,162 @@
+{
+ "id": "aula-004",
+ "n": 4,
+ "date": "2026-12-03",
+ "title": "A ceia de Natal",
+ "level": "A2+",
+ "topic": "Your life",
+ "intro": "Gabi and her mum plan Christmas Eve dinner. They talk fast and overlap a bit, like real family. Listen for who's coming and what they'll cook.",
+ "speed": 0,
+ "before": [
+  {
+   "pt": "A ceia de Natal",
+   "en": "Christmas Eve dinner"
+  },
+  {
+   "pt": "Quem vem esse ano?",
+   "en": "Who's coming this year?"
+  },
+  {
+   "pt": "Vai ser na casa de quem?",
+   "en": "At whose house will it be?"
+  },
+  {
+   "pt": "Fica por minha conta",
+   "en": "Leave it to me / I'll take care of it"
+  },
+  {
+   "pt": "Ele não come queijo",
+   "en": "He doesn't eat cheese"
+  },
+  {
+   "pt": "Tem que avisar",
+   "en": "We have to tell (them)"
+  },
+  {
+   "pt": "Tá bom, mãe",
+   "en": "OK, Mum"
+  },
+  {
+   "pt": "Vai dar certo",
+   "en": "It'll work out"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "mãe",
+   "pt": "Filha, a gente precisa decidir a ceia de Natal. Já é daqui a três semanas!",
+   "en": "Darling, we need to sort out Christmas Eve dinner. It's three weeks away!"
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Eu sei, mãe. Vai ser aqui em casa de novo, né?",
+   "en": "I know, Mum. It'll be here at home again, right?"
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Vai. A sua tia vem, os seus primos, a vó... e o George, claro.",
+   "en": "Yes. Your aunt's coming, your cousins, Grandma... and George, of course."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Então são umas doze pessoas.",
+   "en": "So that's about twelve people."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Mais ou menos. Eu tava pensando em fazer peru, arroz com passas e farofa.",
+   "en": "More or less. I was thinking of doing turkey, rice with raisins and farofa."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Mãe, ninguém gosta de arroz com passas!",
+   "en": "Mum, nobody likes rice with raisins!"
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Como assim ninguém gosta? É tradição!",
+   "en": "What do you mean nobody likes it? It's tradition!"
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Tá bom, tá bom. Mas lembra que o George não come queijo nem ovo.",
+   "en": "OK, OK. But remember George doesn't eat cheese or eggs."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Nem ovo? Nossa, então a maionese tá fora.",
+   "en": "Not even eggs? Gosh, so the mayonnaise salad is out."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Pode fazer a maionese, mãe, ele come o peru e a farofa.",
+   "en": "You can make the potato salad, Mum, he'll eat the turkey and the farofa."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "E a sobremesa? O pavê tem ovo...",
+   "en": "And dessert? The pavê has eggs..."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Faz um pudim pra todo mundo e uma salada de frutas pra ele.",
+   "en": "Make a flan for everyone and a fruit salad for him."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Boa ideia. A salada de frutas fica por sua conta, então.",
+   "en": "Good idea. The fruit salad is up to you, then."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Fica por minha conta. E eu ajudo com o peru também.",
+   "en": "I'll do it. And I'll help with the turkey too."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Ai, filha, vai dar tudo certo. Tô tão feliz que ele vem!",
+   "en": "Oh, darling, it'll all work out. I'm so happy he's coming!"
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Eu também, mãe. Eu também.",
+   "en": "Me too, Mum. Me too."
+  }
+ ],
+ "sounds": [
+  {
+   "written": "como assim?",
+   "said": "cumassim?",
+   "tip": "'Como assim?' (what do you mean?) runs together into one word."
+  },
+  {
+   "written": "nossa",
+   "said": "nossa / nó",
+   "tip": "'Nossa!' is surprise, like 'gosh!'. You'll hear it constantly."
+  },
+  {
+   "written": "tava",
+   "said": "tava",
+   "tip": "'Estava' is 'tava' in speech: eu tava pensando = I was thinking."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Where will dinner be?",
+   "a": "At Gabi's mum's house, again."
+  },
+  {
+   "q": "Roughly how many people?",
+   "a": "About twelve."
+  },
+  {
+   "q": "What does George not eat?",
+   "a": "Cheese and eggs."
+  },
+  {
+   "q": "What will Gabi make?",
+   "a": "A fruit salad, and she'll help with the turkey."
+  }
+ ],
+ "retell": "Imagine you're at the table: thank Gabi's mum for the dinner and say what you liked most, out loud, in 3–4 sentences."
+}

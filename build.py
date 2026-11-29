@@ -495,6 +495,42 @@ def build_extras():
     return extras
 
 
+# ---- Aulas: listening lessons (packs/aula-*.json) ------------------------------------
+# {"id":"aula-001","n":1,"date":"2026-11-30","title":"...","level":"A2","topic":"...","intro":"English",
+#  "speed":0, "before":[{"pt","en","note"?}], "lines":[{"speaker","pt","en"}],
+#  "sounds":[{"written","said","tip"}], "questions":[{"q","a"}], "retell":"English task"}
+def aula_file(x):
+    return f"aula-{int(x['n']):03d}-{slug(x['title'])}.mp3"
+
+
+def aula_audio(x):
+    pct = int(x.get("speed", 0))
+    out = en(f"Aula {x['n']}. {x['title']}.") + sil(700)
+    for l in x["lines"]:
+        v, p = voice_for(l["speaker"])
+        out += tts(l["pt"], v, p, rate(pct)) + sil(int(l.get("gap", 380)))
+    return out
+
+
+def build_aulas():
+    aulas = []
+    for p in sorted(PACKS.glob("aula-*.json")):
+        try:
+            x = json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            sys.exit(f"\n❌ {p.name} isn't valid JSON: {e}")
+        if not x.get("n") or not x.get("title") or not x.get("lines"):
+            sys.exit(f"\n❌ {p.name} needs 'n', 'title' and 'lines'")
+        f = AUDIO / aula_file(x)
+        vstamp, vsp = f.with_suffix(".voices"), speakers_in(x)
+        if FORCE or not f.exists() or voices_stale(vstamp, vsp):
+            export(aula_audio(x), f, f"Aula {x['n']} · {x['title']}")
+            vstamp.write_text(voice_sig(vsp))
+            print(f"   🎧 {f.name}")
+        aulas.append(x)
+    return aulas
+
+
 # ---- Speaking core (packs/speaking-*.json): audio drill tracks + printable answer sheet --
 # {"id","title","intro","topics":{key:name},"tracks":[["A",topic,...],...],
 #  "cards":[{"topic","en","pt","heard"?,"q"?,"q_speaker"?,"frame"?,"swaps"?:[...]}]}
@@ -670,7 +706,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
     packs = []
     for p in sorted(PACKS.glob("*.json")):
-        if p.name.startswith(("extras-", "speaking-", "treino-", "anki-")):
+        if p.name.startswith(("extras-", "speaking-", "treino-", "anki-", "aula-")):
             continue
         try:
             pack = json.loads(p.read_text(encoding="utf-8"))
@@ -702,6 +738,7 @@ def main():
             print(f"   🃏 {fname} ({build_deck(pack, DECKS / fname, eps_, did, name)} notes)")
         vstamp.write_text(voice_sig(vsp))
     extras = build_extras()
+    build_aulas()
     speaking = build_speaking()
     write_feed_and_index(packs, extras, speaking)
     try:  # Treino app: card data + one short clip per line (never blocks the podcast build)

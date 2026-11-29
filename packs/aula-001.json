@@ -1,0 +1,167 @@
+{
+ "id": "aula-001",
+ "n": 1,
+ "date": "2026-11-30",
+ "title": "Na padaria, antes do trabalho",
+ "level": "A2",
+ "topic": "Everyday Brazil",
+ "intro": "George stops at the bakery on his way to work. Seu Zé, the owner, likes a chat.",
+ "speed": 0,
+ "before": [
+  {
+   "pt": "O de sempre?",
+   "en": "The usual?"
+  },
+  {
+   "pt": "Me vê um pingado",
+   "en": "Can I get a coffee with a dash of milk"
+  },
+  {
+   "pt": "Na chapa",
+   "en": "Toasted on the griddle (bread with butter)"
+  },
+  {
+   "pt": "Tô atrasado",
+   "en": "I'm late"
+  },
+  {
+   "pt": "Tá puxado",
+   "en": "It's tough / hard going"
+  },
+  {
+   "pt": "Fica pra próxima",
+   "en": "Next time, then"
+  },
+  {
+   "pt": "Pode passar no débito?",
+   "en": "Can I pay by debit card?"
+  },
+  {
+   "pt": "Bom trabalho!",
+   "en": "Have a good day at work!"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "seu zé",
+   "pt": "Bom dia, George! O de sempre?",
+   "en": "Morning, George! The usual?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Bom dia, Seu Zé! Hoje não. Me vê um pingado e um pão na chapa, por favor.",
+   "en": "Morning! Not today. Can I get a coffee with a dash of milk and a toasted roll, please."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Opa, mudou o pedido! Tá tudo bem?",
+   "en": "Oh, changed your order! Everything ok?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Tá, sim. É que eu tô meio atrasado, então quero uma coisa rápida.",
+   "en": "Yes. It's just I'm a bit late, so I want something quick."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Ih, segunda-feira é sempre assim, né? Todo mundo correndo.",
+   "en": "Mondays are always like this, right? Everyone rushing."
+  },
+  {
+   "speaker": "george",
+   "pt": "Pois é. E essa semana tá puxada lá no trabalho.",
+   "en": "Exactly. And this week is tough at work."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Mas você trabalha com o quê mesmo? Eu sempre esqueço.",
+   "en": "What do you do again? I always forget."
+  },
+  {
+   "speaker": "george",
+   "pt": "Trabalho com câmbio. Cuido do relacionamento com os bancos.",
+   "en": "I work in FX. I look after the relationships with the banks."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Câmbio! Então me fala: o dólar vai subir ou vai cair?",
+   "en": "FX! So tell me: is the dollar going up or down?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Ah, Seu Zé, se eu soubesse, eu não tava aqui, tava na praia!",
+   "en": "If I knew that, I wouldn't be here, I'd be on the beach!"
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Hahaha, boa! Ó, o seu pingado. O pão já vem.",
+   "en": "Ha, good one! Here's your coffee. The bread's coming."
+  },
+  {
+   "speaker": "george",
+   "pt": "Valeu. Quanto deu tudo?",
+   "en": "Thanks. How much is it all?"
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Deu nove e cinquenta.",
+   "en": "It comes to nine fifty."
+  },
+  {
+   "speaker": "george",
+   "pt": "Pode passar no débito?",
+   "en": "Can I pay by debit?"
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Pode, claro. Aproxima aí... Pronto, passou.",
+   "en": "Sure. Tap it there... Done, it went through."
+  },
+  {
+   "speaker": "george",
+   "pt": "Beleza. Amanhã eu venho com mais calma pra gente conversar.",
+   "en": "Great. Tomorrow I'll come with more time so we can chat."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Fica pra próxima, então. Bom trabalho, George!",
+   "en": "Next time, then. Have a good day at work, George!"
+  }
+ ],
+ "sounds": [
+  {
+   "written": "estou",
+   "said": "tô",
+   "tip": "'Estou' is almost always 'tô' in speech: tô atrasado, tô cansado."
+  },
+  {
+   "written": "está",
+   "said": "tá",
+   "tip": "Same with 'está': 'tá puxado', 'tá tudo bem?'."
+  },
+  {
+   "written": "me vê",
+   "said": "mi vê",
+   "tip": "Unstressed 'e' at the end of little words sounds like 'i': 'mi vê', 'di casa'."
+  }
+ ],
+ "questions": [
+  {
+   "q": "What does George order today?",
+   "a": "A pingado (coffee with a dash of milk) and a pão na chapa (toasted roll)."
+  },
+  {
+   "q": "Why does he want something quick?",
+   "a": "He's a bit late for work."
+  },
+  {
+   "q": "What does Seu Zé ask about his job?",
+   "a": "Whether the dollar will go up or down."
+  },
+  {
+   "q": "How does George pay?",
+   "a": "By debit card (tapping it)."
+  }
+ ],
+ "retell": "Retell the scene as George, in the past: Hoje de manhã eu fui na padaria... Say what you ordered, what you talked about and how you paid."
+}
