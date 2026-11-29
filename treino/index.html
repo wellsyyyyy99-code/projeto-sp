@@ -1129,12 +1129,12 @@ function logVoice(r,s,t){
     if(pass){if(st.pass&&r.twist)st.pass2=st.pass2||t;else st.pass=st.pass||t;}
     S.sitState[s.id]=st;save('me/sits',{s:S.sitState});}
   var fx=(r.fixes||[]).filter(function(f){return f&&f.ok&&realFix(f.said,f.ok);});fx.forEach(function(f){addMistake(f,'voice:'+(s?s.id:'chat'));});saveSrs();
-  var m=clamp(+r.mins||8,1,90),secs=Math.round(m*60*0.6),o={speakSecs:secs,tSp:m*60};if(s||r.aula){o.chats=1;}
+  var m=clamp(+r.mins||8,1,90),secs=Math.round(m*60*0.6),o={speakSecs:secs,tSp:m*60};if(s||r.aula){o.chats=1;}if(r.kind==='fala')o.fala=1;
   if(r.kind==='exam')o.exam=1;
   bumpOn(t,o);if((s||r.aula)&&t===today())theDay().r2=1;
   var id=t+'-v'+Date.now().toString(36);
   if(s||r.aula)S.sessions.push({date:t,score:score});
-  save('sessions/'+id,{date:t,ts:Date.now(),kind:s?'voice':r.aula?'aula':'voicechat',sit:s?s.id:(r.aula?'aula-'+r.aula:''),char:s?s.char:(r.char||'Rafa'),twist:r.twist?'voice-mode twist':'',mins:m,speakSecs:secs,turns:0,score:score,pass:pass,goalsDone:gd,goalsAll:ga,fixes:fx,used:[],words:r.words||[],better:[],summary:r.summary||'',log:[],synced:false});
+  save('sessions/'+id,{date:t,ts:Date.now(),kind:s?'voice':r.aula?'aula':r.kind==='fala'?'fala':'voicechat',sit:s?s.id:(r.aula?'aula-'+r.aula:''),char:s?s.char:(r.char||'Rafa'),twist:r.twist?'voice-mode twist':'',mins:m,speakSecs:secs,turns:0,score:score,pass:pass,goalsDone:gd,goalsAll:ga,fixes:fx,used:[],words:r.words||[],better:[],summary:r.summary||'',log:[],synced:false});
   return {score:score,pass:pass,gd:gd,ga:ga,fx:fx,secs:secs};
 }
 function importVoice(){
@@ -1306,6 +1306,15 @@ var TOPICS=[
 var FALA_T=[120,90,60];
 function topicToday(){var a=S.ready&&aulaNow();if(a&&a.fala)return {pt:a.fala.pt,en:a.fala.en,help:(a.before||[]).slice(0,4).map(function(b){return b.pt;})};var n=diffDays('2026-11-01',today());return TOPICS[((n%TOPICS.length)+TOPICS.length)%TOPICS.length];}
 function beep(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=beep.ac||(beep.ac=new A()),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=0.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.35);}catch(e){}try{navigator.vibrate&&navigator.vibrate(300);}catch(e){}}
+function falaPrompt(tp){
+  var a=aulaNow(),L=S.ready?myLevel():{name:'A2'};
+  return 'Treino · Fala livre (4/3/2 fluency practice). Topic: "'+tp.pt+'" ('+tp.en+').\n'+
+  'I am George, an English learner of Brazilian Portuguese (level '+L.name+'). I will talk about this topic three times: about 2 minutes, then 1½, then 1, telling the same story faster each time.\n'+
+  'While I talk, do NOT interrupt, correct or ask questions: reply only with a short "Uhum..." or "Aham" so I keep going. When I say "de novo", reply only "Bora, de novo, mais rápido!". If I say "pera", reply only "Fica à vontade".\n'+
+  (a?'Phrases from my current lesson I should try to use: '+(a.before||[]).map(function(b){return b.pt;}).join(' | ')+'\n':'')+
+  'When I say "fim": in English, tell me (1) what went well, (2) up to 5 fixes as ✗ what I said → ✓ the natural São Paulo version, (3) which lesson phrases I used, (4) one note on fluency (long pauses, English words, restarts) and how the third go compared with the first, (5) a score out of 10. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), kind: "fala", topic, mins, score, fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the result as a block starting 📋 TREINO LOG instead.\n'+
+  'Reply now only with: "Pode começar! Fala sobre: '+tp.pt+'."';
+}
 function startFala(){
   var tp=topicToday();S.mode={k:'fala',tp:tp,r:0,left:FALA_T[0],run:false};
   openMode('Fala livre','','');drawFala();
@@ -1320,7 +1329,7 @@ function drawFala(){
   setBody('<div class="eyebrow">Talk about</div><div class="prompt">'+esc(tp.pt)+'</div><div class="small muted">'+esc(tp.en)+'</div><div class="chips">'+tp.help.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div><div class="chips" style="margin-top:4px">'+dots+'</div>'+
     '<div class="timer" id="ftime" aria-live="off">'+fmtT(M.left)+'</div>'+
     '<p class="small muted" style="text-align:center">'+(M.r===0?'Talk out loud for the whole time. Don\'t stop to look things up: go around gaps.':'Same story again, a bit faster. Don\'t add new things.')+'</p>');
-  setFoot(M.run?'<button class="btn wide" data-a="falastop">Stop early</button>':'<button class="btn pri wide" data-a="falago" style="min-height:60px;font-size:18px">Start round '+(M.r+1)+'</button>');
+  setFoot(M.run?'<button class="btn wide" data-a="falastop">Stop early</button>':'<button class="btn pri wide" data-a="falago" style="min-height:60px;font-size:18px">Start round '+(M.r+1)+'</button>'+(M.r===0?'<button class="btn wide" data-a="falavoice">Do it with Claude listening (full feedback)</button><div class="tiny muted" style="text-align:center">Copies a prompt: paste it in a new Claude chat, tap voice mode, talk. Say <b>de novo</b> between rounds and <b>fim</b> at the end.</div>':''));
 }
 function falaGo(){
   var M=S.mode;if(!M||M.k!=='fala'||M.run)return;M.run=true;M.left=FALA_T[M.r];M.end=Date.now()+M.left*1000;drawFala();
@@ -1591,6 +1600,7 @@ function next(){
   S.chain=false;render();
 }
 var A={
+  falavoice:function(){var M=S.mode,t=falaPrompt(M.tp);try{navigator.clipboard.writeText(t).then(function(){toast('Copied. Paste it into a new Claude chat, then tap voice mode.');},function(){toast('Couldn\'t copy here.');});}catch(e){toast('Couldn\'t copy here.');}},
   today:function(){S.chain='today';runStep(nextStep());},
   step:function(d){S.chain='today';runStep(STEPS.filter(function(s){return s.k===d.k;})[0]);},
   loop:function(){S.chain=false;startLoop();},
