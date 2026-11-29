@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-11-28",
+   "date": "2026-11-29",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Sábado, bom dia!",
-      "en": "Hey, sufferer! Saturday, good morning!"
+      "pt": "E aí, sofredor! Domingo, né? Bom dia!",
+      "en": "Hey, sufferer! Sunday, right? Good morning!"
      },
      {
-      "pt": "Ontem eu peguei o metrô lotado pra ir na Vila Madalena.",
-      "en": "Yesterday I took the packed metro to Vila Madalena."
+      "pt": "O Caio me falou que cê luta bem, mas que cê dança muito mal, hahaha.",
+      "en": "Caio told me you fight well, but that you dance really badly, hahaha."
      },
      {
-      "pt": "Peguei a linha verde, e a Vila Madalena é a última estação, não tem como errar.",
-      "en": "I took the green line, and Vila Madalena is the last station, you can't go wrong."
+      "pt": "Fechou, na sexta tem forró e a galera toda vai, cê vai também, né?",
+      "en": "Deal, on Friday there's forró and the whole crowd is going, you're coming too, right?"
      },
      {
-      "pt": "Na volta, eu quero pegar um ônibus que passa na Paulista.",
-      "en": "On the way back, I want to take a bus that goes along Paulista."
+      "pt": "Se alguém falar rápido demais, é só pedir: mais devagar, por favor!",
+      "en": "If someone talks too fast, just ask: slower, please!"
      }
     ],
     "q": {
-     "pt": "E o Tottenham, sofredor? Pra cê, quem é o pior jogador do time?",
-     "en": "And Tottenham, sufferer? In your opinion, who's the worst player in the team?"
+     "pt": "Bora marcar um café antes do forró? Na padaria, como cê pede um café com leite?",
+     "en": "Shall we meet for a coffee before the forró? At the bakery, how do you ask for a coffee with milk?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "No episódio, o George pega o metrô pra Vila Madalena. E o seu dia hoje? Escreve três frases no passado: \"Hoje eu fui… / Hoje eu peguei… / Hoje eu comi…\"",
-    "en": "In the episode, George takes the metro to Vila Madalena. And your day today? Write three sentences in the past tense: \"Today I went… / Today I took… / Today I ate…\""
+    "pt": "No episódio, o George faz amizade com o Caio depois do boxe. E o seu dia hoje? Escreve três frases no passado: \"Hoje eu fui… / Hoje eu fiz… / Hoje eu conheci…\"",
+    "en": "In the episode, George makes friends with Caio after boxing. And your day today? Write three sentences in the past tense: \"Today I went… / Today I did… / Today I met…\""
    }
   }
  ]
