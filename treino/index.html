@@ -549,7 +549,8 @@ function boot(){
 /* ---------- screens ---------- */
 function toast(msg){var o=$('.toast');if(o)o.remove();var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.remove();},4200);}
 function mins(s){return Math.round((s||0)/60);}
-function streak(){var n=0,d=today();if(studyMin(d)<10)d=addDays(d,-1);while(studyMin(d)>=10){n++;d=addDays(d,-1);}return n;}
+var REST={'2026-11-29':1}; /* set-up day for the new Treino: never breaks a streak */
+function streak(){var n=0,d=today();if(studyMin(d)<10)d=addDays(d,-1);while(studyMin(d)>=10||REST[d]){if(!REST[d])n++;d=addDays(d,-1);}return n;}
 function syncLine(){
   var m={wait:'Loading your saved progress…',slow:'Still trying to reach your saved progress. What you do now is kept on this phone.',ok:'',err:'Could not save to your account just now. Progress is kept on this phone and will sync next time.',none:'Not signed in here, so progress stays on this phone only.'}[S.dbState];
   return m?'<p class="tiny muted">'+esc(m)+'</p>':'';

@@ -116,6 +116,11 @@ audio before George sees them: rewrite `packs/treino-cards.json` as `{"about": â
 (indent 1, UTF-8; leave out cards George removed), and commit it together with `packs/treino-daily.json` in step 1, so one build records
 everything and the publish sync at the end brings it to the app.
 
+## Restart on 30 Nov 2026
+Sunday 29 Nov was a set-up day for the new Treino: George did not study and that is expected. On 30 Nov do not report it
+as a missed day or say he did nothing yesterday: the note should welcome him to day 1 of the new routine (Aula 1, Start today).
+From 1 Dec, report yesterday as usual.
+
 ## One lesson drives the day (since 29 Nov 2026)
 The current lesson is the lowest-numbered `packs/aula-NNN.json` that `me/prefs.aulas[n].s3` does not mark done.
 Build Rafa's note on it: same topic or a follow-up to its story, using 2â€“3 of its `before` phrases naturally,
