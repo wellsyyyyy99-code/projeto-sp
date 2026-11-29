@@ -15,6 +15,11 @@ Copy the shape of `packs/aula-007.json` exactly: `id`, `n`, `date`, `title` (Por
 `before` (8–10 phrases that occur in the dialogue, `pt`/`en`), `lines` (24–34 lines, `speaker`/`pt`/`en`),
 `sounds` (3–4: `written`, `said`, `tip` on how it really sounds), `questions` (4–5 English `q` with short `a`),
 `retell` (an English speaking task that makes him reuse the phrases about his own life).
+Also: `fala` {`pt`, `en`}: a Fala livre topic about George's own life that reuses the lesson's phrases;
+`scene` {`char` (a VOICES speaker), `place` (Portuguese), `brief` (English), `goals` (4 English goals he must do)}:
+a role-play continuing the lesson's situation; `grammar` {`title`, `rule` (2–3 plain English sentences),
+`examples` (3 {`pt`,`en`} taken from or close to the dialogue), `practice` (3 {`en`,`pt`} to say aloud)}: ONE point
+that the dialogue uses heavily, in a sensible order across lessons (don't repeat a point from the last 10 lessons).
 - Denser than a story episode: natural, unscripted-sounding São Paulo speech at native speed: fillers (tipo, né,
   então, aí, sabe?), contractions (tô, tá, cê, pra), interruptions, a little slang. Level: one step above the level in
   `sys/plan` or his last Sunday score (A2 → A2+/B1). Lines up to ~20 words.
