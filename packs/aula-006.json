@@ -161,7 +161,41 @@
  "retell": "Explain your real job to a Brazilian colleague in 4–5 sentences: what you do, who you work with, and one thing you're working on this week.",
  "fala": {
   "pt": "O seu trabalho esta semana",
-  "en": "What you're working on this week, who with, and what's urgent"
+  "en": "What you're working on this week, who with, and what's urgent",
+  "frames": [
+   "Essa semana eu tô trabalhando em…",
+   "Eu trabalho com…",
+   "O mais urgente é…",
+   "Eu preciso…",
+   "Ficou de…",
+   "Até sexta eu quero…"
+  ],
+  "model": [
+   {
+    "pt": "Eu trabalho com câmbio, numa plataforma em Londres.",
+    "en": "I work in FX, at a platform in London."
+   },
+   {
+    "pt": "Eu cuido do relacionamento com os bancos.",
+    "en": "I look after the relationships with the banks."
+   },
+   {
+    "pt": "Essa semana eu tô trabalhando num cliente novo.",
+    "en": "This week I'm working on a new client."
+   },
+   {
+    "pt": "O mais urgente é terminar os testes.",
+    "en": "The most urgent thing is finishing the tests."
+   },
+   {
+    "pt": "O banco ficou de mandar os dados, mas ainda não mandou.",
+    "en": "The bank was supposed to send the details, but hasn't yet."
+   },
+   {
+    "pt": "Até sexta eu quero terminar tudo.",
+    "en": "By Friday I want to finish everything."
+   }
+  ]
  },
  "scene": {
   "char": "Bia",

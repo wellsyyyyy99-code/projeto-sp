@@ -169,6 +169,8 @@ def collect():
             clip(l.get("pt"), l.get("speaker", "rafa"))
         for b in x.get("before", []):
             card({"k": "chunk", "aula": n, "topic": "aula", "en": b.get("en"), "pt": b.get("pt"), "note": b.get("note")})
+        for m in (x.get("fala") or {}).get("model", []):
+            clip(m.get("pt"), "george")
         g = x.get("grammar") or {}
         for ex in g.get("examples", []):
             clip(ex.get("pt"), "george")

@@ -166,7 +166,41 @@
  "retell": "Phone the clinic yourself, out loud: book an appointment for a different problem (e.g. dor nas costas) and ask how much it costs.",
  "fala": {
   "pt": "A última vez que você ficou doente",
-  "en": "The last time you were ill: what you had, what you did, how long it lasted"
+  "en": "The last time you were ill: what you had, what you did, how long it lasted",
+  "frames": [
+   "A última vez que eu fiquei doente foi…",
+   "Eu tava com…",
+   "Eu fiquei … dias em casa",
+   "Eu tomei…",
+   "Eu fui no médico / não fui no médico",
+   "Depois de … dias eu melhorei"
+  ],
+  "model": [
+   {
+    "pt": "A última vez que eu fiquei doente foi em outubro.",
+    "en": "The last time I was ill was in October."
+   },
+   {
+    "pt": "Eu tava com febre e dor de garganta.",
+    "en": "I had a fever and a sore throat."
+   },
+   {
+    "pt": "Eu fiquei três dias em casa.",
+    "en": "I stayed at home for three days."
+   },
+   {
+    "pt": "Eu não fui no médico, só tomei remédio.",
+    "en": "I didn't go to the doctor, I just took medicine."
+   },
+   {
+    "pt": "Eu dormi muito e bebi muita água.",
+    "en": "I slept a lot and drank lots of water."
+   },
+   {
+    "pt": "Depois de uns quatro dias eu melhorei.",
+    "en": "After about four days I got better."
+   }
+  ]
  },
  "scene": {
   "char": "atendente",

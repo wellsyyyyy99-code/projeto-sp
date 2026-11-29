@@ -166,7 +166,41 @@
  "retell": "Be the passenger: tell the driver where you're from, what you think of São Paulo, and ask for one tip. Out loud, 4–5 sentences.",
  "fala": {
   "pt": "A sua cidade",
-  "en": "Where you're from: the weather, the traffic, what to see and eat there"
+  "en": "Where you're from: the weather, the traffic, what to see and eat there",
+  "frames": [
+   "Eu moro em…",
+   "Fica perto de…",
+   "Lá o tempo é…",
+   "O trânsito é…",
+   "Tem que conhecer…",
+   "O que eu mais gosto é…"
+  ],
+  "model": [
+   {
+    "pt": "Eu moro em Brentwood, perto de Londres.",
+    "en": "I live in Brentwood, near London."
+   },
+   {
+    "pt": "Em janeiro eu vou voltar pra Colchester.",
+    "en": "In January I'm going back to Colchester."
+   },
+   {
+    "pt": "Lá chove muito e faz frio no inverno.",
+    "en": "It rains a lot there and it's cold in winter."
+   },
+   {
+    "pt": "O trânsito em Londres é ruim, então eu vou de trem.",
+    "en": "The traffic in London is bad, so I go by train."
+   },
+   {
+    "pt": "Quem visita tem que conhecer os pubs.",
+    "en": "Anyone who visits has to see the pubs."
+   },
+   {
+    "pt": "O que eu mais gosto é que é tudo perto.",
+    "en": "What I like most is that everything is close."
+   }
+  ]
  },
  "scene": {
   "char": "motorista",

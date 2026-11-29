@@ -21,7 +21,7 @@ Copy the shape of `packs/aula-007.json` exactly: `id`, `n`, `date`, `title` (Por
 `before` (8–10 phrases that occur in the dialogue, `pt`/`en`), `lines` (24–34 lines, `speaker`/`pt`/`en`),
 `sounds` (3–4: `written`, `said`, `tip` on how it really sounds), `questions` (4–5 English `q` with short `a`),
 `retell` (an English speaking task that makes him reuse the phrases about his own life).
-Also: `fala` {`pt`, `en`}: a Fala livre topic about George's own life that reuses the lesson's phrases;
+Also: `fala` {`pt`, `en`, `frames` (6 sentence starters for that topic, e.g. "Eu acordo às…"), `model` (6 {`pt`,`en`}: a short example answer at his level, true to his life)}: a Fala livre topic about George's own life;
 `scene` {`char` (a VOICES speaker), `place` (Portuguese), `brief` (English), `goals` (4 English goals he must do)}:
 a role-play continuing the lesson's situation; `grammar` {`title`, `rule` (2–3 plain English sentences),
 `examples` (3 {`pt`,`en`} taken from or close to the dialogue), `practice` (3 {`en`,`pt`} to say aloud)}: ONE point

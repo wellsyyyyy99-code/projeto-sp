@@ -1304,41 +1304,51 @@ var TOPICS=[
  {pt:'O Natal e o Réveillon',en:'How you spend Christmas and New Year, and this year\'s plans',help:['No Natal a gente…','Esse ano eu vou…','O que eu mais gosto é…']}
 ];
 var FALA_T=[120,90,60];
-function topicToday(){var a=S.ready&&aulaNow();if(a&&a.fala)return {pt:a.fala.pt,en:a.fala.en,help:(a.before||[]).slice(0,4).map(function(b){return b.pt;})};var n=diffDays('2026-11-01',today());return TOPICS[((n%TOPICS.length)+TOPICS.length)%TOPICS.length];}
+function falaT(){return S.ready&&myLevel().i<=2?[90,60,45]:[120,90,60];}
+function topicToday(){var a=S.ready&&aulaNow();if(a&&a.fala)return {pt:a.fala.pt,en:a.fala.en,help:a.fala.frames||(a.before||[]).slice(0,4).map(function(b){return b.pt;}),model:a.fala.model||[]};var n=diffDays('2026-11-01',today());return TOPICS[((n%TOPICS.length)+TOPICS.length)%TOPICS.length];}
 function beep(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=beep.ac||(beep.ac=new A()),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=0.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.35);}catch(e){}try{navigator.vibrate&&navigator.vibrate(300);}catch(e){}}
 function falaPrompt(tp){
   var a=aulaNow(),L=S.ready?myLevel():{name:'A2'};
   return 'Treino · Fala livre (4/3/2 fluency practice). Topic: "'+tp.pt+'" ('+tp.en+').\n'+
-  'I am George, an English learner of Brazilian Portuguese (level '+L.name+'). I will talk about this topic three times: about 2 minutes, then 1½, then 1, telling the same story faster each time.\n'+
+  'I am George, an English learner of Brazilian Portuguese (level '+L.name+'). I will talk about this topic three times, telling the same story faster each time.\n'+
+  (tp.model&&tp.model.length?'First, before round 1, read me this short example answer slowly, one sentence at a time, then give me a moment to plan: '+tp.model.map(function(x){return x.pt;}).join(' ')+'\n':'')+
   'While I talk, do NOT interrupt, correct or ask questions: reply only with a short "Uhum..." or "Aham" so I keep going. When I say "de novo", reply only "Bora, de novo, mais rápido!". If I say "pera", reply only "Fica à vontade".\n'+
   (a?'Phrases from my current lesson I should try to use: '+(a.before||[]).map(function(b){return b.pt;}).join(' | ')+'\n':'')+
   'When I say "fim": in English, tell me (1) what went well, (2) up to 5 fixes as ✗ what I said → ✓ the natural São Paulo version, (3) which lesson phrases I used, (4) one note on fluency (long pauses, English words, restarts) and how the third go compared with the first, (5) a score out of 10. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), kind: "fala", topic, mins, score, fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the result as a block starting 📋 TREINO LOG instead.\n'+
-  'Hints: before EACH round (at the start, and every time I say "de novo"), say the topic and these helper phrases slowly so I can use them: '+(tp.help||[]).join(' | ')+'. Then say "Pode começar!" and stay quiet (only "Uhum..."). Round lengths: tell me before each round "Agora dois minutos" / "Agora um minuto e meio" / "Agora um minuto".\n'+
+  'Hints: before EACH round (at the start, and every time I say "de novo"), say the topic and these helper phrases slowly so I can use them: '+(tp.help||[]).join(' | ')+'. Then say "Pode começar!" and stay quiet (only "Uhum..."). Round lengths: tell me before each round how long it is: '+(falaT()[0]===90?'"Agora um minuto e meio" / "Agora um minuto" / "Agora quarenta e cinco segundos"':'"Agora dois minutos" / "Agora um minuto e meio" / "Agora um minuto"')+'. Give fewer helper phrases each round: all of them before round 1, half before round 2, none before round 3.\n'+
   'Start now with the hints for round 1.';
 }
 function startFala(){
-  var tp=topicToday();S.mode={k:'fala',tp:tp,r:0,left:FALA_T[0],run:false};
+  var tp=topicToday(),T=falaT();S.mode={k:'fala',tp:tp,r:0,T:T,left:T[0],run:false,prep:!!(tp.model&&tp.model.length),en:false};
   openMode('Fala livre','','');drawFala();
 }
 function drawFala(){
-  var M=S.mode,tp=M.tp;
+  var M=S.mode,tp=M.tp,FALA_T=M.T;
+  if(M.prep){
+    setBody('<div class="eyebrow">Step 1 · Prepare (1–2 min)</div><div class="prompt">'+esc(tp.pt)+'</div><div class="small muted">'+esc(tp.en)+'</div>'+
+      '<div class="row" style="gap:8px"><span class="eyebrow grow">Listen to an example</span><button class="btn'+(M.en?' pri':'')+'" data-a="falaen" style="padding:6px 12px">EN</button></div>'+
+      tp.model.map(function(x){return '<div class="row" style="align-items:flex-start"><button class="play" data-a="say" data-t="'+esc(x.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="grow"><div>'+esc(x.pt)+'</div>'+(M.en?'<div class="small muted">'+esc(x.en)+'</div>':'')+'</div></div>';}).join('')+
+      '<div class="note"><span class="eyebrow">Now plan yours</span><br>Pick 4–5 of these starters and think what YOU would say after each. Don\'t write it out: just know your story.</div><div class="chips">'+tp.help.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div>');
+    setFoot('<button class="btn wide" data-a="falaplay">▶ Play the whole example</button><button class="btn pri wide" data-a="falaready" style="min-height:56px">I\'m ready: round 1</button>');return;
+  }
   var dots=FALA_T.map(function(s,i){return '<span class="pill '+(i<M.r?'good':i===M.r?'warn':'off')+'">'+(i+1)+' · '+(s>=60?(s/60)+' min':s+' s')+'</span>';}).join(' ');
   if(M.r>=FALA_T.length){
     setBody('<div class="eyebrow">Done: same talk, three times, faster each go</div><div class="prompt">'+esc(tp.pt)+'</div><p class="muted">The third go is usually the most fluent: the words you needed are already warmed up. Want corrections? Dictate or type what you said in round 3 (keyboard mic is fine), and you\'ll get up to 3 fixes. They become drills.</p><div id="fres"></div>');
     setFoot(answerFoot('falacheck','')+'<button class="btn wide" data-a="next">'+(S.chain==='today'?'Skip corrections, continue':'Skip corrections')+'</button>');return;
   }
-  setBody('<div class="eyebrow">Talk about</div><div class="prompt">'+esc(tp.pt)+'</div><div class="small muted">'+esc(tp.en)+'</div><div class="chips">'+tp.help.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div><div class="chips" style="margin-top:4px">'+dots+'</div>'+
+  var hints=M.r===0?tp.help:M.r===1?tp.help.filter(function(x,i){return i%2===0;}):[];
+  setBody('<div class="eyebrow">Talk about</div><div class="prompt">'+esc(tp.pt)+'</div><div class="small muted">'+esc(tp.en)+'</div>'+(hints.length?'<div class="chips">'+hints.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div>':'<div class="small muted">No hints this time: you know your story.</div>')+'<div class="chips" style="margin-top:4px">'+dots+'</div>'+
     '<div class="timer" id="ftime" aria-live="off">'+fmtT(M.left)+'</div>'+
     '<p class="small muted" style="text-align:center">'+(M.r===0?'Talk out loud for the whole time. Don\'t stop to look things up: go around gaps.':'Same story again, a bit faster. Don\'t add new things.')+'</p>');
   setFoot(M.run?'<button class="btn wide" data-a="falastop">Stop early</button>':'<button class="btn pri wide" data-a="falago" style="min-height:60px;font-size:18px">Start round '+(M.r+1)+'</button>'+(M.r===0?'<button class="btn wide" data-a="falavoice">Do it with Claude listening (full feedback)</button><div class="tiny muted" style="text-align:center">Copies a prompt: paste it in a new Claude chat, tap voice mode. Claude reads you the hints before each round. Say <b>de novo</b> between rounds and <b>fim</b> at the end. Tip: keep this screen open on your laptop for the timer.</div>':''));
 }
 function falaGo(){
-  var M=S.mode;if(!M||M.k!=='fala'||M.run)return;M.run=true;M.left=FALA_T[M.r];M.end=Date.now()+M.left*1000;drawFala();
+  var M=S.mode;if(!M||M.k!=='fala'||M.run)return;var FALA_T=M.T;M.run=true;M.left=FALA_T[M.r];M.end=Date.now()+M.left*1000;drawFala();
   try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){M.lock=l;}).catch(function(){});}catch(e){}
   M.tick=setInterval(function(){if(S.mode!==M){clearInterval(M.tick);return;}lastAct=Date.now();M.left=Math.max(0,Math.ceil((M.end-Date.now())/1000));var el=$('#ftime');if(el)el.textContent=fmtT(M.left);if(M.left<=0)falaStop(true);},250);
 }
 function falaStop(full){
-  var M=S.mode;if(!M||!M.run)return;clearInterval(M.tick);M.run=false;var spoke=FALA_T[M.r]-M.left;
+  var M=S.mode;if(!M||!M.run)return;var FALA_T=M.T;clearInterval(M.tick);M.run=false;var spoke=FALA_T[M.r]-M.left;
   bump({speakSecs:Math.round(spoke)});if(full)beep();M.r++;M.left=FALA_T[M.r]||0;
   if(M.r>=FALA_T.length){var x=theDay();x.fala=(x.fala||0)+1;S.days[x.date]=x;save('days/'+x.date,x);try{M.lock&&M.lock.release();}catch(e){}}
   drawFala();
@@ -1601,6 +1611,9 @@ function next(){
   S.chain=false;render();
 }
 var A={
+  falaready:function(){S.mode.prep=false;stopAudio();drawFala();},
+  falaen:function(){S.mode.en=!S.mode.en;drawFala();},
+  falaplay:function(){var M=S.mode,arr=M.tp.model.map(function(x){return x.pt;});playSeq(arr,M);},
   falavoice:function(){var M=S.mode,t=falaPrompt(M.tp);try{navigator.clipboard.writeText(t).then(function(){toast('Copied. Paste it into a new Claude chat, then tap voice mode.');},function(){toast('Couldn\'t copy here.');});}catch(e){toast('Couldn\'t copy here.');}},
   today:function(){S.chain='today';runStep(nextStep());},
   step:function(d){S.chain='today';runStep(STEPS.filter(function(s){return s.k===d.k;})[0]);},

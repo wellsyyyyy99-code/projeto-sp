@@ -161,7 +161,41 @@
  "retell": "Imagine you're at the table: thank Gabi's mum for the dinner and say what you liked most, out loud, in 3–4 sentences.",
  "fala": {
   "pt": "O Natal na sua família",
-  "en": "How your family does Christmas: who comes, what you eat, what you do"
+  "en": "How your family does Christmas: who comes, what you eat, what you do",
+  "frames": [
+   "No Natal a minha família…",
+   "A gente come…",
+   "Na véspera de Natal a gente…",
+   "O que eu mais gosto é…",
+   "Esse ano eu vou…",
+   "Vai ser diferente porque…"
+  ],
+  "model": [
+   {
+    "pt": "No Natal a minha família se reúne na casa dos meus pais.",
+    "en": "At Christmas my family gets together at my parents' house."
+   },
+   {
+    "pt": "A gente come peru, batata assada e muito chocolate.",
+    "en": "We eat turkey, roast potatoes and loads of chocolate."
+   },
+   {
+    "pt": "Eu tenho um irmão e duas irmãs, então a casa fica cheia.",
+    "en": "I have a brother and two sisters, so the house gets full."
+   },
+   {
+    "pt": "O que eu mais gosto é ficar junto com todo mundo.",
+    "en": "What I like most is being together with everyone."
+   },
+   {
+    "pt": "Esse ano eu vou passar o Natal no Brasil, com a família da Gabi.",
+    "en": "This year I'm going to spend Christmas in Brazil, with Gabi's family."
+   },
+   {
+    "pt": "Vai ser diferente porque vai fazer calor!",
+    "en": "It's going to be different because it'll be hot!"
+   }
+  ]
  },
  "scene": {
   "char": "Mãe",

@@ -166,7 +166,41 @@
  "retell": "Retell the scene as George, in the past: Hoje de manhã eu fui na padaria... Say what you ordered, what you talked about and how you paid.",
  "fala": {
   "pt": "As suas manhãs",
-  "en": "Your morning routine before work: what you eat, where you go, how you get there"
+  "en": "Your morning routine before work: what you eat, where you go, how you get there",
+  "frames": [
+   "Eu acordo às…",
+   "Primeiro eu…",
+   "De manhã eu como…",
+   "Eu vou pro trabalho de…",
+   "Eu chego no trabalho às…",
+   "No fim de semana é diferente: eu…"
+  ],
+  "model": [
+   {
+    "pt": "Eu acordo às seis e meia.",
+    "en": "I wake up at half six."
+   },
+   {
+    "pt": "Primeiro eu tomo banho e me arrumo.",
+    "en": "First I shower and get ready."
+   },
+   {
+    "pt": "De manhã eu tomo um café e como aveia.",
+    "en": "In the morning I have a coffee and eat oats."
+   },
+   {
+    "pt": "Eu vou pro trabalho de trem. Leva uns quarenta minutos.",
+    "en": "I go to work by train. It takes about forty minutes."
+   },
+   {
+    "pt": "No trem eu escuto português.",
+    "en": "On the train I listen to Portuguese."
+   },
+   {
+    "pt": "Eu chego no escritório às oito e meia.",
+    "en": "I get to the office at half eight."
+   }
+  ]
  },
  "scene": {
   "char": "Seu Zé",

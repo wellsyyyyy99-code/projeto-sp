@@ -161,7 +161,41 @@
  "retell": "Tell Rafa about YOUR weekend, in the past: No sábado eu... No domingo eu... Use 'a gente' at least once.",
  "fala": {
   "pt": "O seu último fim de semana",
-  "en": "Everything you did last weekend, Saturday then Sunday"
+  "en": "Everything you did last weekend, Saturday then Sunday",
+  "frames": [
+   "No sábado eu…",
+   "Depois a gente…",
+   "À noite eu…",
+   "No domingo eu…",
+   "Foi muito…",
+   "O melhor foi…"
+  ],
+  "model": [
+   {
+    "pt": "No sábado eu fui pra academia de manhã.",
+    "en": "On Saturday I went to the gym in the morning."
+   },
+   {
+    "pt": "Depois eu almocei com um amigo.",
+    "en": "Then I had lunch with a friend."
+   },
+   {
+    "pt": "À noite a gente assistiu o jogo do Spurs.",
+    "en": "In the evening we watched the Spurs game."
+   },
+   {
+    "pt": "O Spurs perdeu, como sempre!",
+    "en": "Spurs lost, as usual!"
+   },
+   {
+    "pt": "No domingo eu fiquei em casa e estudei português.",
+    "en": "On Sunday I stayed home and studied Portuguese."
+   },
+   {
+    "pt": "Foi um fim de semana tranquilo.",
+    "en": "It was a quiet weekend."
+   }
+  ]
  },
  "scene": {
   "char": "Rafa",

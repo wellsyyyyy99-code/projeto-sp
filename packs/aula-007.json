@@ -156,7 +156,41 @@
  "retell": "Ask an agent about a flat, out loud: how many rooms, the rent, what's included, and try to negotiate.",
  "fala": {
   "pt": "A casa dos seus sonhos",
-  "en": "Your ideal flat: where, how many rooms, what it has, how much"
+  "en": "Your ideal flat: where, how many rooms, what it has, how much",
+  "frames": [
+   "A casa dos meus sonhos fica em…",
+   "Ela tem … quartos",
+   "Tem que ter…",
+   "Eu não quero…",
+   "O aluguel seria…",
+   "Porque eu gosto de…"
+  ],
+  "model": [
+   {
+    "pt": "A casa dos meus sonhos fica perto da praia.",
+    "en": "My dream house is near the beach."
+   },
+   {
+    "pt": "Ela tem dois quartos e uma varanda grande.",
+    "en": "It has two bedrooms and a big balcony."
+   },
+   {
+    "pt": "Tem que ter espaço pra uma academia em casa.",
+    "en": "It has to have space for a home gym."
+   },
+   {
+    "pt": "Eu não quero morar numa rua barulhenta.",
+    "en": "I don't want to live on a noisy street."
+   },
+   {
+    "pt": "O aluguel seria uns três mil reais.",
+    "en": "The rent would be about three thousand reais."
+   },
+   {
+    "pt": "Porque eu gosto de sol e de silêncio.",
+    "en": "Because I like sun and quiet."
+   }
+  ]
  },
  "scene": {
   "char": "vendedor",
