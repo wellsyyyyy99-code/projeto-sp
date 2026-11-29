@@ -152,16 +152,79 @@ nav.tabs button[aria-current="page"]{color:var(--brand)}
 details.more{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
 details.more summary{font-weight:700;cursor:pointer}
 a.btn{color:inherit}
+/* v4 look: flag colours, Copacabana waves, drawn icons, a route for the day */
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted)}
+.note{border-left:0;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:14px;padding:12px 14px}
+.card,.blk{box-shadow:none}
+.i{width:24px;height:24px;flex:none}
+.hero{background:#0a6b3d;color:#fff;border-radius:0 0 28px 28px;margin:-16px -16px 0;padding:0;box-shadow:none;position:relative;overflow:hidden}
+:root[data-theme="dark"] .hero{background:#0b5232}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0b5232}}
+.hero::before,.hero::after{display:none}
+.hero .waves{position:absolute;inset:0;width:100%;height:100%;color:rgba(255,255,255,.07)}
+.hin{position:relative;padding:22px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.hl1{display:flex;gap:16px;align-items:center}
+.hero h1{font:800 44px/1 var(--display);letter-spacing:-.02em;color:#fff;margin:2px 0 8px}
+.hero .hello{font-size:15px;opacity:.9;font-weight:600}
+.hero .lvl{display:flex;align-items:baseline;gap:8px;background:none;box-shadow:none;padding:0;margin:0;color:#fff;text-align:left}
+.hero .lvl b{font:800 30px/1 var(--display);color:#ffcf2e}
+.hero .lvl span{font-size:14px;opacity:.9;text-transform:none;letter-spacing:0;color:#fff;font-weight:600}
+.hero .meter{background:rgba(255,255,255,.2);height:8px;margin-top:8px;max-width:240px}
+.hero .meter i{background:#ffcf2e}
+.ring{width:118px;height:118px;flex:none}
+.ring .rn{font:800 30px var(--display);fill:#fff}
+.ring .rl{font:600 10px var(--body);fill:rgba(255,255,255,.85)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;opacity:.95}
+.keys span{display:inline-flex;align-items:center;gap:5px}
+.keys i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.hstats{display:flex;gap:22px;margin-top:2px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+.hstats div{display:flex;flex-direction:column}
+.hstats b{font:800 24px/1 var(--display)}
+.hstats span{font-size:12.5px;opacity:.85}
+.sec{margin-top:10px}
+.sec h2{display:flex;align-items:center;gap:8px;font:800 22px/1 var(--display);letter-spacing:-.01em}
+.sec h2 .i{color:var(--brand)}
+.ic .i{width:24px;height:24px}
+.ic.g{color:#0a8a4b} .ic.y{color:#9a6a00} .ic.b{color:var(--blue)}
+.blk{border-radius:20px;padding:12px 14px}
+.blk.done .ic{background:var(--good);color:var(--surface)}
+.today{background:var(--surface);border:0;border-radius:24px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px;margin-top:4px;outline:2px solid color-mix(in srgb,var(--brand) 55%,transparent)}
+.today h2{font:800 30px/1 var(--display);letter-spacing:-.02em}
+.today.done{outline-color:var(--line)}
+.steps{position:relative;display:flex;flex-direction:column;gap:2px}
+.steps::before{content:"";position:absolute;left:24px;top:22px;bottom:22px;width:4px;border-radius:2px;background:var(--soft)}
+.step{position:relative;background:none;border:0;border-radius:14px;padding:8px 10px;opacity:1}
+.step .dot{width:32px;height:32px;background:var(--surface);border:3px solid var(--line);color:var(--muted);font-size:14px;z-index:1}
+.step .dot .i{width:16px;height:16px}
+.step.ok{opacity:1;color:var(--muted)}
+.step.ok .dot{background:var(--good);border-color:var(--good);color:var(--surface)}
+.step.cur{box-shadow:none;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.step.cur .dot{border-color:#e0a800;color:var(--ink)}
+.step .grow{font-weight:600}
+.mhead{background:#0a6b3d;color:#fff;border-bottom:0}
+.mhead .x{background:rgba(255,255,255,.16);color:#fff}
+.mhead #mright{color:rgba(255,255,255,.85)}
+.prompt{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.pill{text-transform:none;letter-spacing:0;font-size:12.5px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 14px;font-size:12.5px}
+nav.tabs button .i{width:22px;height:22px}
+nav.tabs button[aria-current="page"]{border-top-color:transparent;color:var(--brand)}
+details.more{border-radius:20px}
+.play{border:0;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand)}
+.play:active{transform:scale(.94)}
+.btn.pri:active,.blk:active,.step:active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){.play:active,.btn.pri:active,.blk:active,.step:active{transform:none}}
+
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.meter i{transition:none}}
 </style>
 </head>
 <body>
 <main class="wrap" id="app"></main>
 <nav class="tabs" aria-label="Sections"><div>
-  <button id="tab-hoje" data-a="tab" data-v="hoje">Hoje</button>
-  <button id="tab-eps" data-a="tab" data-v="eps">Ouvir</button>
-  <button id="tab-sits" data-a="tab" data-v="sits">Falar</button>
-  <button id="tab-prog" data-a="tab" data-v="prog">Progresso</button>
+  <button id="tab-hoje" data-a="tab" data-v="hoje"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Hoje</button>
+  <button id="tab-eps" data-a="tab" data-v="eps"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>Ouvir</button>
+  <button id="tab-sits" data-a="tab" data-v="sits"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Falar</button>
+  <button id="tab-prog" data-a="tab" data-v="prog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progresso</button>
 </div></nav>
 <div id="mode" hidden></div>
 <script>
@@ -1233,6 +1296,32 @@ function startGuide(){
   S.mode={k:'guide'};openMode('How it works',h,null);
 }
 
+
+/* drawn icons (24px, stroked) replace emoji */
+var SVGI=function(d){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';};
+var IC={
+ sun:SVGI('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+ loop:SVGI('<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>'),
+ moon:SVGI('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+ cap:SVGI('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>'),
+ talk:SVGI('<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+ flag:SVGI('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 7.5l7 4.5-7 4.5-7-4.5z"/><circle cx="12" cy="12" r="2.2"/>'),
+ star:SVGI('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
+ bolt:SVGI('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+ timer:SVGI('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'),
+ ear:SVGI('<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0"/>'),
+ chart:SVGI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+ book:SVGI('<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>'),
+ phones:SVGI('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),
+ mic:SVGI('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+ tv:SVGI('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 3l3 3 3-3"/>'),
+ check:SVGI('<path d="M5 12l5 5 9-10"/>'),
+ play:SVGI('<path d="M7 4l13 8-13 8z"/>'),
+ home:SVGI('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>')
+};
+var EMO={'☀️':'sun','☀':'sun','🔁':'loop','🌙':'moon','☾':'moon','🎓':'cap','🗣️':'talk','💬':'talk','🇧🇷':'flag','⭐':'star','⚡':'bolt','⏱️':'timer','⏱':'timer','👂':'ear','📈':'chart','📖':'book','🎧':'phones','🎙':'mic','📺':'tv','✅':'check','▶':'play'};
+function ico(x){return IC[EMO[x]]||IC[x]||esc(x);}
+
 /* ================= v2: speaking-first daily system (Nov 2026) ================= */
 
 /* ---------- level: rises with the phrases you own and your Sunday speaking score ---------- */
@@ -1415,13 +1504,13 @@ var REAL=[
 function realFor(i){return REAL.filter(function(r){return i>=r.lo-1&&i<=r.hi;});}
 function realHtml(all){
   var L=myLevel(),list=all?REAL:realFor(L.i).slice(0,3);
-  return list.map(function(r){var fit=L.i>=r.lo-1&&L.i<=r.hi;return '<div class="blk" style="cursor:default"><span class="ic '+(r.kind==='YouTube'?'y':'b')+'">'+(r.kind==='YouTube'?'📺':'🎙')+'</span><span class="grow"><b>'+esc(r.name)+'</b>'+(all&&fit?' <span class="pill good">For you now</span>':'')+'<br><span class="small muted">'+esc(r.by)+'</span></span><a class="btn" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open</a></div>';}).join('')+
+  return list.map(function(r){var fit=L.i>=r.lo-1&&L.i<=r.hi;return '<div class="blk" style="cursor:default"><span class="ic '+(r.kind==='YouTube'?'y':'b')+'">'+(r.kind==='YouTube'?IC.tv:IC.mic)+'</span><span class="grow"><b>'+esc(r.name)+'</b>'+(all&&fit?' <span class="pill good">For you now</span>':'')+'<br><span class="small muted">'+esc(r.by)+'</span></span><a class="btn" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open</a></div>';}).join('')+
     '<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><span class="grow small"><b>Listened to something real?</b> Log it:</span><button class="btn" data-a="reallog" data-v="10">10 min</button><button class="btn" data-a="reallog" data-v="20">20 min</button><button class="btn" data-a="reallog" data-v="30">30 min</button></div></div>';
 }
 function realLog(m){var x=theDay();x.tLi=(x.tLi||0)+m*60;x.real=(x.real||0)+m;S.days[x.date]=x;save('days/'+x.date,x);render();toast('Logged '+m+' min. Now retell it: 3 sentences out loud about what you heard.');}
 
 /* ---------- home ---------- */
-function blk(o){return '<button class="blk'+(o.done?' done':'')+'" data-a="'+o.a+'"'+(o.attr||'')+'><span class="ic '+(o.c||'g')+'">'+o.ic+'</span><span class="grow"><b>'+o.t+'</b><br><span class="small muted">'+o.s+'</span></span>'+(o.done?'<span class="pill good">✓</span>':o.min?'<span class="tiny muted">'+o.min+'</span>':'')+'</button>';}
+function blk(o){return '<button class="blk'+(o.done?' done':'')+'" data-a="'+o.a+'"'+(o.attr||'')+'><span class="ic '+(o.c||'g')+'">'+ico(o.ic)+'</span><span class="grow"><b>'+o.t+'</b><br><span class="small muted">'+o.s+'</span></span>'+(o.done?'<span class="pill good">✓</span>':o.min?'<span class="tiny muted">'+o.min+'</span>':'')+'</button>';}
 function scoreBars(){
   var s=examScores().slice(-8);if(!s.length)return '<p class="small muted">Your first Sunday score appears here.</p>';
   var last=s[s.length-1],prev=s[s.length-2];
@@ -1432,12 +1521,12 @@ function viewOuvir(){
   var L=S.ready?myLevel():{name:'',i:0},d=theDay();
   var h='<header class="top"><h1 class="disp">Ouvir</h1><div class="meta"><b class="num">'+Math.round((d.tLi||0)/60)+' min</b>listening today</div></header>';
   h+='<p class="small muted">Lots of listening you mostly understand is what builds your ear. Pick something at your level, '+esc(L.name)+', and log it.</p>';
-  h+='<div class="sec"><h2>🎓 Aulas</h2><span class="tiny muted">one lesson, three days</span></div>'+aulasHtml();
-  h+='<div class="sec"><h2>🔁 Practice</h2></div>';
+  h+='<div class="sec"><h2>'+IC.cap+'Aulas</h2><span class="tiny muted">one lesson, three days</span></div>'+aulasHtml();
+  h+='<div class="sec"><h2>'+IC.loop+'Practice</h2></div>';
   h+=blk({a:'shadow',ic:'🔁',c:'b',t:'Shadowing playlist',s:'Hands-free on the train or at the gym',done:(d.shadow||0)>=10});
   h+=blk({a:'listen',ic:'👂',c:'g',t:'Ouvido quiz',s:'10 lines, no text: pick the meaning · 3 min',done:!!d.r3});
-  h+='<div class="sec"><h2>🇧🇷 Real Brazilian audio</h2></div>'+realHtml(true);
-  h+='<div class="sec"><h2>📖 Story episodes</h2><span class="tiny muted">the São Paulo series</span></div>';
+  h+='<div class="sec"><h2>'+IC.flag+'Real Brazilian audio</h2></div>'+realHtml(true);
+  h+='<div class="sec"><h2>'+IC.book+'Story episodes</h2><span class="tiny muted">the São Paulo series</span></div>';
   return h+viewEps().replace(/^<header[\s\S]*?<\/header>/,'');
 }
 
@@ -1566,6 +1655,22 @@ function loadLoop(play){
 }
 epPlayer.addEventListener('ended',function(){var M=S.mode;if(M&&M.k==='loop'&&M.i+1<M.list.length){M.i++;loadLoop(true);}else if(M&&M.k==='loop'){var x=theDay();x.loop=(x.loop||0)+1;S.days[x.date]=x;save('days/'+x.date,x);toast('Loop done ✓');}});
 
+/* the home banner: Copacabana's wave pavement, today's minutes as a ring */
+var WAVES='<svg class="waves" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 260"><defs><pattern id="wv" width="80" height="34" patternUnits="userSpaceOnUse"><path d="M0 17 C 10 4, 30 4, 40 17 S 70 30, 80 17 L80 34 L0 34Z" fill="currentColor"/></pattern></defs><rect width="400" height="260" fill="url(#wv)"/></svg>';
+function ringSvg(m,goal,d){
+  var r=42,C=2*Math.PI*r,tot=Math.max(goal,1),acc=0,cols={tDr:'#ffcf2e',tSp:'#ffffff',tLi:'#7fe0a8',tRe:'#9bb7ff'};
+  var segs=CATS.map(function(c){var v=Math.round((d[c.k]||0)/60);if(!v)return '';var len=Math.min(v,Math.max(0,tot-acc))/tot*C;var o='<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+cols[c.k]+'" stroke-width="10" stroke-linecap="butt" stroke-dasharray="'+len.toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-acc/tot*C).toFixed(1)+'" transform="rotate(-90 50 50)"/>';acc+=v;return len>0?o:'';}).join('');
+  if(!segs&&m>0)segs='<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="#ffcf2e" stroke-width="10" stroke-dasharray="'+(Math.min(m,tot)/tot*C).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/>';
+  return '<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="'+m+' of '+goal+' minutes today"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/>'+segs+'<text x="50" y="49" text-anchor="middle" class="rn">'+m+'</text><text x="50" y="64" text-anchor="middle" class="rl">of '+goal+' min</text></svg>';
+}
+function heroHtml(d,m,goal,L,dl,greet){
+  var parts=CATS.map(function(c){var v=Math.round((d[c.k]||0)/60);return v?'<span><i style="background:'+({tDr:'#ffcf2e',tSp:'#ffffff',tLi:'#7fe0a8',tRe:'#9bb7ff'})[c.k]+'"></i>'+c.lab+' '+v+'</span>':'';}).join('');
+  return '<section class="hero">'+WAVES+'<div class="hin"><div class="hl1"><div class="grow"><div class="hello">'+greet+', George</div><h1>Treino</h1>'+
+    (L?'<div class="lvl"><b>'+esc(L.name)+'</b><span>'+(L.next?'next '+esc(L.next.n)+' · '+Math.round(L.p*100)+'%':'top level')+'</span></div><div class="meter" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(L.p*100)+'"><i style="width:'+Math.round(L.p*100)+'%"></i></div>':'')+
+    '</div>'+ringSvg(m,goal,d)+'</div>'+(parts?'<div class="keys">'+parts+'</div>':'')+
+    '<div class="hstats"><div><b>'+streak()+'</b><span>day streak</span></div>'+(L?'<div><b>'+L.own+'</b><span>phrases owned</span></div>':'')+(dl>0?'<div><b>'+dl+'</b><span>days to São Paulo</span></div>':'')+'</div></div></section>';
+}
+
 /* the guided day */
 var STEPS=[{k:'aula',lab:'Lesson stage',min:15},{k:'drill',lab:'Drills',min:10},{k:'fala',lab:'Fala livre',min:6},{k:'conv',lab:'Conversa',min:10}];
 function stepDone(k,d){d=d||theDay();return k==='aula'?(d.aula||0)>0||(aulaNow()&&aulaDone(aulaNow().n)&&!aulaNow().next):k==='drill'?!!d.r1:k==='fala'?(d.fala||0)>0:(d.chats||0)>0;}
@@ -1578,23 +1683,21 @@ function viewHoje(){
   var isSun=new Date(today()+'T12:00:00').getDay()===0,ex=S.exams[today()],exDone=ex&&ex.result;
   var note=S.plan&&S.plan.date===today()&&S.plan.note,dl=daysLeft();
   var greet=hr<12&&hr>=CUTOVER_H?'Bom dia':hr<18&&hr>=12?'Boa tarde':'Boa noite';
-  var h='<section class="hero"><div class="row" style="align-items:flex-start"><div class="grow"><div class="hello">'+greet+', George</div><h1 class="disp">Treino</h1></div>'+(L?'<div class="lvl"><span>Nível</span><b>'+esc(L.name)+'</b></div>':'')+'</div>';
-  if(L)h+='<div class="hl small">'+(L.next?'Next: <b>'+esc(L.next.n)+'</b> · '+L.own+' / '+L.next.own+' phrases owned · Sunday score '+(L.ex?L.ex.toFixed(0):'–')+' / '+L.next.ex+' needed':'Top level')+'</div><div class="meter" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(L.p*100)+'"><i style="width:'+Math.round(L.p*100)+'%"></i></div>';
-  h+='<div class="row hstats"><div><b class="num">'+m+'</b><span>/ '+goal+' min today</span></div><div><b class="num">'+streak()+'</b><span>day streak</span></div>'+(dl>0?'<div><b class="num">'+dl+'</b><span>days to SP</span></div>':'')+'</div></section>';
+  var h=heroHtml(d,m,goal,L,dl,greet);
   if(note)h+='<p class="note"><span class="eyebrow">Coach</span><br>'+esc(note)+'</p>';
   if(!S.ready)return h+'<p class="muted"><span class="spin"></span> Loading today…</p>';
   var a=aulaNow(),ns=nextStep(),allDone=!ns,started=STEPS.some(function(s){return stepDone(s.k,d);});
-  h+='<section class="card today'+(allDone?' done':'')+'"><div class="row" style="align-items:baseline"><h2 class="disp grow" style="font-size:26px">Hoje</h2><span class="tiny muted">at home · out loud · ~40 min</span></div>'+
+  h+='<section class="today'+(allDone?' done':'')+'"><div class="row" style="align-items:baseline"><h2 class="grow">Hoje</h2><span class="small muted">at home, out loud, about 40 min</span></div>'+
     (a?'<div class="small muted">Built around <b>Aula '+a.n+' · '+esc(a.title)+'</b>'+(aulaDone(a.n)?'':' · '+esc(AST[Math.min(aulaStage(a.n),2)].lab))+'</div>':'')+
-    '<div class="steps">'+STEPS.map(function(s,i){var ok=stepDone(s.k,d);return '<button class="step'+(ok?' ok':'')+(ns&&ns.k===s.k?' cur':'')+'" data-a="step" data-k="'+s.k+'"><span class="dot">'+(ok?'✓':i+1)+'</span><span class="grow">'+esc(s.k==='aula'&&a?'Aula '+a.n+' · '+(aulaDone(a.n)?'replay':AST[Math.min(aulaStage(a.n),2)].lab.split(' · ')[1]):s.lab)+'</span><span class="tiny muted">'+s.min+' min</span></button>';}).join('')+'</div>'+
+    '<div class="steps">'+STEPS.map(function(s,i){var ok=stepDone(s.k,d);return '<button class="step'+(ok?' ok':'')+(ns&&ns.k===s.k?' cur':'')+'" data-a="step" data-k="'+s.k+'"><span class="dot">'+(ok?IC.check:i+1)+'</span><span class="grow">'+esc(s.k==='aula'&&a?'Aula '+a.n+' · '+(aulaDone(a.n)?'replay':AST[Math.min(aulaStage(a.n),2)].lab.split(' · ')[1]):s.lab)+'</span><span class="tiny muted">'+s.min+' min</span></button>';}).join('')+'</div>'+
     (allDone?'<div class="verdict right" style="text-align:center">Session done ✓</div>':'<button class="btn pri wide" data-a="today" style="min-height:58px;font-size:19px">'+(started?'Continue':'Start today')+'</button>')+'</section>';
   var rm=rafaMsg(),rn=S.notes[today()+'-rafa'],rDone=!!(rn&&rn.turns&&rn.turns.length),dn2=S.notes[today()+'-diario'];
-  h+='<div class="sec"><h2>🎧 On the move</h2><span class="tiny muted">train · gym · walking</span></div>';
+  h+='<div class="sec"><h2>'+IC.phones+'On the move</h2><span class="tiny muted">train · gym · walking</span></div>';
   h+=blk({a:'rafa',ic:'☀️',c:'y',t:'Rafa\'s voice note',s:rm?esc((rm.q&&rm.q.pt)||rm.lines[0].pt):'Arrives at 05:40'+(S.ai?' · tap to get one now':''),done:rDone,min:'5 min'});
   h+=blk({a:'loop',ic:'🔁',c:'g',t:'Listening loop',s:'Today\'s lesson, then older ones again. Hands-free',done:(d.loop||0)>0||(d.tLi||0)>=1800,min:'20+ min'});
-  h+='<div class="sec"><h2>🌙 Tonight</h2></div>';
+  h+='<div class="sec"><h2>'+IC.moon+'Tonight</h2></div>';
   h+=blk({a:'diario',ic:'🌙',c:'b',t:'Diário',s:esc(diarioPrompt().pt),done:!!dn2,min:'5 min',attr:(hr>=18||hr<CUTOVER_H)&&!dn2?' style="border-color:var(--accent)"':''});
-  h+='<div class="sec"><h2>📈 Semana</h2><span class="tiny muted">Sunday speaking score</span></div><section class="card">'+scoreBars()+(isSun||exDone?'<button class="btn '+(exDone?'':'pri ')+'wide" data-a="exam" style="margin-top:10px">'+(exDone?'Redo the exam':'Take this week\'s exam')+'</button><div class="tiny muted" style="margin-top:6px">Or in voice mode say <b>"Exame de domingo"</b>.</div>':'')+'</section>';
+  h+='<div class="sec"><h2>'+IC.chart+'Semana</h2><span class="tiny muted">Sunday speaking score</span></div><section class="card">'+scoreBars()+(isSun||exDone?'<button class="btn '+(exDone?'':'pri ')+'wide" data-a="exam" style="margin-top:10px">'+(exDone?'Redo the exam':'Take this week\'s exam')+'</button><div class="tiny muted" style="margin-top:6px">Or in voice mode say <b>"Exame de domingo"</b>.</div>':'')+'</section>';
   var foc=focusCards(),lb=S.bonus[S.bonus.length-1];
   h+='<details class="more"><summary>More practice</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">'+
     blk({a:'shadow',ic:'🗣️',c:'b',t:'Shadowing playlist',s:'Today\'s lesson lines, then your drills, hands-free',done:(d.shadow||0)>=10})+
