@@ -135,8 +135,10 @@ everything and the publish sync at the end brings it to the app.
   and that he has not won (`me/sits.s[id].pass` absent). If he has won all of those, take the won one with the
   lowest `best` (the app adds a twist). In the 3 days before a situation's `gate` date, prefer that gate's
   unwon situations. From day 35 on, follow the dress rehearsal list in `curriculum/plan.json`.
-- `note`: plain English, second person, numbers first, one instruction. Yesterday's spoken minutes against the
-  20-minute target, then the one thing to do today. Example: "6 min spoken yesterday, target 20. Today: win
+- `note`: plain English, second person, numbers first, one instruction. Yesterday's study minutes (sum of the day
+  document's tDr, tSp, tLi, tRe, in minutes) against the 60-minute target, then the one thing to do today. Since 29 Nov
+  the app's day is: Rafa, shadowing, real Brazilian audio (logged as `real` minutes), drills, Fala livre (`fala`),
+  one Conversa in voice mode, Diário. The trip countdown no longer drives the plan: learning carries on after it. Example: "6 min spoken yesterday, target 20. Today: win
   Na academia, and get 'vou + verb' right in it." No praise, no exclamation marks. If he did nothing
   yesterday, say so in five words and give the smallest next step (Round 1 only, 5 minutes).
 

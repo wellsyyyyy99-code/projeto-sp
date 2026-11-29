@@ -5,24 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treino</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Layout idea: a fight card. One phone column, three numbered rounds, big condensed numerals. */
-  --bg:#eef2ef; --surface:#ffffff; --ink:#0f2422; --muted:#56696a; --line:#d5deda;
-  --brand:#0d5c63; --accent:#f2b705; --on-accent:#1b1a04;
-  --good:#1c7f47; --warn:#b06a00; --bad:#c23b2a; --soft:#e3eae6;
-  --display:"Anton","Arial Narrow",Impact,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Brazilian colour: sand background, flag green and yellow, deep blue ink. */
+  --bg:#fbf6ea; --surface:#ffffff; --ink:#0e2340; --muted:#5d6b78; --line:#e9dfc6;
+  --brand:#0a8a4b; --accent:#ffcf2e; --on-accent:#0e2340; --blue:#1f4fbf;
+  --good:#0a8a4b; --warn:#c77700; --bad:#d6452f; --soft:#f4ecd8;
+  --hero:linear-gradient(140deg,#0a8a4b 0%,#0b6e60 52%,#173f93 100%);
+  --display:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-  --bg:#0b1819; --surface:#132527; --ink:#edf3ef; --muted:#93a7a4; --line:#25393b;
-  --brand:#62c6cd; --accent:#f6c21c; --on-accent:#1b1a04;
-  --good:#52c48c; --warn:#f0a843; --bad:#f17762; --soft:#1a3033; color-scheme:dark; } }
+  --bg:#0c1712; --surface:#14251c; --ink:#f6f1e3; --muted:#a3b2a7; --line:#26392e;
+  --brand:#3fd68a; --accent:#ffd447; --on-accent:#0e2340; --blue:#86a8ff;
+  --good:#3fd68a; --warn:#f2a73b; --bad:#ff7a63; --soft:#1b2f24;
+  --hero:linear-gradient(140deg,#0b6b3c 0%,#0c5a4f 52%,#18367a 100%); color-scheme:dark; } }
 :root[data-theme="dark"]{
-  --bg:#0b1819; --surface:#132527; --ink:#edf3ef; --muted:#93a7a4; --line:#25393b;
-  --brand:#62c6cd; --accent:#f6c21c; --on-accent:#1b1a04;
-  --good:#52c48c; --warn:#f0a843; --bad:#f17762; --soft:#1a3033; color-scheme:dark; }
+  --bg:#0c1712; --surface:#14251c; --ink:#f6f1e3; --muted:#a3b2a7; --line:#26392e;
+  --brand:#3fd68a; --accent:#ffd447; --on-accent:#0e2340; --blue:#86a8ff;
+  --good:#3fd68a; --warn:#f2a73b; --bad:#ff7a63; --soft:#1b2f24;
+  --hero:linear-gradient(140deg,#0b6b3c 0%,#0c5a4f 52%,#18367a 100%); color-scheme:dark; }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%}
@@ -30,33 +33,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding:16px 16px 96px;display:flex;flex-direction:column;gap:14px}
 h1,h2,h3{margin:0;text-wrap:balance}
-.disp{font-family:var(--display);font-weight:400;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.disp{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-height:1}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .top h1{font-size:44px}
 .top .meta{text-align:right;color:var(--muted);font-size:13px;line-height:1.3}
-.top .meta b{display:block;color:var(--ink);font:400 26px/1 var(--display);letter-spacing:.02em}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.top .meta b{display:block;color:var(--ink);font:800 26px/1 var(--display);letter-spacing:.02em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(14,35,64,.05)}
 .row{display:flex;gap:12px;align-items:center}
 .grow{flex:1;min-width:0}
 .muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
 .num{font-variant-numeric:tabular-nums}
 .meter{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.meter i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
 .meter.done i{background:var(--good)}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 16px;font-weight:600;min-height:46px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:11px 16px;font-weight:600;min-height:46px}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.brand{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn.ghost{background:transparent}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.5}
 .round{display:flex;gap:14px;align-items:center}
-.round .n{font:400 40px/1 var(--display);color:var(--brand);width:34px;text-align:center}
+.round .n{font:800 40px/1 var(--display);color:var(--brand);width:34px;text-align:center}
 .round h3{font-size:17px}
 .round.done .n{color:var(--good)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--soft);border-radius:99px;padding:4px 10px;font-size:13px}
 .pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
-.pill.good{background:var(--good);color:var(--bg)} .pill.warn{background:var(--warn);color:var(--bg)} .pill.bad{background:var(--bad);color:var(--bg)} .pill.off{background:var(--soft);color:var(--muted)}
+.pill.good{background:var(--good);color:var(--surface)} .pill.warn{background:var(--warn);color:var(--bg)} .pill.bad{background:var(--bad);color:var(--bg)} .pill.off{background:var(--soft);color:var(--muted)}
 .note{border-left:4px solid var(--accent);padding:8px 12px;background:var(--surface);border-radius:0 10px 10px 0}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
@@ -68,7 +71,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);border-top-color:var(--acc
 #mode[hidden]{display:none}
 .mhead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
 .mhead .x{border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:18px;line-height:1}
-.mhead h2{font:400 22px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.mhead h2{font:800 22px/1 var(--display)}
 .mbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .mbody .in{max-width:560px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
 .mfoot{padding:0 0 28px}
@@ -82,13 +85,13 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 .play svg,.mic svg{width:20px;height:20px;fill:currentColor}
 .mic{flex:none;width:56px;border-radius:12px;border:1px solid var(--brand);background:var(--surface);color:var(--brand);min-height:46px;display:inline-flex;align-items:center;justify-content:center}
 .mic.on{background:var(--bad);border-color:var(--bad);color:var(--bg)}
-.verdict{border-radius:12px;padding:10px 14px;font:400 26px/1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.verdict{border-radius:14px;padding:10px 14px;font:800 26px/1 var(--display)}
 .verdict.right{background:var(--good);color:var(--bg)} .verdict.almost{background:var(--warn);color:var(--bg)} .verdict.wrong{background:var(--bad);color:var(--bg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
 .kv dt{color:var(--muted)} .kv dd{margin:0}
 .link{background:none;border:0;padding:6px 0;color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .bub{max-width:88%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
-.bub.me{align-self:flex-end;background:var(--brand);border-color:var(--brand);color:var(--bg)}
+.bub.me{align-self:flex-end;background:var(--blue);border-color:var(--blue);color:#fff}
 .bub .en{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
 .bub.blur .txt{filter:blur(6px)}
 .fix{align-self:flex-end;max-width:88%;font-size:13px;border:1px dashed var(--warn);border-radius:10px;padding:6px 10px}
@@ -97,18 +100,48 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 .goals span{display:flex;gap:8px} .goals .ok{color:var(--good);font-weight:600}
 .opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:52px}
 .opt.right{border-color:var(--good);background:var(--good);color:var(--bg)} .opt.wrong{border-color:var(--bad);background:var(--bad);color:var(--bg)}
-.big{font:400 64px/1 var(--display)}
+.big{font:800 64px/1 var(--display)}
 .bars{display:flex;align-items:flex-end;gap:4px;height:110px;position:relative;border-bottom:1px solid var(--line)}
 .bars .b{flex:1;background:var(--brand);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
 .bars .b.hit{background:var(--good);opacity:1}
 .bars .t{position:absolute;left:0;right:0;border-top:1px dashed var(--muted)}
 .barx{display:flex;gap:4px;font-size:10px;color:var(--muted)} .barx span{flex:1;text-align:center}
 .sit{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
-.sit .n{font:400 26px/1 var(--display);color:var(--muted);width:30px;text-align:center}
+.sit .n{font:800 26px/1 var(--display);color:var(--muted);width:30px;text-align:center}
 .dots{display:inline-flex;gap:3px;vertical-align:middle} .dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);border:1px solid var(--line)} .dots i.on{background:var(--good);border-color:var(--good)}
 .toast{position:fixed;left:16px;right:16px;bottom:84px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px;max-width:528px;margin:0 auto}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* v2 */
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:18px 18px 16px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(10,80,60,.22)}
+.hero::before{content:"";position:absolute;width:190px;height:190px;right:-90px;bottom:-110px;background:var(--accent);transform:rotate(45deg);border-radius:24px;opacity:.9}
+.hero::after{content:"";position:absolute;width:74px;height:74px;right:-6px;bottom:-30px;border-radius:50%;background:#173f93}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:42px;color:#fff}
+.hero .hello{font-size:14px;opacity:.85;font-weight:600}
+.hero .lvl{background:#fff;color:#0e2340;border-radius:16px;padding:6px 12px;text-align:center;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hero .lvl span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5d6b78}
+.hero .lvl b{font:800 26px/1 var(--display)}
+.hero .hl{opacity:.92}
+.hero .meter{background:rgba(255,255,255,.22);height:10px}
+.hero .meter i{background:#ffcf2e}
+.hstats{gap:18px;margin-top:2px}
+.hstats div{display:flex;flex-direction:column}
+.hstats b{font:800 26px/1 var(--display)}
+.hstats span{font-size:12px;opacity:.85}
+.sec{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.sec h2{font:800 22px/1 var(--display)}
+.blk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 1px 2px rgba(14,35,64,.05);color:inherit;text-decoration:none}
+.blk.done{background:var(--soft);box-shadow:none}
+.blk b{font-size:16px}
+.ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--soft)}
+.ic.g{background:rgba(10,138,75,.15)} .ic.y{background:rgba(255,207,46,.35)} .ic.b{background:rgba(31,79,191,.14)}
+.conv{display:flex;flex-direction:column;gap:10px;border-color:var(--blue)}
+.conv .say{font:800 22px/1.15 var(--display);color:var(--blue);background:rgba(31,79,191,.08);border-radius:14px;padding:10px 12px;text-align:center}
+.timer{font:800 84px/1 var(--display);text-align:center;font-variant-numeric:tabular-nums;color:var(--brand);margin:8px 0}
+.hint{font-size:20px;font-weight:600;letter-spacing:.04em;color:var(--blue);background:rgba(31,79,191,.08);border-radius:12px;padding:8px 12px}
+.pill.brand{background:var(--brand);color:var(--surface)} .pill.blue{background:var(--blue);color:#fff}
+nav.tabs button[aria-current="page"]{color:var(--brand)}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.meter i{transition:none}}
 </style>
 </head>
@@ -116,9 +149,9 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 <main class="wrap" id="app"></main>
 <nav class="tabs" aria-label="Sections"><div>
   <button id="tab-hoje" data-a="tab" data-v="hoje">Hoje</button>
-  <button id="tab-eps" data-a="tab" data-v="eps">Episódios</button>
-  <button id="tab-sits" data-a="tab" data-v="sits">Situações</button>
-  <button id="tab-prog" data-a="tab" data-v="prog">Tracker</button>
+  <button id="tab-eps" data-a="tab" data-v="eps">Ouvir</button>
+  <button id="tab-sits" data-a="tab" data-v="sits">Falar</button>
+  <button id="tab-prog" data-a="tab" data-v="prog">Progresso</button>
 </div></nav>
 <div id="mode" hidden></div>
 <script>
@@ -181,15 +214,15 @@ function gradeCard(st,res,day){
 }
 
 /* ---------- state ---------- */
-var S={cfg:{start:'2026-11-01',flight:'2026-12-17',dailyMin:20,studyMin:45,newPerDay:10},
+var S={cfg:{start:'2026-11-01',flight:'2026-12-17',dailyMin:20,studyMin:60,newPerDay:10},
   cards:[],byId:{},eps:[],sits:[],clips:{},bundles:[],meta:{},epsDone:{},hist:{},notes:{},bonus:[],sessions:[],report:null,srs:{},sitState:{},plan:null,day:null,days:{},exams:{},prefs:{listenRate:0.9,auto:true,epRate:1,drillMode:'say'},
   db:null,ai:null,tts:null,dict:null,view:'hoje',chain:false,ready:false,dbState:'wait',mode:null};
 var LS={get:function(k){try{return JSON.parse(localStorage.getItem('treino:'+k));}catch(e){return null;}},
         set:function(k,v){try{localStorage.setItem('treino:'+k,JSON.stringify(v));}catch(e){}}};
-function dayNum(){return clamp(diffDays(S.cfg.start,today())+1,1,60);}
+function dayNum(){return Math.max(1,diffDays(S.cfg.start,today())+1);}
 function daysLeft(){return Math.max(0,diffDays(today(),S.cfg.flight));}
-function level(){var d=dayNum();return d<=15?'A1–A2: short sentences, common words, max 12 words per sentence':d<=30?'A2: everyday sentences, some slang (mó, meu, rolê), max 16 words per sentence':'A2+/B1: natural speed and length, São Paulo slang, occasional longer turns';}
-function baseRate(){var d=dayNum();return d<=15?0.9:d<=30?1:1.1;}
+function level(){return S.ready?LDESC[myLevel().i]:LDESC[2];}
+function baseRate(){var i=S.ready?myLevel().i:2;return i<=1?0.9:i<=3?1:1.1;}
 function freshDay(){return {date:today(),speakSecs:0,listenSecs:0,drills:0,drillOk:0,chats:0,listens:0,listenOk:0,exam:0};}
 function theDay(){if(!S.day||S.day.date!==today()){S.day=S.days[today()]||freshDay();}return S.day;}
 function bump(o){var d=theDay();for(var k in o)d[k]=(d[k]||0)+o[k];S.days[d.date]=d;save('days/'+d.date,d);}
@@ -444,38 +477,7 @@ function syncLine(){
 }
 function render(){
   ['hoje','eps','sits','prog'].forEach(function(v){var b=$('#tab-'+v);if(b){if(S.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});
-  $('#app').innerHTML=S.view==='sits'?viewSits():S.view==='prog'?viewTracker():S.view==='eps'?viewEps():viewHoje();
-}
-function viewHoje(){
-  var d=theDay(),m=studyMin(today()),goal=S.cfg.studyMin||45,sit=todaySit(),q=S.ready?dueCount():0,foc=S.ready?focusCards():[];
-  var isSun=new Date(today()+'T12:00:00').getDay()===0,ex=S.exams[today()],exDone=ex&&ex.result,hr=new Date().getHours(),dn=dayNum();
-  var note=S.plan&&S.plan.date===today()&&S.plan.note;
-  var h='<header class="top"><h1 class="disp">Treino</h1><div class="meta"><b class="num">'+daysLeft()+' days</b>to São Paulo · day '+dn+' of 44</div></header>';
-  h+='<section class="card"><div class="row"><div class="grow"><div class="eyebrow">Study today</div><div class="row" style="align-items:baseline;gap:6px"><span class="big num">'+m+'</span><span class="muted">of '+goal+' min</span></div></div><div style="text-align:right"><div class="eyebrow">Streak</div><div class="disp num" style="font-size:32px">'+streak()+'</div></div></div><div class="meter'+(m>=goal?' done':'')+'" style="margin-top:10px" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+Math.min(m,goal)+'"><i style="width:'+Math.min(100,m/goal*100)+'%"></i></div>'+(function(){var parts=CATS.map(function(c){var v=Math.round((d[c.k]||0)/60);return v?c.lab+' '+v:'';}).filter(Boolean);return parts.length?'<div class="small muted" style="margin-top:8px">'+parts.join(' · ')+' min</div>':'';})()+'</section>';
-  if(note)h+='<p class="note"><span class="eyebrow">Coach</span><br>'+esc(note)+'</p>';
-  h+='<button class="link" data-a="guide" style="align-self:flex-start">How it works, and voice mode phrases</button>';
-  if(!S.ready)return h+'<p class="muted"><span class="spin"></span> Loading today…</p>';
-  var rm=rafaMsg(),rn=S.notes[today()+'-rafa'],rDone=rn&&rn.turns&&rn.turns.length;
-  h+='<div class="eyebrow">Morning</div>';
-  h+='<button class="sit" data-a="rafa"><span class="n">☀</span><span class="grow"><b>Rafa\'s voice note</b><br><span class="small muted">'+(rm?esc((rm.q&&rm.q.pt)||rm.lines[0].pt):'Arrives at 05:40'+(S.ai?' · tap to get one now':''))+'</span></span>'+(rDone?'<span class="pill good">✓</span>':'')+'</button>';
-  var e=epByN(dn);
-  h+='<button class="sit" data-a="ep" data-n="'+dn+'"'+(e?'':' disabled')+'><span class="n">▶</span><span class="grow"><b>Ep '+dn+' · '+esc(titleFor(dn))+'</b><br><span class="small muted">'+(e?(winEp(e)?'Listen on the train, then shadow George\'s lines':'Transcript here; full audio in your podcast app'):'Not out yet: the Producer adds it on Sunday')+'</span></span>'+(epDone(dn)?'<span class="pill good">✓</span>':'')+'</button>';
-  var r1=d.r1||(S.ready&&q===0&&d.drills>0),r2=d.r2||d.chats>0,r3=d.r3||d.listens>=10;
-  h+='<div class="eyebrow" style="margin-top:4px">Speaking session</div>';
-  h+=(r1&&r2&&r3)?'<div class="verdict right" style="text-align:center">Today\'s session done ✓</div>':'<button class="btn pri wide" data-a="session" style="font-size:18px;min-height:56px">'+(r1||r2||r3?'Continue today\'s session':'Start today\'s session')+'</button>';
-  function rnd(n,ok,title,sub,act,extra){return '<section class="card round'+(ok?' done':'')+'"'+(ok?' style="background:var(--soft)"':'')+'><div class="n">'+(ok?'✓':n)+'</div><div class="grow"><h3>'+title+(ok?' <span class="pill good">Done</span>':'')+'</h3><div class="small muted">'+sub+'</div></div><button class="btn'+(ok?' ghost':'')+'" data-a="'+act+'"'+(extra||'')+'>'+(ok?'Again':'Start')+'</button></section>';}
-  h+=rnd(1,r1,'Drills',r1?(d.drillOk||0)+' / '+(d.drills||0)+' right · back tomorrow':q+' cards ready · about '+Math.max(2,Math.round(q*0.12))+' min','drill');
-  h+=rnd(2,r2,'Conversa',(sit?esc(sit.title)+' · with '+esc(sit.char):'')+(r2&&bestScore(today())>=0?' · best '+bestScore(today())+'/10':'<br>In Claude voice mode, say <b>"Bora praticar, Treino '+(sit?sit.n:1)+'"</b>. It logs here by itself.'),'chat',' data-id="'+(sit?sit.id:'')+'"');
-  h+=rnd(3,r3,'Ouvido',r3?(d.listenOk||0)+' / '+(d.listens||0)+' understood':'10 lines at ×'+S.prefs.listenRate.toFixed(2)+' speed · 3 min','listen');
-  if(isSun||exDone)h+='<section class="card round'+(exDone?' done':'')+'"><div class="n">4</div><div class="grow"><h3>Exame de domingo</h3><div class="small muted">'+(exDone?'Done: '+ex.result.total+' / 25':'5 questions · 6 min · or in voice mode say <b>"exame de domingo"</b>')+'</div></div><button class="btn" data-a="exam">'+(exDone?'Redo':'Start')+'</button></section>';
-  var lb=S.bonus[S.bonus.length-1];if(isSun&&lb)h+='<button class="sit" data-a="bonus" data-id="'+esc(lb.id)+'"><span class="n">⭐</span><span class="grow"><b>Bonus audio</b><br><span class="small muted">'+esc(lb.title)+' · for the gym this week</span></span>'+((S.days[today()]||{}).bonus?'<span class="pill good">✓</span>':'')+'</button>';
-  var dn2=S.notes[today()+'-diario'];
-  h+='<div class="eyebrow" style="margin-top:4px">Evening</div>';
-  h+='<button class="sit" data-a="diario"'+((hr>=18||hr<CUTOVER_H)&&!dn2?' style="border-color:var(--accent)"':'')+'><span class="n">☾</span><span class="grow"><b>Diário</b><br><span class="small muted">'+esc(diarioPrompt().pt)+'</span></span>'+(dn2?'<span class="pill good">✓</span>':'')+'</button>';
-  if(foc.length)h+='<section><div class="eyebrow" style="margin-bottom:6px">Focus now</div><div class="chips">'+foc.map(function(c){return '<span class="chip">'+esc(c.pt)+'</span>';}).join('')+'</div></section>';
-  if(('speechSynthesis' in window)&&!S.tts&&!hasGoodVoice())h+='<p class="note small"><span class="eyebrow">Better live voices</span><br>Replies made on the spot (Rafa\'s answers, scene replies, Diário corrections) use your phone\'s own voice, and yours is the basic one. On iPhone: Settings → Accessibility → Spoken Content → Voices → Portuguese (Brazil), then download an Enhanced or Premium voice. Reopen Treino after.</p>';
-  h+='<p class="tiny muted">'+(S.ai?'':'Claude isn\'t reachable in this view, so you mark your own answers and Conversa is off. ')+'Talking with Claude in voice mode? Tap <i>How it works</i> above for the phrases.</p>';
-  return h+syncLine();
+  $('#app').innerHTML=S.view==='sits'?viewSits():S.view==='prog'?viewTracker():S.view==='eps'?viewOuvir():viewHoje();
 }
 function viewTracker(){
   var t=today(),goal=S.cfg.dailyMin,dn=dayNum(),bars='',xs='',tot14=0,i,all=0,epn=0;
@@ -565,13 +567,14 @@ function answerFoot(btn,extra){
 
 /* ---------- round 1: drills ---------- */
 function startDrill(){
-  var q=buildQueue();
-  if(!q.length){openMode('Round 1 · Drills','<p class="prompt">Nothing due right now.</p><p class="muted">Everything is scheduled for later. Go to Conversa.</p><button class="btn pri" data-a="next">Continue</button>',null);S.mode={k:'drill',q:[],done:true};return;}
+  var q=mixQueue();
+  if(!q.length){openMode('Drills','<p class="prompt">Nothing due right now.</p><p class="muted">Everything is scheduled for later. Try Fala livre.</p><button class="btn pri" data-a="next">Continue</button>',null);S.mode={k:'drill',q:[],done:true};return;}
   S.mode={k:'drill',q:q,total:q.length,seen:0,right:0,missed:{}};
-  openMode('Round 1 · Drills','','');showCard();
+  openMode('Drills','','');showCard();
 }
 function showCard(){
   var M=S.mode,c=M.q[0];if(!c){return drillEnd();}
+  if(c.kind)return showExtra(c);
   if(S.prefs.drillMode!=='type'||c.mode==='listen'||c.mode==='open')return showFront();
   var st=S.srs[c.id]||{},mode=(c.q&&(c.k==='speak'||(st.r||0)>=1))?'q':'en';
   M.cur={c:c,mode:mode,t0:Date.now()};
@@ -594,6 +597,7 @@ function showFront(){
   var h=mode==='listen'?'<div class="eyebrow">Listen. What does it mean?</div><div class="row" style="gap:12px"><button class="play" data-a="say" data-w="'+esc(c.who||'')+'" data-t="'+esc(c.pt)+'" aria-label="Play again" style="width:72px;height:72px">'+ICON.play+'</button><span class="small muted">Say the meaning in English, then repeat it in Portuguese. Tap to hear it again.</span></div>'
     :mode==='q'?'<div class="eyebrow">'+esc(c.qs||'Rafa')+' asks. Answer out loud.</div><div class="row"><button class="play" data-a="say" data-w="'+esc(c.qs||'Rafa')+'" data-t="'+esc(c.q)+'" aria-label="Play the question">'+ICON.play+'</button><div class="prompt grow">'+esc(c.q)+'</div></div>'+(c.qen?'<button class="link" data-a="reveal" data-t="'+esc(c.qen)+'">Show English</button>':'')
     :'<div class="eyebrow">Say it out loud in Portuguese</div><div class="prompt">'+esc(c.en)+'</div>'+(isMistake(c)?'<span class="pill warn" style="align-self:flex-start">Your mistake</span>':'');
+  if(mode!=='listen'&&c.mode!=='open')h+='<button class="link" data-a="hint" data-t="'+esc(hintOf(c.pt))+'" style="align-self:flex-start">Stuck? Get a hint, then try again</button>';
   setBody(h);
   setFoot('<button class="btn pri wide" data-a="flip" style="min-height:64px;font-size:18px">Show answer</button><p class="tiny muted" style="text-align:center">Say the whole sentence aloud first, then check.</p><button class="link tiny" data-a="drillmode" data-v="type">Answer by dictation instead</button>');
   warm(c.pt);if(mode==='q')say(c.q,0,c.qs||'Rafa');if(mode==='listen')say(c.pt,0,c.who||'');
@@ -677,8 +681,9 @@ function rateCard(v){
 }
 function drillEnd(){
   var M=S.mode;M.done=true;if(M.seen){var x=theDay();x.r1=1;S.days[x.date]=x;save('days/'+x.date,x);}$('#mright').textContent='';
-  setBody('<div class="eyebrow">Round 1 done</div><div class="big num">'+M.right+' / '+M.seen+'</div><p class="muted">right first time. The ones you missed come back tomorrow.</p>');
-  setFoot('<button class="btn pri wide" data-a="next">'+(S.chain?'Round 2: Conversa':'Done')+'</button>');
+  var more=buildQueue().length;
+  setBody('<div class="eyebrow">Drills done</div><div class="big num">'+M.right+' / '+M.seen+'</div><p class="muted">right first time'+(M.extra?', plus '+M.extra+' sentence-building and shadowing':'')+'. The ones you missed come back soon.</p>');
+  setFoot('<button class="btn pri wide" data-a="next">Done</button>'+(more?'<button class="btn wide" data-a="drillmore">Keep going: '+Math.min(15,more)+' more</button>':''));
 }
 
 /* ---------- round 2: conversa ---------- */
@@ -885,6 +890,8 @@ var lastAct=Date.now(),tAcc={};
 function epPlaying(){try{return !!epPlayer.src&&!epPlayer.paused&&!epPlayer.ended;}catch(e){return false;}}
 function bucket(){var M=S.mode;if(!M)return null;var k=M.k;
   if(k==='drill')return 'tDr';
+  if(k==='fala')return 'tSp';
+  if(k==='shadowpl')return 'tLi';
   if(k==='chat'||k==='rafa'||k==='diario'||k==='exam'||k==='vlog')return 'tSp';
   if(k==='listen')return 'tLi';
   if(k==='sheet')return 'tRe';
@@ -1150,16 +1157,18 @@ function drawBonus(){
 /* ---------- what counts for each part, per day ---------- */
 function bestScore(date){var b=-1;S.sessions.forEach(function(x){if(x.date===date&&typeof x.score==='number')b=Math.max(b,x.score);});return b;}
 function parts(date){
-  var d=S.days[date]||{},hi=S.hist[date]||{},n=diffDays(S.cfg.start,date)+1,sun=new Date(date+'T12:00:00').getDay()===0;
-  return [
-    {k:'rafa',ic:'☀',lab:'Rafa\'s note',done:!!(d.rafa||hi.rafa),val:d.rafa||hi.rafa?'answered':''},
-    {k:'ep',ic:'▶',lab:'Episode '+n,done:epDone(n),val:epDone(n)?'listened':''},
-    {k:'drill',ic:'1',lab:'Drills',done:!!d.r1||(d.drills||0)>=10,val:d.drills?(d.drillOk||0)+' / '+d.drills+' right':''},
-    {k:'chat',ic:'2',lab:'Conversa',done:(d.chats||0)>0,val:d.chats?d.chats+' scene'+(d.chats>1?'s':'')+(bestScore(date)>=0?' · best '+bestScore(date)+'/10':''):''},
-    {k:'listen',ic:'3',lab:'Ouvido',done:!!d.r3||(d.listens||0)>=10,val:d.listens?(d.listenOk||0)+' / '+d.listens+' understood':''},
-    {k:'diario',ic:'☾',lab:'Diário',done:!!(d.diario||hi.diario),val:d.diario||hi.diario?'written':''}
-  ].concat(sun?[{k:'exam',ic:'4',lab:'Exame',done:!!(S.exams[date]&&S.exams[date].result),val:S.exams[date]&&S.exams[date].result?S.exams[date].result.total+' / 25':''},
-               {k:'bonus',ic:'⭐',lab:'Bonus audio',done:!!d.bonus,val:d.bonus?'listened':''}]:[]);
+  var d=S.days[date]||{},hi=S.hist[date]||{},n=diffDays(S.cfg.start,date)+1,sun=new Date(date+'T12:00:00').getDay()===0,v2=date>='2026-11-29';
+  var P=[{k:'rafa',ic:'☀',lab:'Rafa\'s note',done:!!(d.rafa||hi.rafa),val:d.rafa||hi.rafa?'answered':''}];
+  if(v2)P.push({k:'shadow',ic:'🔁',lab:'Shadowing',done:(d.shadow||0)>=10,val:d.shadow?d.shadow+' lines':''},
+               {k:'real',ic:'🇧🇷',lab:'Real audio',done:(d.real||0)>=20,val:d.real?d.real+' min':''});
+  else P.push({k:'ep',ic:'▶',lab:'Episode '+n,done:epDone(n),val:epDone(n)?'listened':''});
+  P.push({k:'drill',ic:'⚡',lab:'Drills',done:!!d.r1||(d.drills||0)>=10,val:d.drills?(d.drillOk||0)+' / '+d.drills+' right':''});
+  if(v2)P.push({k:'fala',ic:'⏱',lab:'Fala livre',done:(d.fala||0)>0,val:d.fala?'done':''});
+  P.push({k:'chat',ic:'💬',lab:'Conversa',done:(d.chats||0)>0,val:d.chats?d.chats+' scene'+(d.chats>1?'s':'')+(bestScore(date)>=0?' · best '+bestScore(date)+'/10':''):''});
+  if(!v2)P.push({k:'listen',ic:'3',lab:'Ouvido',done:!!d.r3||(d.listens||0)>=10,val:d.listens?(d.listenOk||0)+' / '+d.listens+' understood':''});
+  P.push({k:'diario',ic:'☾',lab:'Diário',done:!!(d.diario||hi.diario),val:d.diario||hi.diario?'written':''});
+  if(sun)P.push({k:'exam',ic:'📈',lab:'Exame',done:!!(S.exams[date]&&S.exams[date].result),val:S.exams[date]&&S.exams[date].result?S.exams[date].result.total+' / 25':''});
+  return P;
 }
 
 
@@ -1168,15 +1177,20 @@ function startGuide(){
   var sit=todaySit(),n=sit?sit.n:1;
   function sec(t,b){return '<section class="card"><h3 style="margin-bottom:6px">'+t+'</h3>'+b+'</section>';}
   function say(p){return '<div class="note" style="margin:6px 0"><b>"'+esc(p)+'"</b></div>';}
-  var h=sec('Your day',
-    '<ol class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
-    '<li><b>Rafa\'s voice note</b> (morning): listen, then dictate your reply.</li>'+
-    '<li><b>Today\'s episode</b> (train): listen, shadow George, tap <i>I\'ve listened to it</i>. That unlocks its phrases for tomorrow\'s drills.</li>'+
-    '<li><b>Round 1 · Drills</b>: say it out loud, <i>Show answer</i>, rate Again / Hard / Good / Easy. One round a day.</li>'+
-    '<li><b>Round 3 · Ouvido</b>: 10 lines, no text, pick the meaning.</li>'+
-    '<li><b>Round 2 · Conversa</b> (evening, out loud): in Claude voice mode, see below.</li>'+
-    '<li><b>Diário</b> (night): dictate 3 sentences about your day, then say the corrected version aloud.</li></ol>'+
-    '<p class="small muted" style="margin:8px 0 0">Target: 45 minutes of study a day; everything in the app counts. The day resets at 03:00.</p>')+
+  var h=sec('Your day (about an hour, in short pieces)',
+    '<div class="small" style="display:flex;flex-direction:column;gap:6px">'+
+    '<div><b>🎧 On the move</b> (train, gym, walking): Rafa\'s voice note, the shadowing playlist (hands-free), and 20+ minutes of real Brazilian audio from the Ouvir tab. Log what you listened to.</div>'+
+    '<div><b>🗣️ At home, out loud</b>: Drills (about 10 minutes, then stop), Fala livre (6 minutes), and one Conversa in Claude voice mode.</div>'+
+    '<div><b>🌙 Night</b>: the Diário, three sentences about your day.</div>'+
+    '<div><b>📈 Sunday</b>: the exam. Its score, plus the phrases you own, sets your level.</div></div>')+
+  sec('Why it works',
+    '<div class="small" style="display:flex;flex-direction:column;gap:6px">'+
+    '<div><b>Recall, spaced out.</b> Pulling a phrase out of memory, on spaced days, beats re-reading it. That\'s the drills.</div>'+
+    '<div><b>Hint before the answer.</b> Being nudged to fix it yourself works better than just being told. Use <i>Get a hint</i> first.</div>'+
+    '<div><b>Chunks, not single words.</b> Fluent speakers reuse ready-made phrases. Every card is a phrase you can say whole, and <i>Make it yours</i> bends them to your life.</div>'+
+    '<div><b>Same talk, less time.</b> Fala livre is the 4/3/2 technique: telling the same thing three times, faster each go, builds speed and cuts pauses.</div>'+
+    '<div><b>Shadowing.</b> Speaking along with a native recording improves rhythm, melody and how easy you are to understand.</div>'+
+    '<div><b>Lots of real listening.</b> Audio you mostly understand, every day, is what trains your ear.</div></div>')+
   sec('Talking with Claude in voice mode',
     '<ol class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
     '<li>Open the Claude app and start a <b>new chat</b>.</li>'+
@@ -1201,6 +1215,221 @@ function startGuide(){
   S.mode={k:'guide'};openMode('How it works',h,null);
 }
 
+/* ================= v2: speaking-first daily system (Nov 2026) ================= */
+
+/* ---------- level: rises with the phrases you own and your Sunday speaking score ---------- */
+var LEVELS=[{n:'A1',own:0,ex:0},{n:'A1+',own:80,ex:10},{n:'A2',own:180,ex:13},{n:'A2+',own:320,ex:16},{n:'B1',own:500,ex:18},{n:'B1+',own:750,ex:20},{n:'B2',own:1050,ex:22},{n:'B2+',own:1400,ex:23.5}];
+var LDESC=['A1: very short sentences, the most common words, max 10 words per sentence','A1+: short everyday sentences, common words, max 12 words per sentence','A2: everyday sentences, some slang (mó, meu, rolê), max 16 words per sentence','A2+: everyday sentences at a relaxed natural pace, common slang, max 18 words per sentence','B1: natural speed and length, São Paulo slang, occasional longer turns','B1+: natural speed, idioms and slang, longer turns','B2: native speed and range, idioms, jokes','B2+: native speed and range'];
+function owned(){var n=0;for(var id in S.srs){var x=S.srs[id];if(x&&x.s!=='removed'&&(x.s==='beaten'||(x.r||0)>=3))n++;}return n;}
+function examScores(){return Object.keys(S.exams).sort().map(function(d){var e=S.exams[d];return e&&e.result&&typeof e.result.total==='number'?{d:d,t:e.result.total}:null;}).filter(Boolean);}
+function examNow(){var s=examScores().slice(-2);return s.length?s.reduce(function(a,b){return a+b.t;},0)/s.length:0;}
+function myLevel(){
+  var o=owned(),e=examNow(),i=0;
+  while(i+1<LEVELS.length&&o>=LEVELS[i+1].own&&e>=LEVELS[i+1].ex)i++;
+  var a=LEVELS[i],nx=LEVELS[i+1],p=1;
+  if(nx)p=(clamp((o-a.own)/(nx.own-a.own),0,1)+clamp((e-a.ex)/(nx.ex-a.ex),0,1))/2;
+  return {i:i,name:a.n,next:nx,own:o,ex:e,p:p};
+}
+
+/* ---------- drills: a short mixed round (retrieval, sentence building, shadowing) ---------- */
+var MIX={reviews:22,fresh:5,build:3,shadow:3};
+function seeded(arr,seed){return arr.map(function(c){return {c:c,k:parseInt(fnv(seed+'|'+c.id),16)};}).sort(function(a,b){return a.k-b.k;}).map(function(x){return x.c;});}
+function mixQueue(){
+  var q=buildQueue(),t=today();
+  var due=q.filter(function(c){var st=S.srs[c.id];return st&&st.n>0;}),fresh=q.filter(function(c){var st=S.srs[c.id];return !st||!st.n;});
+  var core=due.slice(0,MIX.reviews).concat(fresh.slice(0,MIX.fresh));
+  var used={};core.forEach(function(c){used[c.id]=1;});
+  var frames=seeded(S.cards.filter(function(c){return c.frame&&!hidden(c)&&!used[c.id];}),t).slice(0,MIX.build);
+  var shad=seeded(S.cards.filter(function(c){return !hidden(c)&&c.pt&&S.clips[fnv(c.pt)]&&!used[c.id]&&(S.srs[c.id]||{}).n>0&&c.mode!=='open';}),t+'s').slice(0,MIX.shadow);
+  var out=core.slice(),ins=function(pos,x){out.splice(Math.min(pos,out.length),0,x);};
+  shad.forEach(function(c,i){ins([3,11,19][i],{kind:'shadow',c:c,id:'s:'+c.id});});
+  frames.forEach(function(c,i){ins([7,15,23][i],{kind:'build',c:c,id:'b:'+c.id});});
+  return out;
+}
+function hintOf(pt){return String(pt).split(/\s+/).map(function(w,i){var m=w.match(/^([^\wÀ-ÿ]*)([\wÀ-ÿ])([\wÀ-ÿ'-]*)(.*)$/);if(!m)return w;return i===0&&m[3].length<=3?w:m[1]+m[2]+m[3].replace(/./g,'·')+m[4];}).join(' ');}
+function showExtra(x){
+  var M=S.mode,c=x.c;M.cur={x:x,t0:Date.now()};
+  $('#mright').textContent=(M.seen+1)+' / '+Math.max(M.total,M.seen+M.q.length);
+  if(x.kind==='build'){
+    setBody('<span class="pill brand" style="align-self:flex-start">Make it yours</span><div class="prompt">'+esc(c.frame)+'</div><p class="muted">Say two <b>true</b> sentences about you with this frame, out loud. Change the blanks each time.</p><div id="ex"></div>');
+    setFoot('<button class="btn wide" data-a="mixshow">See an example</button><button class="btn pri wide" data-a="mixnext">Done, next</button>');
+  }else{
+    setBody('<span class="pill blue" style="align-self:flex-start">Shadow it</span><div class="row"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play" style="width:64px;height:64px">'+ICON.play+'</button><div class="pt grow">'+esc(c.pt)+'</div></div><div class="small muted">'+esc(c.en)+'</div><p class="muted">Listen, then speak <b>along with</b> the audio, matching its rhythm and melody. It plays twice.</p>');
+    setFoot('<button class="btn wide" data-a="say" data-t="'+esc(c.pt)+'">Play again</button><button class="btn pri wide" data-a="mixnext">Next</button>');
+    var tok=M.cur;say(c.pt).then(function(){return new Promise(function(r){setTimeout(r,900);});}).then(function(){if(S.mode===M&&M.cur===tok)say(c.pt);});
+  }
+}
+function mixNext(){
+  var M=S.mode,cur=M&&M.cur;if(!cur||!cur.x)return;
+  var secs=clamp((Date.now()-cur.t0)/1000,5,40);M.cur=null;M.q.shift();M.extra=(M.extra||0)+1;
+  bump({speakSecs:Math.round(secs)});showCard();
+}
+
+/* ---------- Fala livre: the 4/3/2 fluency task (same talk three times, less time each go) ---------- */
+var TOPICS=[
+ {pt:'O seu dia de ontem',en:'Your day yesterday, from waking up to going to bed',help:['Ontem eu acordei às…','Depois eu fui…','À noite eu…']},
+ {pt:'O seu trabalho',en:'What you do at work, and what you like and don\'t',help:['Eu trabalho com…','Todo dia eu…','O que eu mais gosto é…']},
+ {pt:'A sua família',en:'Your brother and sisters, your parents, when you see them',help:['Eu tenho…','O meu irmão…','A gente se vê…']},
+ {pt:'Como você conheceu a Gabi',en:'How you met, and what happened next',help:['A gente se conheceu…','Depois de um tempo…','Em fevereiro…']},
+ {pt:'O seu treino',en:'Your gym and boxing routine',help:['Eu treino…','Dia sim, dia não…','Eu gosto de…']},
+ {pt:'O Tottenham',en:'How Spurs are doing and how you feel about it',help:['O Spurs…','A gente perde muito…','Eu acho que…']},
+ {pt:'A sua casa',en:'Where you live, and the move to Colchester',help:['Eu moro em…','Em janeiro eu vou…','O que eu vou sentir falta…']},
+ {pt:'Comida',en:'What you eat, what you never eat, Brazilian food you love',help:['Eu não como…','Eu amo…','Quero experimentar…']},
+ {pt:'O fim de semana',en:'What you did last weekend',help:['No sábado eu…','No domingo a gente…','Foi…']},
+ {pt:'Planos',en:'Your plans for next month and next year',help:['Eu vou…','A gente quer…','Depende de…']},
+ {pt:'No médico',en:'Tell a doctor what hurts and since when',help:['Eu tô com dor no/na…','Faz … dias que…','Eu já tomei…']},
+ {pt:'Alugar um apartamento',en:'Tell an agent what flat you want and your budget',help:['Eu tô procurando…','Eu preciso de…','O meu limite é…']},
+ {pt:'No banco',en:'Sort out a problem with your card',help:['Eu queria…','O meu cartão…','Como eu faço pra…?']},
+ {pt:'Uma viagem',en:'A trip you took: where, who with, what happened',help:['Ano passado eu fui…','A gente ficou…','O melhor foi…']},
+ {pt:'Uma coisa engraçada',en:'Something funny that happened to you',help:['Uma vez…','Aí de repente…','Todo mundo…']},
+ {pt:'Londres e São Paulo',en:'Compare the two cities',help:['Londres é mais…','Em São Paulo…','Eu prefiro…']},
+ {pt:'O seu celular',en:'How you use your phone and apps every day',help:['Eu uso muito…','De manhã eu…','Eu deveria…']},
+ {pt:'Aprender português',en:'Why and how you are learning, and what is hard',help:['Eu tô aprendendo porque…','O mais difícil é…','Todo dia eu…']},
+ {pt:'Uma série ou um filme',en:'Something you are watching and why you like it',help:['Eu tô assistindo…','É sobre…','Eu recomendo porque…']},
+ {pt:'Reclamação no restaurante',en:'Your food is wrong and cold: complain politely',help:['Com licença…','Eu pedi… mas veio…','Dá pra trocar…?']},
+ {pt:'Daqui a cinco anos',en:'The work and life you want in five years',help:['Daqui a cinco anos…','Eu queria…','Pra isso eu preciso…']},
+ {pt:'O Natal e o Réveillon',en:'How you spend Christmas and New Year, and this year\'s plans',help:['No Natal a gente…','Esse ano eu vou…','O que eu mais gosto é…']}
+];
+var FALA_T=[120,90,60];
+function topicToday(){var n=diffDays('2026-11-01',today());return TOPICS[((n%TOPICS.length)+TOPICS.length)%TOPICS.length];}
+function beep(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=beep.ac||(beep.ac=new A()),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=0.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.35);}catch(e){}try{navigator.vibrate&&navigator.vibrate(300);}catch(e){}}
+function startFala(){
+  var tp=topicToday();S.mode={k:'fala',tp:tp,r:0,left:FALA_T[0],run:false};
+  openMode('Fala livre','','');drawFala();
+}
+function drawFala(){
+  var M=S.mode,tp=M.tp;
+  var dots=FALA_T.map(function(s,i){return '<span class="pill '+(i<M.r?'good':i===M.r?'warn':'off')+'">'+(i+1)+' · '+(s>=60?(s/60)+' min':s+' s')+'</span>';}).join(' ');
+  if(M.r>=FALA_T.length){
+    setBody('<div class="eyebrow">Done: same talk, three times, faster each go</div><div class="prompt">'+esc(tp.pt)+'</div><p class="muted">The third go is usually the most fluent: the words you needed are already warmed up. Want corrections? Dictate or type what you said in round 3 (keyboard mic is fine), and you\'ll get up to 3 fixes. They become drills.</p><div id="fres"></div>');
+    setFoot(answerFoot('falacheck',''));return;
+  }
+  setBody('<div class="eyebrow">Talk about</div><div class="prompt">'+esc(tp.pt)+'</div><div class="small muted">'+esc(tp.en)+'</div><div class="chips">'+tp.help.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div><div class="chips" style="margin-top:4px">'+dots+'</div>'+
+    '<div class="timer" id="ftime" aria-live="off">'+fmtT(M.left)+'</div>'+
+    '<p class="small muted" style="text-align:center">'+(M.r===0?'Talk out loud for the whole time. Don\'t stop to look things up: go around gaps.':'Same story again, a bit faster. Don\'t add new things.')+'</p>');
+  setFoot(M.run?'<button class="btn wide" data-a="falastop">Stop early</button>':'<button class="btn pri wide" data-a="falago" style="min-height:60px;font-size:18px">Start round '+(M.r+1)+'</button>');
+}
+function falaGo(){
+  var M=S.mode;if(!M||M.k!=='fala'||M.run)return;M.run=true;M.left=FALA_T[M.r];M.end=Date.now()+M.left*1000;drawFala();
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){M.lock=l;}).catch(function(){});}catch(e){}
+  M.tick=setInterval(function(){if(S.mode!==M){clearInterval(M.tick);return;}lastAct=Date.now();M.left=Math.max(0,Math.ceil((M.end-Date.now())/1000));var el=$('#ftime');if(el)el.textContent=fmtT(M.left);if(M.left<=0)falaStop(true);},250);
+}
+function falaStop(full){
+  var M=S.mode;if(!M||!M.run)return;clearInterval(M.tick);M.run=false;var spoke=FALA_T[M.r]-M.left;
+  bump({speakSecs:Math.round(spoke)});if(full)beep();M.r++;M.left=FALA_T[M.r]||0;
+  if(M.r>=FALA_T.length){var x=theDay();x.fala=(x.fala||0)+1;S.days[x.date]=x;save('days/'+x.date,x);try{M.lock&&M.lock.release();}catch(e){}}
+  drawFala();
+}
+function falaCheck(){
+  var M=S.mode,said=($('#ans')&&$('#ans').value||'').trim();if(!said){toast('Dictate or type what you said first.');return;}
+  if(!S.ai){toast('Claude isn\'t reachable in this view.');return;}
+  setFoot('<p class="muted"><span class="spin"></span> Checking…</p>');
+  ask('George, an English speaker learning Brazilian Portuguese (level '+myLevel().name+'), just talked for one minute about "'+M.tp.pt+'" ('+M.tp.en+'). This is his own transcript, dictated by a phone keyboard: never correct punctuation, capitals, accents or spelling, and ignore obvious speech-to-text slips.\n'+ME+'\nTranscript: "'+said+'"\nPick the 3 most useful errors to fix (wrong words, grammar, unnatural phrasing). Spoken São Paulo forms (tô, tá, cê, pra, a gente) are correct. Then write the whole thing as a Paulistano would say it, at his level.\nReply with JSON only: {"fixes":[{"said":"his words","ok":"corrected words","en":"English","why":"rule in 12 words or fewer"}],"better":"natural version"}','quick').then(function(r){
+    var fx=(r&&r.fixes||[]).filter(function(f){return f&&f.ok&&realFix(f.said||'',f.ok);}).slice(0,3);
+    fx.forEach(function(f){addMistake({said:f.said,ok:f.ok,en:f.en,why:f.why,type:'grammar'},'fala');});if(fx.length)saveSrs();
+    var h='<div class="eyebrow">Corrections</div>'+(fx.length?fx.map(function(f){return '<div class="fix" style="align-self:stretch;max-width:none"><s>'+esc(f.said)+'</s> → <b>'+esc(f.ok)+'</b><br><span class="muted">'+esc(f.why||'')+'</span></div>';}).join(''):'<p>Nothing big to fix. Boa!</p>')+
+      (r&&r.better?'<div class="eyebrow" style="margin-top:8px">How a Paulistano would say it</div><div class="row"><button class="play" data-a="say" data-t="'+esc(r.better)+'" aria-label="Play">'+ICON.play+'</button><div class="grow">'+esc(r.better)+'</div></div><p class="small muted">Read it aloud once. The fixes come back as drills.</p>':'');
+    $('#fres').innerHTML=h;setFoot('<button class="btn pri wide" data-a="close">Done</button>');
+  },function(){toast('Couldn\'t check that just now.');setFoot(answerFoot('falacheck',''));});
+}
+
+/* ---------- hands-free shadowing playlist (train, gym, walking) ---------- */
+function shadowLines(){
+  var t=today(),q=buildQueue().filter(function(c){return c.pt&&S.clips[fnv(c.pt)]&&c.mode!=='open';});
+  var known=seeded(S.cards.filter(function(c){return !hidden(c)&&c.pt&&S.clips[fnv(c.pt)]&&(S.srs[c.id]||{}).n>0&&c.mode!=='open';}),t+'p');
+  var seen={},out=[];q.concat(known).forEach(function(c){if(!seen[c.id]&&out.length<25){seen[c.id]=1;out.push(c);}});
+  return out;
+}
+function startShadow(){
+  var lines=shadowLines();
+  if(!lines.length){toast('No recorded lines yet.');return;}
+  S.mode={k:'shadowpl',lines:lines,i:0,play:false,n:0};openMode('Shadowing','','');drawShadow();
+}
+function drawShadow(){
+  var M=S.mode,c=M.lines[M.i];
+  setBody('<div class="eyebrow">Line '+(M.i+1)+' of '+M.lines.length+' · hands-free</div><div class="pt">'+esc(c.pt)+'</div><div class="small muted">'+esc(c.en)+'</div>'+
+    '<p class="small muted">Each line plays, then leaves a gap for you to say it, then plays again for you to speak along. On the train, mouth it or whisper. Keep the screen on.</p>');
+  setFoot('<div class="row" style="gap:8px"><button class="btn grow" data-a="shprev">Back</button><button class="btn pri grow" data-a="shplay" style="min-height:56px">'+(M.play?'Pause':'Play')+'</button><button class="btn grow" data-a="shnext">Skip</button></div>');
+}
+function shadowLoop(){
+  var M=S.mode;if(!M||M.k!=='shadowpl'||!M.play)return;var c=M.lines[M.i],tok=M.tok=(M.tok||0)+1,t0=Date.now();
+  function live(){return S.mode===M&&M.play&&M.tok===tok;}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  say(c.pt,0.95).then(function(){if(!live())throw 0;var len=Date.now()-t0;return wait(clamp(len*1.15,1500,7000));})
+   .then(function(){if(!live())throw 0;lastAct=Date.now();return say(c.pt,0.95);})
+   .then(function(){if(!live())throw 0;return wait(900);})
+   .then(function(){if(!live())throw 0;M.n++;if(M.i+1>=M.lines.length){M.play=false;var x=theDay();x.shadow=(x.shadow||0)+M.n;S.days[x.date]=x;save('days/'+x.date,x);M.n=0;drawShadow();toast('Playlist done ✓');return;}M.i++;drawShadow();shadowLoop();})
+   .catch(function(){});
+}
+
+/* ---------- real Brazilian audio ---------- */
+var REAL=[
+ {lo:0,hi:3,kind:'Podcast',name:'Speaking Brazilian Podcast',by:'Virginia Langhammer: clear, real Brazilian Portuguese, weekly',url:'https://podcasts.apple.com/podcast/id1282188788'},
+ {lo:0,hi:3,kind:'YouTube',name:'Easy Portuguese',by:'Street interviews in Brazil, subtitled in Portuguese and English',url:'https://www.youtube.com/channel/UCGItHJHk5zoYHRQD6ZQ-mrA'},
+ {lo:1,hi:3,kind:'YouTube',name:'Street Smart Brazil',by:'Short videos on how people really speak',url:'https://www.youtube.com/results?search_query=Street+Smart+Brazil'},
+ {lo:2,hi:4,kind:'Podcast',name:'Todo Mundo Pod',by:'Made for learners, all in Portuguese',url:'https://podcasts.apple.com/search?term=Todo%20Mundo%20Pod'},
+ {lo:2,hi:5,kind:'Podcast',name:'Carioca Connection',by:'Two hosts chatting naturally (Rio accent)',url:'https://podcasts.apple.com/search?term=Carioca%20Connection'},
+ {lo:3,hi:6,kind:'Podcast',name:'Fala Gringo!',by:'Brazilian life and culture at a natural pace',url:'https://podcasts.apple.com/search?term=Fala%20Gringo'},
+ {lo:4,hi:7,kind:'Podcast',name:'Café Brasil',by:'Native podcast on life, work and society',url:'https://podcasts.apple.com/search?term=Cafe%20Brasil%20podcast'},
+ {lo:5,hi:7,kind:'Podcast',name:'Rádio Novelo Apresenta',by:'Native storytelling: fast, rich, real',url:'https://podcasts.apple.com/search?term=Radio%20Novelo%20Apresenta'}
+];
+function realFor(i){return REAL.filter(function(r){return i>=r.lo-1&&i<=r.hi;});}
+function realHtml(all){
+  var L=myLevel(),list=all?REAL:realFor(L.i).slice(0,3);
+  return list.map(function(r){var fit=L.i>=r.lo-1&&L.i<=r.hi;return '<div class="blk" style="cursor:default"><span class="ic '+(r.kind==='YouTube'?'y':'b')+'">'+(r.kind==='YouTube'?'📺':'🎙')+'</span><span class="grow"><b>'+esc(r.name)+'</b>'+(all&&fit?' <span class="pill good">For you now</span>':'')+'<br><span class="small muted">'+esc(r.by)+'</span></span><a class="btn" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open</a></div>';}).join('')+
+    '<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><span class="grow small"><b>Listened to something real?</b> Log it:</span><button class="btn" data-a="reallog" data-v="10">10 min</button><button class="btn" data-a="reallog" data-v="20">20 min</button><button class="btn" data-a="reallog" data-v="30">30 min</button></div></div>';
+}
+function realLog(m){var x=theDay();x.tLi=(x.tLi||0)+m*60;x.real=(x.real||0)+m;S.days[x.date]=x;save('days/'+x.date,x);render();toast('Logged '+m+' min. Now retell it: 3 sentences out loud about what you heard.');}
+
+/* ---------- home ---------- */
+function blk(o){return '<button class="blk'+(o.done?' done':'')+'" data-a="'+o.a+'"'+(o.attr||'')+'><span class="ic '+(o.c||'g')+'">'+o.ic+'</span><span class="grow"><b>'+o.t+'</b><br><span class="small muted">'+o.s+'</span></span>'+(o.done?'<span class="pill good">✓</span>':o.min?'<span class="tiny muted">'+o.min+'</span>':'')+'</button>';}
+function scoreBars(){
+  var s=examScores().slice(-8);if(!s.length)return '<p class="small muted">Your first Sunday score appears here.</p>';
+  var last=s[s.length-1],prev=s[s.length-2];
+  return '<div class="row" style="align-items:flex-end;gap:14px"><div><div class="big num">'+last.t+'<span class="muted" style="font-size:22px">/25</span></div><div class="small muted">'+(prev?(last.t>prev.t?'▲ ':last.t<prev.t?'▼ ':'= ')+(last.t-prev.t>0?'+':'')+(last.t-prev.t)+' on last week':'first score')+'</div></div><div class="bars grow" style="height:64px">'+s.map(function(x){return '<div class="b'+(x===last?' hit':'')+'" style="height:'+Math.max(4,x.t/25*100)+'%" title="'+esc(x.d)+': '+x.t+'"></div>';}).join('')+'</div></div>';
+}
+function viewHoje(){
+  var d=theDay(),m=studyMin(today()),goal=S.cfg.studyMin||60,sit=todaySit(),L=S.ready?myLevel():null;
+  var isSun=new Date(today()+'T12:00:00').getDay()===0,ex=S.exams[today()],exDone=ex&&ex.result,hr=new Date().getHours();
+  var note=S.plan&&S.plan.date===today()&&S.plan.note,dl=daysLeft();
+  var greet=hr<12&&hr>=CUTOVER_H?'Bom dia':hr<18&&hr>=12?'Boa tarde':'Boa noite';
+  var h='<section class="hero"><div class="row" style="align-items:flex-start"><div class="grow"><div class="hello">'+greet+', George</div><h1 class="disp">Treino</h1></div>'+(L?'<div class="lvl"><span>Nível</span><b>'+esc(L.name)+'</b></div>':'')+'</div>';
+  if(L)h+='<div class="hl small">'+(L.next?'Next: <b>'+esc(L.next.n)+'</b> · '+L.own+' / '+L.next.own+' phrases owned · Sunday score '+(L.ex?L.ex.toFixed(0):'–')+' / '+L.next.ex+' needed':'Top level')+'</div><div class="meter" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(L.p*100)+'"><i style="width:'+Math.round(L.p*100)+'%"></i></div>';
+  h+='<div class="row hstats"><div><b class="num">'+m+'</b><span>/ '+goal+' min today</span></div><div><b class="num">'+streak()+'</b><span>day streak</span></div>'+(dl>0?'<div><b class="num">'+dl+'</b><span>days to SP</span></div>':'')+'</div></section>';
+  if(note)h+='<p class="note"><span class="eyebrow">Coach</span><br>'+esc(note)+'</p>';
+  if(!S.ready)return h+'<p class="muted"><span class="spin"></span> Loading today…</p>';
+  var q=mixQueue(),rm=rafaMsg(),rn=S.notes[today()+'-rafa'],rDone=!!(rn&&rn.turns&&rn.turns.length),tp=topicToday(),dn2=S.notes[today()+'-diario'];
+  var drillDone=!!d.r1,chatDone=(d.r2||d.chats>0),falaDone=(d.fala||0)>0,realDone=(d.real||0)>0||(d.shadow||0)>=10;
+  h+='<div class="sec"><h2>🎧 Ouvir</h2><span class="tiny muted">train · gym · walking</span></div>';
+  h+=blk({a:'rafa',ic:'☀️',c:'y',t:'Rafa\'s voice note',s:rm?esc((rm.q&&rm.q.pt)||rm.lines[0].pt):'Arrives at 05:40'+(S.ai?' · tap to get one now':''),done:rDone,min:'5 min'});
+  h+=blk({a:'shadow',ic:'🔁',c:'b',t:'Shadowing playlist',s:'Hands-free: hear it, say it, say it along. '+Math.min(25,shadowLines().length)+' lines',done:(d.shadow||0)>=10,min:'10 min'});
+  h+=blk({a:'tab',attr:' data-v="eps"',ic:'🇧🇷',c:'g',t:'Real Brazilian audio',s:(d.real?d.real+' min logged today · ':'')+'Podcasts and YouTube picked for '+(L?L.name:'your level'),done:(d.real||0)>=20,min:'20+ min'});
+  h+='<div class="sec"><h2>🗣️ Falar</h2><span class="tiny muted">at home · out loud</span></div>';
+  h+=blk({a:'drill',ic:'⚡',c:'y',t:'Drills',s:drillDone?(d.drillOk||0)+' / '+(d.drills||0)+' right · tap for more':q.length+' items: recall, build your own sentences, shadow',done:drillDone,min:'10 min'});
+  h+=blk({a:'fala',ic:'⏱️',c:'g',t:'Fala livre · '+esc(tp.pt),s:'Talk 2 min, then again in 1½, then 1. Builds fluency fast',done:falaDone,min:'6 min'});
+  h+='<section class="card conv'+(chatDone?' done':'')+'"><div class="row"><span class="ic b">💬</span><div class="grow"><b>Conversa in Claude voice mode</b>'+(chatDone?' <span class="pill good">✓</span>':'')+'<div class="small muted">'+(sit?esc(sit.title)+' with '+esc(sit.char):'')+(chatDone&&bestScore(today())>=0?' · best '+bestScore(today())+'/10':'')+'</div></div></div>'+
+    '<div class="say">"Bora praticar, Treino '+(sit?sit.n:1)+'"</div><div class="row" style="gap:8px"><button class="btn grow" data-a="copyphrase" data-t="Bora praticar, Treino '+(sit?sit.n:1)+'">Copy phrase</button><a class="btn pri grow" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open Claude</a></div><div class="tiny muted">Start voice mode, say the phrase, say <b>fim</b> to finish. It logs here. Or <button class="link tiny" data-a="chat" data-id="'+(sit?sit.id:'')+'">type it here instead</button>.</div></section>';
+  h+=blk({a:'diario',ic:'🌙',c:'b',t:'Diário',s:esc(diarioPrompt().pt),done:!!dn2,min:'5 min',attr:(hr>=18||hr<CUTOVER_H)&&!dn2?' style="border-color:var(--accent)"':''});
+  h+='<div class="sec"><h2>📈 Semana</h2><span class="tiny muted">Sunday speaking score</span></div><section class="card">'+scoreBars()+(isSun||exDone?'<button class="btn '+(exDone?'':'pri ')+'wide" data-a="exam" style="margin-top:10px">'+(exDone?'Redo the exam':'Take this week\'s exam')+'</button><div class="tiny muted" style="margin-top:6px">Or in voice mode say <b>"Exame de domingo"</b>.</div>':'')+'</section>';
+  var lb=S.bonus[S.bonus.length-1];if(isSun&&lb)h+=blk({a:'bonus',attr:' data-id="'+esc(lb.id)+'"',ic:'⭐',c:'y',t:'Bonus audio',s:esc(lb.title),done:!!d.bonus});
+  var foc=focusCards();if(foc.length)h+='<section><div class="eyebrow" style="margin-bottom:6px">Your mistakes in focus</div><div class="chips">'+foc.map(function(c){return '<span class="chip">'+esc(c.pt)+'</span>';}).join('')+'</div></section>';
+  h+='<button class="link" data-a="guide" style="align-self:flex-start">How it works, and why</button>';
+  if(('speechSynthesis' in window)&&!S.tts&&!hasGoodVoice())h+='<p class="note small"><span class="eyebrow">Better live voices</span><br>On iPhone: Settings → Accessibility → Spoken Content → Voices → Portuguese (Brazil), then download an Enhanced or Premium voice.</p>';
+  return h+syncLine();
+}
+
+/* ---------- Ouvir tab ---------- */
+function viewOuvir(){
+  var L=S.ready?myLevel():{name:'',i:0},d=theDay();
+  var h='<header class="top"><h1 class="disp">Ouvir</h1><div class="meta"><b class="num">'+Math.round((d.tLi||0)/60)+' min</b>listening today</div></header>';
+  h+='<p class="small muted">Lots of listening you mostly understand is what builds your ear. Pick something at your level, '+esc(L.name)+', and log it.</p>';
+  h+=blk({a:'shadow',ic:'🔁',c:'b',t:'Shadowing playlist',s:'Hands-free on the train or at the gym',done:(d.shadow||0)>=10});
+  h+=blk({a:'listen',ic:'👂',c:'g',t:'Ouvido quiz',s:'10 lines, no text: pick the meaning · 3 min',done:!!d.r3});
+  h+='<div class="sec"><h2>🇧🇷 Real Brazilian audio</h2></div>'+realHtml(true);
+  h+='<div class="sec"><h2>📖 Story episodes</h2><span class="tiny muted">the São Paulo series</span></div>';
+  return h+viewEps().replace(/^<header[\s\S]*?<\/header>/,'');
+}
+
 /* ---------- actions ---------- */
 function next(){
   var M=S.mode||{},k=M.k;
@@ -1210,6 +1439,20 @@ function next(){
   S.chain=false;render();
 }
 var A={
+  mixnext:function(){mixNext();},
+  mixshow:function(){var M=S.mode,c=M&&M.cur&&M.cur.x&&M.cur.x.c;if(!c)return;$('#ex').innerHTML='<div class="eyebrow">For example</div><div class="row"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="pt grow">'+esc(c.pt)+'</div></div><div class="small muted">'+esc(c.en)+'</div>';say(c.pt);},
+  hint:function(d,el){el.outerHTML='<div class="hint">'+esc(d.t)+'</div>';},
+  drillmore:function(){var q=buildQueue().slice(0,15);if(!q.length){toast('Nothing more due today.');return;}S.mode={k:'drill',q:q,total:q.length,seen:0,right:0,missed:{}};openMode('Drills · extra','','');showCard();},
+  fala:function(){S.chain=false;startFala();},
+  falago:function(){falaGo();},
+  falastop:function(){falaStop(false);},
+  falacheck:function(){falaCheck();},
+  shadow:function(){S.chain=false;startShadow();},
+  shplay:function(){var M=S.mode;if(!M)return;M.play=!M.play;if(M.play){drawShadow();shadowLoop();}else{M.tok++;stopAudio();drawShadow();}},
+  shnext:function(){var M=S.mode;if(!M)return;M.tok=(M.tok||0)+1;stopAudio();M.i=Math.min(M.lines.length-1,M.i+1);drawShadow();if(M.play)shadowLoop();},
+  shprev:function(){var M=S.mode;if(!M)return;M.tok=(M.tok||0)+1;stopAudio();M.i=Math.max(0,M.i-1);drawShadow();if(M.play)shadowLoop();},
+  reallog:function(d){realLog(+d.v);},
+  copyphrase:function(d){try{navigator.clipboard.writeText(d.t).then(function(){toast('Copied. Open Claude, start voice mode and say it.');},function(){toast('Say: '+d.t);});}catch(e){toast('Say: '+d.t);}},
   guide:function(){S.chain=false;startGuide();},
   rmcard:function(){var M=S.mode,cur=M&&M.cur;if(!cur)return;var c=cur.c;var st=Object.assign({},S.srs[c.id]||{});st.s='removed';st.t=today();st.n=(st.n||0)+1;S.srs[c.id]=st;saveSrs();M.cur=null;M.q=M.q.filter(function(x){return x.id!==c.id;});toast('Removed. It won\'t come back.');showCard();},
   bonus:function(d){S.chain=false;startBonus(d.id);},
