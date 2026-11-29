@@ -1313,7 +1313,8 @@ function falaPrompt(tp){
   'While I talk, do NOT interrupt, correct or ask questions: reply only with a short "Uhum..." or "Aham" so I keep going. When I say "de novo", reply only "Bora, de novo, mais rápido!". If I say "pera", reply only "Fica à vontade".\n'+
   (a?'Phrases from my current lesson I should try to use: '+(a.before||[]).map(function(b){return b.pt;}).join(' | ')+'\n':'')+
   'When I say "fim": in English, tell me (1) what went well, (2) up to 5 fixes as ✗ what I said → ✓ the natural São Paulo version, (3) which lesson phrases I used, (4) one note on fluency (long pauses, English words, restarts) and how the third go compared with the first, (5) a score out of 10. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), kind: "fala", topic, mins, score, fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the result as a block starting 📋 TREINO LOG instead.\n'+
-  'Reply now only with: "Pode começar! Fala sobre: '+tp.pt+'."';
+  'Hints: before EACH round (at the start, and every time I say "de novo"), say the topic and these helper phrases slowly so I can use them: '+(tp.help||[]).join(' | ')+'. Then say "Pode começar!" and stay quiet (only "Uhum..."). Round lengths: tell me before each round "Agora dois minutos" / "Agora um minuto e meio" / "Agora um minuto".\n'+
+  'Start now with the hints for round 1.';
 }
 function startFala(){
   var tp=topicToday();S.mode={k:'fala',tp:tp,r:0,left:FALA_T[0],run:false};
@@ -1329,7 +1330,7 @@ function drawFala(){
   setBody('<div class="eyebrow">Talk about</div><div class="prompt">'+esc(tp.pt)+'</div><div class="small muted">'+esc(tp.en)+'</div><div class="chips">'+tp.help.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div><div class="chips" style="margin-top:4px">'+dots+'</div>'+
     '<div class="timer" id="ftime" aria-live="off">'+fmtT(M.left)+'</div>'+
     '<p class="small muted" style="text-align:center">'+(M.r===0?'Talk out loud for the whole time. Don\'t stop to look things up: go around gaps.':'Same story again, a bit faster. Don\'t add new things.')+'</p>');
-  setFoot(M.run?'<button class="btn wide" data-a="falastop">Stop early</button>':'<button class="btn pri wide" data-a="falago" style="min-height:60px;font-size:18px">Start round '+(M.r+1)+'</button>'+(M.r===0?'<button class="btn wide" data-a="falavoice">Do it with Claude listening (full feedback)</button><div class="tiny muted" style="text-align:center">Copies a prompt: paste it in a new Claude chat, tap voice mode, talk. Say <b>de novo</b> between rounds and <b>fim</b> at the end.</div>':''));
+  setFoot(M.run?'<button class="btn wide" data-a="falastop">Stop early</button>':'<button class="btn pri wide" data-a="falago" style="min-height:60px;font-size:18px">Start round '+(M.r+1)+'</button>'+(M.r===0?'<button class="btn wide" data-a="falavoice">Do it with Claude listening (full feedback)</button><div class="tiny muted" style="text-align:center">Copies a prompt: paste it in a new Claude chat, tap voice mode. Claude reads you the hints before each round. Say <b>de novo</b> between rounds and <b>fim</b> at the end. Tip: keep this screen open on your laptop for the timer.</div>':''));
 }
 function falaGo(){
   var M=S.mode;if(!M||M.k!=='fala'||M.run)return;M.run=true;M.left=FALA_T[M.r];M.end=Date.now()+M.left*1000;drawFala();
