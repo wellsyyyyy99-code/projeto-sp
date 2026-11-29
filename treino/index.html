@@ -1430,7 +1430,7 @@ function falaPrompt(tp){
   (tp.model&&tp.model.length?'First, before round 1, read me this short example answer slowly, one sentence at a time, then give me a moment to plan: '+tp.model.map(function(x){return x.pt;}).join(' ')+'\n':'')+
   'While I talk, do NOT interrupt, correct or ask questions: reply only with a short "Uhum..." or "Aham" so I keep going. When I say "de novo", reply only "Bora, de novo, mais rápido!". If I say "pera", reply only "Fica à vontade".\n'+
   (a?'Phrases from my current lesson I should try to use: '+(a.before||[]).map(function(b){return b.pt;}).join(' | ')+'\n':'')+
-  'When I say "fim": in English, tell me (1) what went well, (2) up to 5 fixes as ✗ what I said → ✓ the natural São Paulo version, (3) which lesson phrases I used, (4) one note on fluency (long pauses, English words, restarts) and how the third go compared with the first, (5) a score out of 10. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), kind: "fala", topic, mins, score, fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the result as a block starting 📋 TREINO LOG instead.\n'+
+  'When I say "fim": in English, tell me (1) what went well, (2) up to 5 fixes as ✗ what I said → ✓ the natural São Paulo version, (3) which lesson phrases I used, (4) one note on fluency (long pauses, English words, restarts) and how the third go compared with the first, (5) a score out of 10. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), kind: "fala", topic, mins, score, fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the result as a block starting 📋 TREINO LOG instead, so I can paste it into Treino.\n'+
   'Hints: before EACH round (at the start, and every time I say "de novo"), say the topic and these helper phrases slowly so I can use them: '+(tp.help||[]).join(' | ')+'. Then say "Pode começar!" and stay quiet (only "Uhum..."). Round lengths: tell me before each round how long it is: '+(falaT()[0]===90?'"Agora um minuto e meio" / "Agora um minuto" / "Agora quarenta e cinco segundos"':'"Agora dois minutos" / "Agora um minuto e meio" / "Agora um minuto"')+'. Give fewer helper phrases each round: all of them before round 1, half before round 2, none before round 3.\n'+
   'Start now with the hints for round 1.';
 }
@@ -1634,7 +1634,7 @@ function rolePrompt(a){
   'Make me do these, one at a time:\n'+(sc.goals||[]).map(function(g,i){return (i+1)+'. '+g;}).join('\n')+'\n'+
   'Use these phrases yourself so I hear them again: '+(a.before||[]).map(function(b){return b.pt;}).join(' | ')+'\n'+
   'If my message looks cut off, reply only "Uhum... continua!". If I say "pera", reply only "Fica à vontade".\n'+
-  'When I say "fim": stop the role-play. In English, tell me what went well, then up to 5 fixes as ✗ what I said → ✓ the natural version, a score out of 10, and how many of the '+(sc.goals||[]).length+' goals I did. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), aula: '+a.n+', mins, score, goalsDone, goalsAll: '+(sc.goals||[]).length+', fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the whole result as a block starting 📋 TREINO LOG instead.\n'+
+  'When I say "fim": stop the role-play. In English, tell me what went well, then up to 5 fixes as ✗ what I said → ✓ the natural version, a score out of 10, and how many of the '+(sc.goals||[]).length+' goals I did. Then save the result to my Treino app: in the database of artifact 1d8563d8-af32-41fa-b60c-7000acfc6b88, write a new document in collection "voice" (id: today\'s date plus the time, e.g. 2026-12-01-1930) with fields date (YYYY-MM-DD, London time), aula: '+a.n+', mins, score, goalsDone, goalsAll: '+(sc.goals||[]).length+', fixes: [{said, ok, en, why}], words: [{pt, en}], summary. Then say "Logged in Treino ✓". If you can\'t save it, give me the whole result as a block starting 📋 TREINO LOG instead, so I can paste it into Treino.\n'+
   'Start now: greet me in character.';
 }
 function startConv(){
@@ -1645,7 +1645,7 @@ function startConv(){
   h+='<p class="small muted">Prefer a São Paulo situation? In voice mode say <b>"Bora praticar, Treino '+(sit?sit.n:1)+'"</b> ('+(sit?esc(sit.title):'')+').</p>';
   openMode('Conversa','<div style="display:flex;flex-direction:column;gap:12px">'+h+'</div>',
     (a&&a.scene?'<button class="btn pri wide" data-a="copyrole" data-n="'+a.n+'" style="min-height:56px">Copy role-play</button>':'')+'<a class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open Claude</a>'+
-    '<button class="btn wide" data-a="convdone">'+((d.chats||0)>0?'Done ✓':'I\'ve done it')+'</button>');
+    '<button class="btn wide" data-a="paste">Paste Claude\'s result</button><button class="btn wide" data-a="convdone">'+((d.chats||0)>0?'Done ✓':'I\'ve done it')+'</button>');
 }
 
 /* listening loop: the current lesson, then older ones again on a spaced schedule */
@@ -1693,6 +1693,33 @@ function heroHtml(d,m,goal,L,dl,greet){
     '<div class="hstats"><div><b>'+streak()+'</b><span>day streak</span></div>'+(L?'<button class="hst" data-a="owned"><b>'+L.own+'</b><span>phrases owned ›</span></button>':'')+(dl>0?'<div><b>'+dl+'</b><span>days to São Paulo</span></div>':'')+'</div></div></section>';
 }
 
+
+/* paste any result Claude gives at the end of a voice chat (exam, lesson role-play, Fala livre, scene) */
+function startPaste(){
+  S.mode={k:'paste'};
+  openMode('Paste a result from Claude','<p>At the end of a voice-mode chat, if Claude says it couldn\'t save to Treino, copy its whole result (score, mistakes, the 📋 log) and paste it here. Treino reads it and logs the minutes, the score and your mistakes as drills.</p><div id="pres"></div>',
+    '<textarea id="ans" rows="9" placeholder="Paste Claude\'s result here…"></textarea><button class="btn pri wide" data-a="pastesend">Log it</button>');
+}
+function sendPaste(){
+  var txt=($('#ans')&&$('#ans').value||'').trim();if(txt.length<20){toast('Paste Claude\'s whole result first.');return;}
+  if(!S.ai){toast('Claude isn\'t reachable in this view, so it can\'t read the result.');return;}
+  setFoot('<p class="muted"><span class="spin"></span> Reading it…</p>');
+  var sits=S.sits.map(function(x){return x.n+'='+x.id+' ('+x.title+')';}).join(', ');
+  ask('This is the result Claude gave George at the end of a Portuguese practice chat in voice mode. Turn it into JSON for his app. Copy the corrections exactly as given; do not invent anything that is not in the text.\nToday is '+today()+'. Treino situations: '+sits+'.\nText:\n"""'+txt.replace(/"""/g,"'")+'"""\nReply with JSON only: {"kind":"exam|aula|fala|scene|chat","date":"YYYY-MM-DD or empty","mins":number or 0,"score":number out of 10 or null,"total":number out of 25 (exams only) or null,"dims":{"comunicacao":n,"fluidez":n,"precisao":n,"vocabulario":n,"registro":n} or null,"aula":lesson number or null,"sit":"situation id or empty","goalsDone":n or null,"goalsAll":n or null,"twist":false,"fixes":[{"said":"","ok":"","en":"","why":"","type":"grammar|vocab|pronunciation"}],"words":[{"pt":"","en":""}],"strengths":[],"focus":"","summary":"one line"}','quick').then(function(r){
+    var t=/^\d{4}-\d\d-\d\d$/.test(r.date||'')?r.date:today(),out='';
+    if(r.kind==='exam'){
+      var dims=r.dims||{},tot=r.total!=null?+r.total:['comunicacao','fluidez','precisao','vocabulario','registro'].reduce(function(a,k){return a+(+dims[k]||0);},0);
+      var doc=Object.assign({},S.exams[t]||{},{date:t,via:'voice',ts:Date.now(),synced:false,result:{dims:dims,total:clamp(Math.round(tot),0,25),strengths:r.strengths||[],fixes:r.fixes||[],focus:r.focus||''}});
+      S.exams[t]=doc;save('exams/'+t,doc);out='Exam logged: '+doc.result.total+'/25.';
+    }
+    var s=r.kind==='scene'&&r.sit?(sitById(r.sit)||S.sits.filter(function(x){return String(x.n)===String(r.sit);})[0]):null;
+    var res=logVoice({score:r.score||0,mins:r.mins||8,goalsDone:r.goalsDone,goalsAll:r.goalsAll,twist:r.twist,fixes:r.fixes||[],words:r.words||[],summary:r.summary||'',kind:r.kind,aula:r.kind==='aula'?r.aula:null},s,t);
+    if(r.kind!=='exam')out=(r.kind==='aula'?'Lesson role-play':r.kind==='fala'?'Fala livre':s?'Scene: '+s.title:'Chat')+' logged'+(r.score!=null?': '+r.score+'/10':'')+'.';
+    $('#pres').innerHTML='<div class="verdict right">Logged ✓</div><p>'+esc(out)+' '+(res.fx.length?res.fx.length+' mistake'+(res.fx.length>1?'s':'')+' added to your drills.':'')+'</p>';
+    setFoot('<button class="btn pri wide" data-a="close">Done</button>');
+  },function(){toast('Couldn\'t read that. Try pasting the whole result again.');setFoot('<textarea id="ans" rows="9">'+esc(txt)+'</textarea><button class="btn pri wide" data-a="pastesend">Log it</button>');});
+}
+
 /* the guided day */
 var STEPS=[{k:'aula',lab:'Lesson stage',min:15},{k:'drill',lab:'Drills',min:10},{k:'fala',lab:'Fala livre',min:6},{k:'conv',lab:'Conversa',min:10}];
 function stepDone(k,d){d=d||theDay();return k==='aula'?(d.aula||0)>0||(aulaNow()&&aulaDone(aulaNow().n)&&!aulaNow().next):k==='drill'?!!d.r1:k==='fala'?(d.fala||0)>0:(d.chats||0)>0;}
@@ -1727,6 +1754,7 @@ function viewHoje(){
     (isSun&&lb?blk({a:'bonus',attr:' data-id="'+esc(lb.id)+'"',ic:'⭐',c:'y',t:'Bonus audio',s:esc(lb.title),done:!!d.bonus}):'')+
     (foc.length?'<div><div class="eyebrow" style="margin-bottom:6px">Your mistakes in focus</div><div class="chips">'+foc.map(function(c){return '<span class="chip">'+esc(c.pt)+'</span>';}).join('')+'</div></div>':'')+
     '<button class="link" data-a="guide" style="align-self:flex-start">How it works, and why</button></div></details>';
+  h+='<button class="btn wide" data-a="paste">Paste a result from a Claude voice chat</button>';
   if(('speechSynthesis' in window)&&!S.tts&&!hasGoodVoice())h+='<p class="note small"><span class="eyebrow">Better live voices</span><br>On iPhone: Settings → Accessibility → Spoken Content → Voices → Portuguese (Brazil), then download an Enhanced or Premium voice.</p>';
   return h+syncLine();
 }
@@ -1741,6 +1769,8 @@ function next(){
   S.chain=false;render();
 }
 var A={
+  paste:function(){S.chain=false;startPaste();},
+  pastesend:function(){sendPaste();},
   owned:function(){S.chain=false;startOwned();},
   falaready:function(){S.mode.prep=false;stopAudio();drawFala();},
   falaen:function(){S.mode.en=!S.mode.en;drawFala();},
