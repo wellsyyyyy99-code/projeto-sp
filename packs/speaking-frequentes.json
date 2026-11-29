@@ -1,0 +1,587 @@
+{
+ "id": "speaking-frequentes",
+ "title": "As mais usadas",
+ "intro": "As mais usadas: the most common words in spoken Brazilian Portuguese, in everyday sentences. You'll hear the English: say it in Portuguese out loud, then repeat it twice.",
+ "topics": {
+  "frequentes": "Most common words, part 1",
+  "frequentes2": "Most common words, part 2"
+ },
+ "tracks": [
+  [
+   "A",
+   "frequentes"
+  ],
+  [
+   "B",
+   "frequentes2"
+  ]
+ ],
+ "about": "Sentences built to cover the most frequent spoken Brazilian Portuguese words George hadn't met yet (from a subtitle frequency list).",
+ "cards": [
+  {
+   "topic": "frequentes",
+   "en": "We were talking about that yesterday.",
+   "pt": "A gente estava falando sobre isso ontem."
+  },
+  {
+   "topic": "frequentes",
+   "en": "He said he'll arrive later.",
+   "pt": "Ele disse que vai chegar mais tarde."
+  },
+  {
+   "topic": "frequentes",
+   "en": "We have to go now.",
+   "pt": "Nós temos que ir agora."
+  },
+  {
+   "topic": "frequentes",
+   "en": "My dad lives near Colchester.",
+   "pt": "Meu pai mora perto de Colchester."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Every day I go to the gym.",
+   "pt": "Todos os dias eu vou pra academia."
+  },
+  {
+   "topic": "frequentes",
+   "en": "It looks like it's going to rain.",
+   "pt": "Parece que vai chover."
+  },
+  {
+   "topic": "frequentes",
+   "en": "This here is his, not mine.",
+   "pt": "Isso aqui é dele, não é meu."
+  },
+  {
+   "topic": "frequentes",
+   "en": "There's something wrong with my phone.",
+   "pt": "Tem algo errado com o meu celular."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Sorry, I didn't understand. Can you repeat?",
+   "pt": "Desculpe, eu não entendi. Pode repetir?"
+  },
+  {
+   "topic": "frequentes",
+   "en": "Thanks! Thanks a lot, really.",
+   "pt": "Obrigado! Muito obrigado mesmo."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Really, you're right.",
+   "pt": "Realmente, você tem razão."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I didn't know that.",
+   "pt": "Eu não sabia disso."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Tell her I called.",
+   "pt": "Diga pra ela que eu liguei."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Wait a moment, I'll be right back.",
+   "pt": "Espera um pouquinho, já volto."
+  },
+  {
+   "topic": "frequentes",
+   "en": "The car is back there.",
+   "pt": "O carro tá lá atrás."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I thought it was Friday.",
+   "pt": "Eu pensei que era sexta."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Do whatever you want.",
+   "pt": "Faça o que você quiser."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Some friends are coming tonight.",
+   "pt": "Alguns amigos vêm hoje à noite."
+  },
+  {
+   "topic": "frequentes",
+   "en": "We need to talk.",
+   "pt": "Precisamos conversar."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Stay inside, it's cold out there.",
+   "pt": "Fica aqui dentro, tá frio lá fora."
+  },
+  {
+   "topic": "frequentes",
+   "en": "At the moment I'm busy.",
+   "pt": "Nesse momento eu tô ocupado."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I'd like to pay by card.",
+   "pt": "Eu gostaria de pagar no cartão."
+  },
+  {
+   "topic": "frequentes",
+   "en": "While you cook, I'll set the table.",
+   "pt": "Enquanto você cozinha, eu arrumo a mesa."
+  },
+  {
+   "topic": "frequentes",
+   "en": "There's no way around it, I'll have to go.",
+   "pt": "Não tem jeito, vou ter que ir."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I'm afraid of heights.",
+   "pt": "Eu tenho medo de altura."
+  },
+  {
+   "topic": "frequentes",
+   "en": "It doesn't matter, any one is fine.",
+   "pt": "Não importa, pode ser qualquer um."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I need to find my keys.",
+   "pt": "Preciso encontrar as minhas chaves."
+  },
+  {
+   "topic": "frequentes",
+   "en": "This is their new house.",
+   "pt": "Essa é a nova casa deles."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I found your phone on the sofa.",
+   "pt": "Achei o seu celular no sofá."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Leave it to me, I'll sort it.",
+   "pt": "Deixa comigo, eu resolvo."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I see her every weekend.",
+   "pt": "Eu vejo ela todo fim de semana."
+  },
+  {
+   "topic": "frequentes",
+   "en": "If you want, we can leave earlier.",
+   "pt": "Se você quiser, a gente sai mais cedo."
+  },
+  {
+   "topic": "frequentes",
+   "en": "The kids are playing outside.",
+   "pt": "As crianças tão brincando lá fora."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Close the door, please.",
+   "pt": "Fecha a porta, por favor."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I understand, that makes sense.",
+   "pt": "Entendo, faz sentido."
+  },
+  {
+   "topic": "frequentes",
+   "en": "It's upstairs, on the second floor.",
+   "pt": "Tá lá em cima, no segundo andar."
+  },
+  {
+   "topic": "frequentes",
+   "en": "What time will you arrive?",
+   "pt": "Que horas você vai chegar?"
+  },
+  {
+   "topic": "frequentes",
+   "en": "I believe so.",
+   "pt": "Eu acredito que sim."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I can't hear, it's really noisy.",
+   "pt": "Não consigo ouvir, tá muito barulho."
+  },
+  {
+   "topic": "frequentes",
+   "en": "It's important to arrive on time.",
+   "pt": "É importante chegar na hora."
+  },
+  {
+   "topic": "frequentes",
+   "en": "What's happening?",
+   "pt": "O que tá acontecendo?"
+  },
+  {
+   "topic": "frequentes",
+   "en": "I washed my hands before eating.",
+   "pt": "Lavei as mãos antes de comer."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I can't sleep when I'm worried.",
+   "pt": "Não consigo dormir quando tô preocupado."
+  },
+  {
+   "topic": "frequentes",
+   "en": "My boss is really easy-going.",
+   "pt": "O meu chefe é muito tranquilo."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I was just about to call you!",
+   "pt": "Eu ia te ligar agora mesmo!"
+  },
+  {
+   "topic": "frequentes",
+   "en": "Careful, the floor is wet.",
+   "pt": "Cuidado, o chão tá molhado."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Exactly, that's what I meant.",
+   "pt": "Exatamente, foi isso que eu quis dizer."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I went to school in Essex.",
+   "pt": "Eu fui pra escola em Essex."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I'll try again tomorrow.",
+   "pt": "Vou tentar de novo amanhã."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I had to wait half an hour.",
+   "pt": "Tive que esperar meia hora."
+  },
+  {
+   "topic": "frequentes",
+   "en": "What song is this? I love it!",
+   "pt": "Que música é essa? Eu adoro!"
+  },
+  {
+   "topic": "frequentes",
+   "en": "How strange, he didn't reply.",
+   "pt": "Que estranho, ele não respondeu."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Don't worry, everything's fine.",
+   "pt": "Não se preocupe, tá tudo certo."
+  },
+  {
+   "topic": "frequentes",
+   "en": "I've eaten enough, thanks.",
+   "pt": "Já comi o suficiente, obrigado."
+  },
+  {
+   "topic": "frequentes",
+   "en": "Secondly, the price is too high.",
+   "pt": "Em segundo lugar, o preço é muito alto."
+  },
+  {
+   "topic": "frequentes",
+   "en": "We know it won't be easy.",
+   "pt": "A gente sabe que não vai ser fácil."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "It's a good idea, let's do it that way.",
+   "pt": "É uma boa ideia, vamos fazer assim."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "She left ten minutes ago.",
+   "pt": "Ela saiu faz dez minutos."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Lots of Brazilians live in London.",
+   "pt": "Muitos brasileiros moram em Londres."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "He left the backpack in the car.",
+   "pt": "Ele deixou a mochila no carro."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I got a new job!",
+   "pt": "Consegui um emprego novo!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I wish I had more time.",
+   "pt": "Eu queria ter mais tempo."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "During the week I work a lot.",
+   "pt": "Durante a semana eu trabalho muito."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Are you sure? It might be closed.",
+   "pt": "Tem certeza? É possível que esteja fechado."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "The game was really bad.",
+   "pt": "O jogo foi muito ruim."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "It wasn't your fault.",
+   "pt": "A culpa não foi sua."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I'll probably get there at eight.",
+   "pt": "Provavelmente eu chego às oito."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Call my phone, not the home one.",
+   "pt": "Liga pro meu telefone, não pro de casa."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I'm feeling better today.",
+   "pt": "Tô me sentindo melhor hoje."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "She has the right to know.",
+   "pt": "Ela tem o direito de saber."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I'm going to miss the train!",
+   "pt": "Vou perder o trem!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "You've got to have a plan.",
+   "pt": "Tem que ter um plano."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I need to find out where it is.",
+   "pt": "Preciso descobrir onde fica."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Can you grab me a water?",
+   "pt": "Pega uma água pra mim?"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I'll look on the map.",
+   "pt": "Vou olhar no mapa."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Put the suitcase on the bed.",
+   "pt": "Coloca a mala em cima da cama."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Speak more slowly, please.",
+   "pt": "Fala mais devagar, por favor."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Listen to this, it's really good.",
+   "pt": "Ouve isso aqui, é muito bom."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Are you mad? It's way too expensive!",
+   "pt": "Você tá louco? Tá muito caro!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "He showed the photos from the trip.",
+   "pt": "Ele mostrou as fotos da viagem."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "The country is huge.",
+   "pt": "O país é enorme."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Go on, I'm listening.",
+   "pt": "Continua, tô ouvindo."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I remember this song!",
+   "pt": "Eu lembro dessa música!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "The book is better than the film.",
+   "pt": "O livro é melhor que o filme."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Can I ask you something?",
+   "pt": "Posso te perguntar uma coisa?"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I went to the hospital for a check-up.",
+   "pt": "Fui no hospital fazer exame."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "He works in an office in the centre.",
+   "pt": "Ele trabalha num escritório no centro."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "We won the game!",
+   "pt": "A gente ganhou o jogo!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I'm joking, relax!",
+   "pt": "Tô brincando, relaxa!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Come back soon!",
+   "pt": "Volta logo!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "We want to travel next year.",
+   "pt": "A gente quer viajar ano que vem."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "What's that thing?",
+   "pt": "Que negócio é esse?"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Listen, I need to tell you something.",
+   "pt": "Escuta, preciso te contar uma coisa."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "She looks after the house really well.",
+   "pt": "Ela cuida muito bem da casa."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "My hair is really long.",
+   "pt": "O meu cabelo tá muito comprido."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "How funny!",
+   "pt": "Que engraçado!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I want to have a good future here.",
+   "pt": "Quero ter um futuro bom aqui."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Forget it, it's nothing.",
+   "pt": "Esquece, não é nada."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "My uncle lives in London.",
+   "pt": "O meu tio mora em Londres."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Take a coat, it's going to get cold.",
+   "pt": "Leve um casaco, vai esfriar."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Think carefully before deciding.",
+   "pt": "Pensa bem antes de decidir."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Then we went to the bar.",
+   "pt": "Daí a gente foi pro bar."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "How old are you? I'm twenty-six.",
+   "pt": "Quantos anos você tem? Tenho vinte e seis."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "It's really simple, look.",
+   "pt": "É bem simples, olha."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "He's looking for a job.",
+   "pt": "Ele tá procurando emprego."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "Thank God, it all worked out!",
+   "pt": "Graças a Deus, deu tudo certo!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "My God, it's so hot!",
+   "pt": "Meu Deus, que calor!"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I have a question.",
+   "pt": "Tenho uma pergunta."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "What's the answer?",
+   "pt": "Qual é a resposta?"
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I hate waking up early.",
+   "pt": "Odeio acordar cedo."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I stayed home alone.",
+   "pt": "Fiquei sozinho em casa."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "I want to finish this today.",
+   "pt": "Quero terminar isso hoje."
+  },
+  {
+   "topic": "frequentes2",
+   "en": "The hotel is near the beach.",
+   "pt": "O hotel é perto da praia."
+  }
+ ]
+}

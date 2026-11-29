@@ -9,6 +9,12 @@ Look at `packs/aula-*.json`. George works one lesson over about three days (gist
 current lesson is the lowest `n` without `s3`). Write as many new ones as that needs, at most 3 per run, numbered on
 from the highest `n`, with `date` = the day each is likely to start (three days apart).
 
+## A2. Common words (every run)
+Run `python3 tools/freq_gaps.py 60`: the most common spoken words George hasn't met. Write 25–30 short, natural
+sentences about his life or everyday Brazil that use them (2–3 per sentence), and add them to
+`packs/speaking-frequentes.json` under a new topic `frequentesN` (next number), with a matching entry in `topics`
+and a new track `["X", "frequentesN"]` (next letter). Same card shape as the existing ones: `topic`, `en`, `pt`.
+
 ## B. Write each lesson (`packs/aula-NNN.json`, indent 1, UTF-8)
 Copy the shape of `packs/aula-007.json` exactly: `id`, `n`, `date`, `title` (Portuguese), `level`, `topic`
 ("Your life" or "Everyday Brazil", alternate), `intro` (one English line on what to listen for), `speed` 0,

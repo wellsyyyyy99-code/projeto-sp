@@ -14,7 +14,7 @@ Reads packs/*.json and curriculum/situations.json and writes into docs/treino/:
 `python treino_build.py` writes the data files only (no voices needed).
 build.py calls build(tts_path, voice_for) to add the clips.
 """
-import json, shutil
+import json, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -63,7 +63,12 @@ def collect():
         if text and text.strip():
             clips.setdefault(fnv(text), (text.strip(), speaker, grp[0]))
 
+    fl = ROOT / "data" / "freq-pt-br-top5000.txt"
+    common = set(fl.read_text(encoding="utf-8").split()[:2000]) if fl.exists() else set()
+
     def card(c):
+        if common and c.get("pt"):     # how many words fall outside the 2,000 most common: lower = learn first
+            c["fq"] = sum(1 for w in re.findall(r"[a-zà-ÿ]+", c["pt"].lower()) if w not in common)
         cid = "c" + fnv(c["pt"])
         if cid in seen:
             return

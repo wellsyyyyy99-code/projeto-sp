@@ -386,8 +386,8 @@ function buildQueue(){
   var room=Math.max(0,S.cfg.newPerDay-newToday);
   var mist=fresh.filter(function(c){return isMistake(c)&&!(c.added===t&&(S.srs[c.id]||{}).d>t);}),rest=fresh.filter(function(c){return !isMistake(c);});
   var sit=todaySit(),must={};if(sit)(sit.must||[]).forEach(function(m){must[norm(m.pt)]=1;});
-  rest.sort(function(a,b){return (must[norm(b.pt)]||0)-(must[norm(a.pt)]||0)||rank(a)-rank(b);});
-  function rank(c){var au=aulaNow();return au&&c.aula===au.n?-3:c.aula?-2:c.topic==='sobre-mim'?-1:c.k==='core'?0:c.k==='speak'?1:c.k==='chunk'?2:3;}
+  rest.sort(function(a,b){return (must[norm(b.pt)]||0)-(must[norm(a.pt)]||0)||rank(a)-rank(b)||(a.fq||0)-(b.fq||0);});
+  function rank(c){var au=aulaNow();return au&&c.aula===au.n?-3:c.aula?-2:c.topic==='sobre-mim'?-1:/^frequentes/.test(c.topic||'')?-0.5:c.k==='core'?0:c.k==='speak'?1:c.k==='chunk'?2:3;}
   return due.slice(0,60).concat(mist.slice(0,12),rest.slice(0,room)).slice(0,70);
 }
 function dueCount(){return buildQueue().length;}
@@ -1190,12 +1190,12 @@ function startGuide(){
   var sit=todaySit(),n=sit?sit.n:1;
   function sec(t,b){return '<section class="card"><h3 style="margin-bottom:6px">'+t+'</h3>'+b+'</section>';}
   function say(p){return '<div class="note" style="margin:6px 0"><b>"'+esc(p)+'"</b></div>';}
-  var h=sec('Your day (about an hour, in short pieces)',
+  var h=sec('Your day (about an hour)',
     '<div class="small" style="display:flex;flex-direction:column;gap:6px">'+
-    '<div><b>🎧 On the move</b> (train, gym, walking): Rafa\'s voice note, today\'s stage of your <b>Aula</b> (one lesson, worked over three days: gist, every word, make it yours), and the shadowing playlist. Real Brazilian audio is there too whenever you want it.</div>'+
-    '<div><b>🗣️ At home, out loud</b>: Drills (about 10 minutes, then stop), Fala livre (6 minutes), and one Conversa in Claude voice mode.</div>'+
-    '<div><b>🌙 Night</b>: the Diário, three sentences about your day.</div>'+
-    '<div><b>📈 Sunday</b>: the exam. Its score, plus the phrases you own, sets your level.</div></div>')+
+    '<div><b>One lesson drives everything.</b> Each Aula lasts about three days. Its phrases come back in Rafa\'s note, Fala livre, the role-play, the Diário, the shadowing and your drills, so you meet each one 10+ times.</div>'+
+    '<div><b>🏠 At home: tap Start today.</b> It walks you through the lesson stage, drills, Fala livre and the role-play (about 40 minutes).</div>'+
+    '<div><b>🎧 On the move:</b> Rafa\'s note and the listening loop (today\'s lesson, then older ones again).</div>'+
+    '<div><b>🌙 Night:</b> the Diário. <b>📈 Sunday:</b> the exam, which moves your level.</div></div>')+
   sec('Why it works',
     '<div class="small" style="display:flex;flex-direction:column;gap:6px">'+
     '<div><b>Recall, spaced out.</b> Pulling a phrase out of memory, on spaced days, beats re-reading it. That\'s the drills.</div>'+
@@ -1203,7 +1203,7 @@ function startGuide(){
     '<div><b>Chunks, not single words.</b> Fluent speakers reuse ready-made phrases. Every card is a phrase you can say whole, and <i>Make it yours</i> bends them to your life.</div>'+
     '<div><b>Same talk, less time.</b> Fala livre is the 4/3/2 technique: telling the same thing three times, faster each go, builds speed and cuts pauses.</div>'+
     '<div><b>Shadowing.</b> Speaking along with a native recording improves rhythm, melody and how easy you are to understand.</div>'+
-    '<div><b>Lots of real listening.</b> Audio you mostly understand, every day, is what trains your ear.</div></div>')+
+    '<div><b>Lots of listening, repeated.</b> Hearing the same audio on spaced days, and several lessons on one topic, is how you start catching real speed.</div>'+'<div><b>Common words first.</b> You need to know about 95–98% of the words to follow speech, so new cards favour the most common spoken words.</div>'+'<div><b>A little grammar.</b> One short rule per lesson, taken from what you just heard, then drilled.</div></div>')+
   sec('Talking with Claude in voice mode',
     '<ol class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
     '<li>Open the Claude app and start a <b>new chat</b>.</li>'+
