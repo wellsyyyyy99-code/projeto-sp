@@ -181,6 +181,7 @@ a.btn{color:inherit}
 .hstats div{display:flex;flex-direction:column}
 .hstats b{font:800 24px/1 var(--display)}
 .hstats span{font-size:12.5px;opacity:.85}
+.hst{background:none;border:0;color:#fff;padding:0;text-align:left;display:flex;flex-direction:column;cursor:pointer}
 .sec{margin-top:10px}
 .sec h2{display:flex;align-items:center;gap:8px;font:800 22px/1 var(--display);letter-spacing:-.01em}
 .sec h2 .i{color:var(--brand)}
@@ -568,6 +569,7 @@ function viewTracker(){
   var exk=Object.keys(S.exams).sort().filter(function(k){return S.exams[k].result;}),lastEx=exk.length?S.exams[exk[exk.length-1]].result:null;
   function tile(lab,val,sub){return '<div class="card" style="padding:10px 12px"><div class="eyebrow">'+lab+'</div><div class="disp num" style="font-size:30px">'+val+'</div>'+(sub?'<div class="tiny muted">'+sub+'</div>':'')+'</div>';}
   var h='<header class="top"><h1 class="disp">Tracker</h1><div class="meta"><b class="num">'+daysLeft()+' days</b>to the flight</div></header>';
+  if(S.ready)h+=blk({a:'owned',ic:'check',c:'g',t:'Phrases you own',s:owned()+' learnt for good · tap to see them all'});
   var P=parts(t),pd=P.filter(function(x){return x.done;}).length;
   h+='<section class="card"><div class="row"><div class="eyebrow grow">Today · '+pd+' of '+P.length+' parts</div><span class="num small"><b>'+studyMin(t)+'</b> min study · <b>'+dayMin(t)+'</b> / '+goal+' spoken</span></div><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">'+
     P.map(function(x){return '<div class="row small"><span style="width:22px;text-align:center">'+x.ic+'</span><span class="grow">'+esc(x.lab)+(x.val?' <span class="muted">· '+esc(x.val)+'</span>':'')+'</span>'+(x.done?'<span class="pill good">✓</span>':'<span class="pill off">to do</span>')+'</div>';}).join('')+'</div></section>';
@@ -1327,7 +1329,26 @@ function ico(x){return IC[EMO[x]]||IC[x]||esc(x);}
 /* ---------- level: rises with the phrases you own and your Sunday speaking score ---------- */
 var LEVELS=[{n:'A1',own:0,ex:0},{n:'A1+',own:80,ex:10},{n:'A2',own:180,ex:13},{n:'A2+',own:320,ex:16},{n:'B1',own:500,ex:18},{n:'B1+',own:750,ex:20},{n:'B2',own:1050,ex:22},{n:'B2+',own:1400,ex:23.5}];
 var LDESC=['A1: very short sentences, the most common words, max 10 words per sentence','A1+: short everyday sentences, common words, max 12 words per sentence','A2: everyday sentences, some slang (mó, meu, rolê), max 16 words per sentence','A2+: everyday sentences at a relaxed natural pace, common slang, max 18 words per sentence','B1: natural speed and length, São Paulo slang, occasional longer turns','B1+: natural speed, idioms and slang, longer turns','B2: native speed and range, idioms, jokes','B2+: native speed and range'];
-function owned(){var n=0,R=retiredSet();for(var id in S.srs){var x=S.srs[id];if(x&&!R[id]&&x.s!=='removed'&&(x.s==='beaten'||(x.r||0)>=3))n++;}return n;}
+function isOwned(c){var x=S.srs[c.id];return !!x&&!hidden(c)&&(x.s==='beaten'||(x.r||0)>=3);}
+function ownedCards(){return S.cards.filter(function(c){return c.pt&&isOwned(c);});}
+function owned(){return ownedCards().length;}
+/* the phrases you own: learnt on 3+ separate days, or climbed the schedule to a 4-day gap or more */
+function startOwned(){
+  var own=ownedCards(),close=S.cards.filter(function(c){var x=S.srs[c.id];return c.pt&&!hidden(c)&&x&&!isOwned(c)&&((x.ok||[]).length>=2||(x.r||0)===2);});
+  var last=function(c){var x=S.srs[c.id]||{};return (x.ok||[]).slice(-1)[0]||x.t||'';};
+  own.sort(function(a,b){return last(b)<last(a)?-1:last(b)>last(a)?1:0;});
+  S.mode={k:'owned',own:own,close:close,q:''};openMode('Phrases you own','','',own.length+'');drawOwned();
+}
+function drawOwned(){
+  var M=S.mode,q=norm(M.q||''),f=function(c){return !q||norm(c.pt).indexOf(q)>=0||norm(c.en||'').indexOf(q)>=0;};
+  var row=function(c){var mist=isMistake(c);return '<div class="row" style="align-items:flex-start"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="grow"><b>'+esc(c.pt)+'</b>'+(mist?' <span class="pill good">mistake beaten</span>':'')+'<br><span class="small muted">'+esc(c.en||'')+'</span></div></div>';};
+  var own=M.own.filter(f),close=M.close.filter(f);
+  setBody('<p class="muted">A phrase is yours once you\'ve got it right on 3 different days, or it\'s held for a gap of 4 days or more. Newest first.</p>'+
+    '<input id="ownq" type="search" placeholder="Search Portuguese or English" value="'+esc(M.q||'')+'" style="width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">'+
+    '<div class="eyebrow">Owned · '+own.length+'</div>'+(own.length?own.map(row).join(''):'<p class="small muted">None match.</p>')+
+    (close.length?'<div class="eyebrow" style="margin-top:8px">Almost there · '+close.length+'</div>'+close.map(row).join(''):''));
+  var inp=$('#ownq');if(inp){inp.addEventListener('input',function(){M.q=inp.value;var pos=inp.selectionStart;drawOwned();var n=$('#ownq');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}});}
+}
 function examScores(){return Object.keys(S.exams).sort().map(function(d){var e=S.exams[d];return e&&e.result&&typeof e.result.total==='number'?{d:d,t:e.result.total}:null;}).filter(Boolean);}
 function examNow(){var s=examScores().slice(-2);return s.length?s.reduce(function(a,b){return a+b.t;},0)/s.length:0;}
 function myLevel(){
@@ -1668,7 +1689,7 @@ function heroHtml(d,m,goal,L,dl,greet){
   return '<section class="hero">'+WAVES+'<div class="hin"><div class="hl1"><div class="grow"><div class="hello">'+greet+', George</div><h1>Treino</h1>'+
     (L?'<div class="lvl"><b>'+esc(L.name)+'</b><span>'+(L.next?'next '+esc(L.next.n)+' · '+Math.round(L.p*100)+'%':'top level')+'</span></div><div class="meter" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(L.p*100)+'"><i style="width:'+Math.round(L.p*100)+'%"></i></div>':'')+
     '</div>'+ringSvg(m,goal,d)+'</div>'+(parts?'<div class="keys">'+parts+'</div>':'')+
-    '<div class="hstats"><div><b>'+streak()+'</b><span>day streak</span></div>'+(L?'<div><b>'+L.own+'</b><span>phrases owned</span></div>':'')+(dl>0?'<div><b>'+dl+'</b><span>days to São Paulo</span></div>':'')+'</div></div></section>';
+    '<div class="hstats"><div><b>'+streak()+'</b><span>day streak</span></div>'+(L?'<button class="hst" data-a="owned"><b>'+L.own+'</b><span>phrases owned ›</span></button>':'')+(dl>0?'<div><b>'+dl+'</b><span>days to São Paulo</span></div>':'')+'</div></div></section>';
 }
 
 /* the guided day */
@@ -1719,6 +1740,7 @@ function next(){
   S.chain=false;render();
 }
 var A={
+  owned:function(){S.chain=false;startOwned();},
   falaready:function(){S.mode.prep=false;stopAudio();drawFala();},
   falaen:function(){S.mode.en=!S.mode.en;drawFala();},
   falaplay:function(){var M=S.mode,arr=M.tp.model.map(function(x){return x.pt;});playSeq(arr,M);},
