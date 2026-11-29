@@ -615,7 +615,7 @@ function viewTracker(){
       '<td>'+(fut?'':'<b>'+studyMin(dt)+'</b><div class="tiny" style="color:var('+(mm>=goal?'--good':mm>=10?'--warn':'--muted')+')">'+mm+' spk</div>')+'</td></tr>';
   }
   h+='</tbody></table></div></section>';
-  if(exk.length)h+='<section class="card"><div class="eyebrow" style="margin-bottom:6px">Sunday exams</div>'+exk.map(function(k){var r=S.exams[k].result;return '<div class="row small"><span class="grow">'+k+'</span><span class="num"><b>'+r.total+'</b> / 25 · '+esc(r.level||'')+'</span></div>';}).join('')+'</section>';
+  if(exk.length)h+='<section class="card"><div class="eyebrow" style="margin-bottom:6px">Sunday exams</div>'+exk.map(function(k){var r=S.exams[k].result;return '<button class="row small" data-a="examview" data-d="'+k+'" style="width:100%;background:none;border:0;padding:6px 0;color:inherit;font:inherit;text-align:left"><span class="grow">'+k+'</span><span class="num"><b>'+r.total+'</b> / 25 · '+esc(r.level||'')+' ›</span></button>';}).join('')+'</section>';
   h+='<section><div class="eyebrow" style="margin-bottom:6px">Your mistakes (three correct days beats one)</div><div style="display:flex;flex-direction:column;gap:8px">';
   ms.sort(function(a,b){return okCount(a)-okCount(b)||((S.srs[b.id]||{}).l||0)-((S.srs[a.id]||{}).l||0);}).forEach(function(c){
     var n=Math.min(3,okCount(c));
@@ -922,12 +922,7 @@ function scoreExam(){
     S.exams[t0]=doc;save('exams/'+t0,doc);bump({exam:1});
     r.fixes=(r.fixes||[]).filter(function(f){return f&&realFix(f.said,f.ok);});r.fixes.forEach(function(f){addMistake(f,'exam');});saveSrs();
     M.done=true;
-    var names={comunicacao:'Getting the message across',fluidez:'Flow and length',precisao:'Grammar',vocabulario:'Vocabulary',registro:'Sounding Paulistano'};
-    var h='<div class="row"><div class="grow"><div class="eyebrow">Exam score</div><div class="big num">'+tot+'<span class="muted" style="font-size:24px"> / 25</span></div></div><span class="pill off">'+esc(r.level||'')+'</span></div>';
-    h+='<div class="card">'+Object.keys(names).map(function(k){var n=clamp(Math.round(+d[k]||0),0,5);return '<div class="row small" style="margin:4px 0"><span class="grow">'+names[k]+'</span><span class="meter" style="width:110px"><i style="width:'+n*20+'%"></i></span><b class="num">'+n+'</b></div>';}).join('')+'</div>';
-    if(r.focus)h+='<p class="note"><span class="eyebrow">This week</span><br>'+esc(r.focus)+'</p>';
-    if(r.strengths&&r.strengths.length)h+='<div class="chips">'+r.strengths.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div>';
-    if(r.fixes&&r.fixes.length)h+='<div><div class="eyebrow" style="margin-bottom:6px">Added to your drills</div>'+r.fixes.map(function(f){return '<div class="card" style="padding:8px 12px;margin-bottom:6px"><s class="muted">'+esc(f.said)+'</s><br><b>'+esc(f.ok)+'</b><br><span class="small muted">'+esc(f.why||'')+'</span></div>';}).join('')+'</div>';
+    var h=examResultHtml(r,'Added to your drills');
     setBody(h);setFoot('<button class="btn pri wide" data-a="close">Done</button>');
   },function(){
     if(S.mode!==M)return;
@@ -1531,12 +1526,34 @@ function realHtml(all){
 }
 function realLog(m){var x=theDay();x.tLi=(x.tLi||0)+m*60;x.real=(x.real||0)+m;S.days[x.date]=x;save('days/'+x.date,x);render();toast('Logged '+m+' min. Now retell it: 3 sentences out loud about what you heard.');}
 
+
+/* ---------- exam feedback view ---------- */
+function examResultHtml(r,fixLab){
+  var d=r.dims||{},tot=typeof r.total==='number'?r.total:0;
+  var names={comunicacao:'Getting the message across',fluidez:'Flow and length',precisao:'Grammar',vocabulario:'Vocabulary',registro:'Sounding Paulistano'};
+  var h='<div class="row"><div class="grow"><div class="eyebrow">Exam score</div><div class="big num">'+tot+'<span class="muted" style="font-size:24px"> / 25</span></div></div><span class="pill off">'+esc(r.level||'')+'</span></div>';
+  h+='<div class="card">'+Object.keys(names).map(function(k){var n=clamp(Math.round(+d[k]||0),0,5);return '<div class="row small" style="margin:4px 0"><span class="grow">'+names[k]+'</span><span class="meter" style="width:110px"><i style="width:'+n*20+'%"></i></span><b class="num">'+n+'</b></div>';}).join('')+'</div>';
+  if(r.focus)h+='<p class="note"><span class="eyebrow">This week</span><br>'+esc(r.focus)+'</p>';
+  if(r.strengths&&r.strengths.length)h+='<div class="eyebrow" style="margin:10px 0 6px">What went well</div><div class="chips">'+r.strengths.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div>';
+  if(r.fixes&&r.fixes.length)h+='<div><div class="eyebrow" style="margin:10px 0 6px">'+esc(fixLab||'Fixes')+'</div>'+r.fixes.map(function(f){return '<div class="card" style="padding:8px 12px;margin-bottom:6px"><s class="muted">'+esc(f.said)+'</s><br><b>'+esc(f.ok)+'</b>'+(f.en?'<br><span class="small">'+esc(f.en)+'</span>':'')+(f.why?'<br><span class="small muted">'+esc(f.why)+'</span>':'')+'</div>';}).join('')+'</div>';
+  return h;
+}
+function lastExamDate(){var s=examScores();return s.length?s[s.length-1].d:'';}
+function startExamView(dt){
+  dt=dt||lastExamDate();var e=S.exams[dt];if(!e||!e.result)return toast('No exam feedback yet.');
+  var ds=examScores(),i=ds.map(function(x){return x.d;}).indexOf(dt),prev=i>0?ds[i-1].d:'',nxt=i>=0&&i<ds.length-1?ds[i+1].d:'';
+  var when=new Date(dt+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  var h='<div class="small muted" style="margin-bottom:8px">'+esc(when)+(e.theme?' · '+esc(e.theme):'')+(e.via==='voice'?' · voice mode':'')+'</div>'+examResultHtml(e.result,'Fixes (now in your drills)');
+  if(e.tasks&&e.tasks.length)h+='<details class="more" style="margin-top:10px"><summary>The questions</summary>'+e.tasks.map(function(t,k){var a=e.answers&&e.answers[k];return '<div class="card" style="padding:8px 12px;margin:6px 0"><b>'+(k+1)+'.</b> '+esc(t.pt||'')+'<br><span class="small muted">'+esc(t.en||'')+'</span>'+(a&&(a.text||typeof a==='string')?'<br><span class="small">You: '+esc(a.text||a)+'</span>':'')+'</div>';}).join('')+'</details>';
+  openMode('Exame',h,'<div class="row" style="gap:8px">'+(prev?'<button class="btn" data-a="examview" data-d="'+prev+'">‹ Earlier</button>':'')+'<button class="btn pri grow" data-a="close">Done</button>'+(nxt?'<button class="btn" data-a="examview" data-d="'+nxt+'">Later ›</button>':'')+'</div>',e.result.total+'/25');
+  S.mode={k:'examview',d:dt};
+}
 /* ---------- home ---------- */
 function blk(o){return '<button class="blk'+(o.done?' done':'')+'" data-a="'+o.a+'"'+(o.attr||'')+'><span class="ic '+(o.c||'g')+'">'+ico(o.ic)+'</span><span class="grow"><b>'+o.t+'</b><br><span class="small muted">'+o.s+'</span></span>'+(o.done?'<span class="pill good">✓</span>':o.min?'<span class="tiny muted">'+o.min+'</span>':'')+'</button>';}
 function scoreBars(){
   var s=examScores().slice(-8);if(!s.length)return '<p class="small muted">Your first Sunday score appears here.</p>';
   var last=s[s.length-1],prev=s[s.length-2];
-  return '<div class="row" style="align-items:flex-end;gap:14px"><div><div class="big num">'+last.t+'<span class="muted" style="font-size:22px">/25</span></div><div class="small muted">'+(prev?(last.t>prev.t?'▲ ':last.t<prev.t?'▼ ':'= ')+(last.t-prev.t>0?'+':'')+(last.t-prev.t)+' on last week':'first score')+'</div></div><div class="bars grow" style="height:64px">'+s.map(function(x){return '<div class="b'+(x===last?' hit':'')+'" style="height:'+Math.max(4,x.t/25*100)+'%" title="'+esc(x.d)+': '+x.t+'"></div>';}).join('')+'</div></div>';
+  return '<div class="row" style="align-items:flex-end;gap:14px"><div><div class="big num">'+last.t+'<span class="muted" style="font-size:22px">/25</span></div><div class="small muted">'+(prev?(last.t>prev.t?'▲ ':last.t<prev.t?'▼ ':'= ')+(last.t-prev.t>0?'+':'')+(last.t-prev.t)+' on last week':'first score')+'</div></div><div class="bars grow" style="height:64px">'+s.map(function(x){return '<div class="b'+(x===last?' hit':'')+'" data-a="examview" data-d="'+x.d+'" style="height:'+Math.max(4,x.t/25*100)+'%;cursor:pointer" title="'+esc(x.d)+': '+x.t+'"></div>';}).join('')+'</div></div><button class="btn wide" data-a="examview" data-d="'+last.d+'" style="margin-top:10px">See '+(last.d===today()?'today\'s':'last')+' exam feedback</button>';
 }
 /* ---------- Ouvir tab ---------- */
 function viewOuvir(){
@@ -1804,6 +1821,7 @@ var A={
   shnext:function(){var M=S.mode;if(!M)return;M.tok=(M.tok||0)+1;stopAudio();M.i=Math.min(M.lines.length-1,M.i+1);drawShadow();if(M.play)shadowLoop();},
   shprev:function(){var M=S.mode;if(!M)return;M.tok=(M.tok||0)+1;stopAudio();M.i=Math.max(0,M.i-1);drawShadow();if(M.play)shadowLoop();},
   reallog:function(d){realLog(+d.v);},
+  examview:function(d){S.chain=false;startExamView(d.d);},
   copyphrase:function(d){try{navigator.clipboard.writeText(d.t).then(function(){toast('Copied. Open Claude, start voice mode and say it.');},function(){toast('Say: '+d.t);});}catch(e){toast('Say: '+d.t);}},
   guide:function(){S.chain=false;startGuide();},
   rmcard:function(){var M=S.mode,cur=M&&M.cur;if(!cur)return;var c=cur.c;var st=Object.assign({},S.srs[c.id]||{});st.s='removed';st.t=today();st.n=(st.n||0)+1;S.srs[c.id]=st;saveSrs();M.cur=null;M.q=M.q.filter(function(x){return x.id!==c.id;});toast('Removed. It won\'t come back.');showCard();},
