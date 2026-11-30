@@ -1367,12 +1367,14 @@ function myLevel(){
 var MIX={reviews:22,fresh:5,build:3,shadow:3};
 function seeded(arr,seed){return arr.map(function(c){return {c:c,k:parseInt(fnv(seed+'|'+c.id),16)};}).sort(function(a,b){return a.k-b.k;}).map(function(x){return x.c;});}
 function mixQueue(){
-  var q=buildQueue(),t=today();
+  var q=buildQueue(),t=today(),td=theDay(),left=DRILL_GOAL-(td.drills||0);
+  /* coming back after a partial round: only top up to today's goal (extra rounds after that are full size) */
+  var f=!td.r1&&td.drills>0&&left>0?Math.max(left,5)/DRILL_GOAL:1,MX={};for(var mk in MIX)MX[mk]=Math.ceil(MIX[mk]*f);
   var due=q.filter(function(c){var st=S.srs[c.id];return st&&st.n>0;}),fresh=q.filter(function(c){var st=S.srs[c.id];return !st||!st.n;});
-  var core=due.slice(0,MIX.reviews).concat(fresh.slice(0,MIX.fresh));
+  var core=due.slice(0,MX.reviews).concat(fresh.slice(0,MX.fresh));
   var used={};core.forEach(function(c){used[c.id]=1;});
-  var frames=seeded(S.cards.filter(function(c){return c.frame&&!hidden(c)&&!used[c.id];}),t).slice(0,MIX.build);
-  var shad=seeded(S.cards.filter(function(c){return !hidden(c)&&c.pt&&S.clips[fnv(c.pt)]&&!used[c.id]&&(S.srs[c.id]||{}).n>0&&c.mode!=='open';}),t+'s').slice(0,MIX.shadow);
+  var frames=seeded(S.cards.filter(function(c){return c.frame&&!hidden(c)&&!used[c.id];}),t).slice(0,MX.build);
+  var shad=seeded(S.cards.filter(function(c){return !hidden(c)&&c.pt&&S.clips[fnv(c.pt)]&&!used[c.id]&&(S.srs[c.id]||{}).n>0&&c.mode!=='open';}),t+'s').slice(0,MX.shadow);
   var out=core.slice(),ins=function(pos,x){out.splice(Math.min(pos,out.length),0,x);};
   shad.forEach(function(c,i){ins([3,11,19][i],{kind:'shadow',c:c,id:'s:'+c.id});});
   frames.forEach(function(c,i){ins([7,15,23][i],{kind:'build',c:c,id:'b:'+c.id});});
