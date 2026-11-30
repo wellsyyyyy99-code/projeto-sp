@@ -2,58 +2,49 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Domingo, né? Bom dia!",
-      "en": "Hey, sufferer! Sunday, right? Good morning!"
+      "pt": "E aí, sofredor! Segunda-feira, né? Bom dia!",
+      "en": "Hey, sufferer! Monday, right? Good morning!"
      },
      {
-      "pt": "O Caio me falou que cê luta bem, mas que cê dança muito mal, hahaha.",
-      "en": "Caio told me you fight well, but that you dance really badly, hahaha."
+      "pt": "O Spurs ganhou do Sunderland ontem, fora de casa. Hoje cê não sofre, hein!",
+      "en": "Spurs beat Sunderland yesterday, away from home. Today you're not suffering, eh!"
      },
      {
-      "pt": "Fechou, na sexta tem forró e a galera toda vai, cê vai também, né?",
-      "en": "Deal, on Friday there's forró and the whole crowd is going, you're coming too, right?"
+      "pt": "E na F1, o Antonelli ganhou o GP do Catar, mas o Russell perdeu a chance por causa de um problema no carro.",
+      "en": "And in F1, Antonelli won the Qatar GP, but Russell lost his chance because of a problem with the car."
      },
      {
-      "pt": "Se alguém falar rápido demais, é só pedir: mais devagar, por favor!",
-      "en": "If someone talks too fast, just ask: slower, please!"
+      "pt": "Eu tô atrasado hoje, segunda-feira tá puxada!",
+      "en": "I'm late today, Monday is tough!"
+     },
+     {
+      "pt": "Passei na padaria e o Seu Zé já falou: o de sempre?",
+      "en": "I stopped by the bakery and Seu Zé already said: the usual?"
      }
     ],
     "q": {
-     "pt": "Bora marcar um café antes do forró? Na padaria, como cê pede um café com leite?",
-     "en": "Shall we meet for a coffee before the forró? At the bakery, how do you ask for a coffee with milk?"
+     "pt": "Cê chega na padaria e o Seu Zé pergunta: o que vai ser? Como cê pede um café com leite?",
+     "en": "You get to the bakery and Seu Zé asks: what'll it be? How do you ask for a coffee with milk?"
     },
-    "sources": []
+    "sources": [
+     {
+      "title": "Sports Mole: Tottenham fixtures and results",
+      "url": "https://www.sportsmole.co.uk/football/spurs/fixtures-and-results.html"
+     },
+     {
+      "title": "Formula 1: Antonelli wins Qatar Grand Prix as car damage denies Russell",
+      "url": "https://www.formula1.com/en/latest/article/antonelli-wins-qatar-grand-prix-as-car-damage-denies-mercedes-team-mate-russell-a-shot-at-victory.61oCN0LccWDDdxuxJJo8nT"
+     }
+    ]
    },
    "diario": {
-    "pt": "No episódio, o George faz amizade com o Caio depois do boxe. E o seu dia hoje? Escreve três frases no passado: \"Hoje eu fui… / Hoje eu fiz… / Hoje eu conheci…\"",
-    "en": "In the episode, George makes friends with Caio after boxing. And your day today? Write three sentences in the past tense: \"Today I went… / Today I did… / Today I met…\""
-   },
-   "exam": [
-    {
-     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
-     "who": "Rafa"
-    },
-    {
-     "pt": "E o sábado de ontem, George? Me conta o que cê fez de manhã e o que cê fez à noite.",
-     "who": "Ana"
-    },
-    {
-     "pt": "E aí, mano, beleza? Sexta tem forró e a galera toda vai, bora? Me fala o que cê curte fazer num rolê com a galera.",
-     "who": "Rafa"
-    },
-    {
-     "pt": "Cê come de tudo, George? Me fala o que cê não gosta de comer.",
-     "who": "Mãe"
-    },
-    {
-     "pt": "Cê prefere conhecer gente nova num bar ou num churrasco com a galera, e por quê?",
-     "who": "Rafa"
-    }
-   ]
+    "pt": "Na padaria, o Seu Zé pergunta o de sempre e o George tá atrasado. E o seu dia hoje? Escreve três frases no passado: \"Hoje eu fui… / Hoje eu tive… / Hoje tava puxado…\"",
+    "en": "At the bakery, Seu Zé asks for the usual and George is late. And your day today? Write three sentences in the past tense: \"Today I went… / Today I had… / Today was tough…\""
+   }
   }
  ]
 }

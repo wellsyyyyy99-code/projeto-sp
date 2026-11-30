@@ -76,6 +76,12 @@
    "en": "I want to be healthy."
   },
   {
+   "id": "m0c2616c2",
+   "k": "mistake",
+   "pt": "Sim, vou visitar ela em dezembro.",
+   "en": "Yes, I'm going to visit her in December."
+  },
+  {
    "id": "m0f42d391",
    "k": "mistake",
    "pt": "No crédito, por favor.",
@@ -116,6 +122,12 @@
    "qs": "Bia"
   },
   {
+   "id": "m12e69399",
+   "k": "mistake",
+   "pt": "Eu estudo há uns quatro meses",
+   "en": "I've been studying for about four months"
+  },
+  {
    "id": "m13",
    "k": "mistake",
    "pt": "Eu não sou muito bom nisso.",
@@ -126,6 +138,18 @@
    "k": "mistake",
    "pt": "A Gabi não é muito boa nisso.",
    "en": "Gabi isn't very good at it."
+  },
+  {
+   "id": "m140babe1",
+   "k": "mistake",
+   "pt": "Eu já conheci a família dela, mas vou conhecer o resto",
+   "en": "I've already met her family, but I'm going to meet the rest"
+  },
+  {
+   "id": "m14605376",
+   "k": "mistake",
+   "pt": "Eu sou da Inglaterra e moro em Brentwood, perto de Londres.",
+   "en": "I'm from England and I live in Brentwood, near London."
   },
   {
    "id": "m15",
@@ -210,6 +234,12 @@
    "qs": "Rafa"
   },
   {
+   "id": "m20d1e8fd",
+   "k": "mistake",
+   "pt": "Eu acho que a gente vai pra Ilha Grande",
+   "en": "I think we'll go to Ilha Grande"
+  },
+  {
    "id": "m21",
    "k": "mistake",
    "pt": "A gente não perde sempre!",
@@ -248,6 +278,18 @@
    "en": "I'm going to spend Christmas with my girlfriend's family."
   },
   {
+   "id": "m2666e9c2",
+   "k": "mistake",
+   "pt": "Você tem namorada?",
+   "en": "Do you have a girlfriend?"
+  },
+  {
+   "id": "m30dc0fc0",
+   "k": "mistake",
+   "pt": "Eu ganhei, claro!",
+   "en": "I won, of course!"
+  },
+  {
    "id": "m32ff66e7",
    "k": "mistake",
    "pt": "Eu sou da Inglaterra, moro em Brentwood, perto de Londres.",
@@ -266,10 +308,34 @@
    "en": "I studied Portuguese, went to the gym, talked to my girlfriend and rested"
   },
   {
+   "id": "m3903f9a6",
+   "k": "mistake",
+   "pt": "O que você recomenda depois do Rio?",
+   "en": "What do you recommend after Rio?"
+  },
+  {
+   "id": "m390c087c",
+   "k": "mistake",
+   "pt": "Tô aprendendo porque a minha namorada é brasileira.",
+   "en": "I'm learning because my girlfriend is Brazilian."
+  },
+  {
    "id": "m52a631b4",
    "k": "mistake",
    "pt": "Hoje foi um dia normal.",
    "en": "Today was a normal day."
+  },
+  {
+   "id": "m5324a26b",
+   "k": "mistake",
+   "pt": "Eu estudo português há quatro meses",
+   "en": "I've been studying Portuguese for four months"
+  },
+  {
+   "id": "m56737223",
+   "k": "mistake",
+   "pt": "Eu quero conversar com a família dela",
+   "en": "I want to talk with her family"
   },
   {
    "id": "m57e20a67",
@@ -326,6 +392,12 @@
    "en": "I'm not going to the gym because today is my rest day."
   },
   {
+   "id": "m7d002753",
+   "k": "mistake",
+   "pt": "Feliz Natal pra você também! Tchau!",
+   "en": "Merry Christmas to you too! Bye!"
+  },
+  {
    "id": "m7d9766e8",
    "k": "mistake",
    "pt": "Trabalhei de casa.",
@@ -342,6 +414,12 @@
    "k": "mistake",
    "pt": "Eu precisava arrumar a casa, mas não arrumei porque sou preguiçoso.",
    "en": "I needed to tidy the house, but I didn't because I'm lazy."
+  },
+  {
+   "id": "m8ac8d2c7",
+   "k": "mistake",
+   "pt": "Pode repetir, por favor?",
+   "en": "Can you repeat that, please?"
   },
   {
    "id": "m8c21100e",
@@ -392,10 +470,28 @@
    "en": "Gabi will tell me."
   },
   {
+   "id": "ma976f754",
+   "k": "mistake",
+   "pt": "Eu fui andar de kart com o meu pai e o meu irmão.",
+   "en": "I went go-karting with my dad and my brother."
+  },
+  {
+   "id": "madbff44f",
+   "k": "mistake",
+   "pt": "Não tive muita reunião, mas recebi muito e-mail.",
+   "en": "I didn't have many meetings, but I got loads of emails."
+  },
+  {
    "id": "mb479dca1",
    "k": "mistake",
    "pt": "Normalmente tomo, sim.",
    "en": "Yes, I usually have one (drink coffee)."
+  },
+  {
+   "id": "mb65a597b",
+   "k": "mistake",
+   "pt": "Eu estudo português porque a minha namorada é brasileira",
+   "en": "I'm learning Portuguese because my girlfriend is Brazilian"
   },
   {
    "id": "mb90467b6",
@@ -452,6 +548,12 @@
    "en": "I do cardio every other day."
   },
   {
+   "id": "md7367812",
+   "k": "mistake",
+   "pt": "Eu passei o meu pai muitas vezes.",
+   "en": "I overtook my dad loads of times."
+  },
+  {
    "id": "me1e069a0",
    "k": "mistake",
    "pt": "Hoje eu tô de folga da academia.",
@@ -468,6 +570,12 @@
    "k": "mistake",
    "pt": "Gosto de queijo na pizza.",
    "en": "I like cheese on pizza."
+  },
+  {
+   "id": "mecfe1b54",
+   "k": "mistake",
+   "pt": "Vai ter quarenta pessoas no Natal",
+   "en": "There'll be forty people at Christmas"
   },
   {
    "id": "mf0a3581d",
@@ -488,6 +596,12 @@
    "en": ""
   },
   {
+   "id": "mf958f478",
+   "k": "mistake",
+   "pt": "Amanhã eu vou dormir até tarde.",
+   "en": "Tomorrow I'm going to sleep in."
+  },
+  {
    "id": "mf970dafb",
    "k": "mistake",
    "pt": "Estou aprendendo português porque eu amo o Brasil.",
@@ -498,6 +612,12 @@
    "k": "mistake",
    "pt": "Não, tá ótimo, obrigado.",
    "en": ""
+  },
+  {
+   "id": "mfe21f029",
+   "k": "mistake",
+   "pt": "Vou visitar ela em dezembro",
+   "en": "I'm going to visit her in December"
   },
   {
    "id": "p20261114-1",
