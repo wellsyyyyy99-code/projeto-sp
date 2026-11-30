@@ -1749,8 +1749,9 @@ function sendPaste(){
 }
 
 /* the guided day */
+var DRILL_GOAL=25;
 var STEPS=[{k:'aula',lab:'Lesson stage',min:15},{k:'drill',lab:'Drills',min:10},{k:'fala',lab:'Fala livre',min:6},{k:'conv',lab:'Conversa',min:10}];
-function stepDone(k,d){d=d||theDay();return k==='aula'?(d.aula||0)>0||(aulaNow()&&aulaDone(aulaNow().n)&&!aulaNow().next):k==='drill'?!!d.r1:k==='fala'?(d.fala||0)>0:(d.chats||0)>0;}
+function stepDone(k,d){d=d||theDay();return k==='aula'?(d.aula||0)>0||(aulaNow()&&aulaDone(aulaNow().n)&&!aulaNow().next):k==='drill'?!!d.r1||(d.drills||0)>=DRILL_GOAL:k==='fala'?(d.fala||0)>0:(d.chats||0)>0;}
 function nextStep(){var d=theDay();for(var i=0;i<STEPS.length;i++)if(!stepDone(STEPS[i].k,d))return STEPS[i];return null;}
 function runStep(s){if(!s){S.chain=false;closeMode();toast('Today\'s session is done ✓ Boa!');return;}
   if(s.k==='aula'){var a=aulaNow();if(a)return startAula(a.n);}
@@ -1766,7 +1767,7 @@ function viewHoje(){
   var a=aulaNow(),ns=nextStep(),allDone=!ns,started=STEPS.some(function(s){return stepDone(s.k,d);});
   h+='<section class="today'+(allDone?' done':'')+'"><div class="row" style="align-items:baseline"><h2 class="grow">Hoje</h2><span class="small muted">at home, out loud, about 40 min</span></div>'+
     (a?'<div class="small muted">Built around <b>Aula '+a.n+' · '+esc(a.title)+'</b>'+(aulaDone(a.n)?'':' · '+esc(AST[Math.min(aulaStage(a.n),2)].lab))+'</div>':'')+
-    '<div class="steps">'+STEPS.map(function(s,i){var ok=stepDone(s.k,d);return '<button class="step'+(ok?' ok':'')+(ns&&ns.k===s.k?' cur':'')+'" data-a="step" data-k="'+s.k+'"><span class="dot">'+(ok?IC.check:i+1)+'</span><span class="grow">'+esc(s.k==='aula'&&a?'Aula '+a.n+' · '+(aulaDone(a.n)?'replay':AST[Math.min(aulaStage(a.n),2)].lab.split(' · ')[1]):s.lab)+'</span><span class="tiny muted">'+s.min+' min</span></button>';}).join('')+'</div>'+
+    '<div class="steps">'+STEPS.map(function(s,i){var ok=stepDone(s.k,d);return '<button class="step'+(ok?' ok':'')+(ns&&ns.k===s.k?' cur':'')+'" data-a="step" data-k="'+s.k+'"><span class="dot">'+(ok?IC.check:i+1)+'</span><span class="grow">'+esc(s.k==='aula'&&a?'Aula '+a.n+' · '+(aulaDone(a.n)?'replay':AST[Math.min(aulaStage(a.n),2)].lab.split(' · ')[1]):s.lab)+'</span><span class="tiny muted">'+(s.k==='drill'&&!ok&&d.drills?Math.min(d.drills,DRILL_GOAL)+' / '+DRILL_GOAL+' done':s.min+' min')+'</span></button>';}).join('')+'</div>'+
     (allDone?'<div class="verdict right" style="text-align:center">Session done ✓</div>':'<button class="btn pri wide" data-a="today" style="min-height:58px;font-size:19px">'+(started?'Continue':'Start today')+'</button>')+'</section>';
   var rm=rafaMsg(),rn=S.notes[today()+'-rafa'],rDone=!!(rn&&rn.turns&&rn.turns.length),dn2=S.notes[today()+'-diario'];
   h+='<div class="sec"><h2>'+IC.phones+'On the move</h2><span class="tiny muted">train · gym · walking</span></div>';
