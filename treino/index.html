@@ -314,6 +314,10 @@ function save(path,data){
     S.db.doc(path).set(JSON.parse(JSON.stringify(d))).then(function(){S.dbState='ok';run();},function(){S.dbState='err';p.busy=false;});
   })();
 }
+var errBusy=false;
+function logErr(e,where){if(errBusy)return;errBusy=true;try{var d=theDay(),l=(d.errs||[]).slice(-7);l.push({t:new Date().toTimeString().slice(0,8),w:String(where||'').slice(0,80),m:String(e&&e.message||e).slice(0,200),s:String(e&&e.stack||'').split('\n').slice(0,3).join(' | ').slice(0,300)});d.errs=l;S.days[d.date]=d;save('days/'+d.date,d);}catch(x){}errBusy=false;}
+window.addEventListener('error',function(ev){logErr(ev.error||ev.message,'error @'+(ev.lineno||''));});
+window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;if(r===0||r==null)return;logErr(r,'promise');});
 function saveSrs(){save('me/srs',{c:S.srs,t:Date.now()});}
 
 /* ---------- voice out: recorded clip, else Claude voice, else the phone's voice ---------- */
@@ -1613,12 +1617,15 @@ function drawAula(){
   setBody(h);
   if(T==='ouvir'){if(epPlayer.src)drawPlayer();else if(!a.audio)$('#epaudio').innerHTML='<p class="small muted">The recording is still being made. Use the transcript lines for now.</p>';}
   var last=cur.tabs[cur.tabs.length-1]===T,done=!!st[cur.k];
-  setFoot((T==='reconta'&&!M.checked?answerFoot('aularetell',''):'')+(last?(done?'<p class="small muted" style="text-align:center">'+esc(cur.lab)+' done ✓'+(M.stage<2?' · next stage tomorrow':'')+'</p>':'<button class="btn '+(T==='reconta'?'':'pri ')+'wide" data-a="aulafin">Finish '+esc(cur.lab.split(' · ')[0])+'</button>'):'<button class="btn pri wide" data-a="aulatab" data-v="'+cur.tabs[cur.tabs.indexOf(T)+1]+'">Next: '+ATAB[cur.tabs[cur.tabs.indexOf(T)+1]]+'</button>'));
+  setFoot((T==='reconta'&&!M.checked?answerFoot('aularetell',''):'')+(last?(done?'<p class="small muted" style="text-align:center">'+esc(cur.lab)+' done ✓'+(M.stage<2?' · next stage tomorrow':'')+'</p>':'<button class="btn '+(T==='reconta'?'':'pri ')+'wide" data-a="aulafin" data-n="'+a.n+'" data-s="'+M.stage+'">Finish '+esc(cur.lab.split(' · ')[0])+'</button>'):'<button class="btn pri wide" data-a="aulatab" data-v="'+cur.tabs[cur.tabs.indexOf(T)+1]+'">Next: '+ATAB[cur.tabs[cur.tabs.indexOf(T)+1]]+'</button>'));
 }
-function aulaFinish(){
-  var M=S.mode,a=M.a,cur=AST[M.stage];S.prefs.aulas=S.prefs.aulas||{};var st=Object.assign({},aulaSt(a.n));st[cur.k]=today();S.prefs.aulas[a.n]=st;save('me/prefs',S.prefs);
+function aulaFinish(dd){
+  dd=dd||{};var M=S.mode&&S.mode.k==='aula'?S.mode:null,n=+dd.n||(M&&M.a.n),stg=dd.s!=null&&dd.s!==''?+dd.s:(M?M.stage:Math.min(aulaStage(n),2)),cur=AST[stg];
+  if(!n||!cur){toast('Couldn\'t tell which lesson this is. Close it and open it again.');return;}
+  S.prefs.aulas=S.prefs.aulas||{};var st=Object.assign({},aulaSt(n));st[cur.k]=today();S.prefs.aulas[n]=st;save('me/prefs',S.prefs);
   var x=theDay();x.aula=(x.aula||0)+1;S.days[x.date]=x;save('days/'+x.date,x);
-  toast(M.stage===2?'Lesson done ✓ Its phrases join your drills.':cur.lab.split(' · ')[0]+' done ✓ Next stage tomorrow.');
+  toast(stg===2?'Lesson done ✓ Its phrases join your drills.':cur.lab.split(' · ')[0]+' done ✓ Next stage tomorrow.');
+  if(!M){closeMode();return;}
   drawAula();if(S.chain==='today')setFoot('<button class="btn pri wide" data-a="next">Continue: '+esc((nextStep()||{lab:'done'}).lab)+'</button>');
 }
 function aulaRetell(){
@@ -1806,7 +1813,7 @@ var A={
   aulastage:function(d){var M=S.mode,i=+d.v,st=aulaSt(M.a.n);if(i>0&&!st[AST[i-1].k]){toast('Finish '+AST[i-1].lab.split(' · ')[0]+' first.');return;}M.stage=i;M.tab=AST[i].tabs[0];drawAula();},
   aulatog:function(d){S.mode[d.v]=!S.mode[d.v];drawAula();},
   aulaq:function(d){S.mode.shown[/^g/.test(d.i)?d.i:+d.i]=1;drawAula();},
-  aulafin:function(){aulaFinish();},
+  aulafin:function(d){aulaFinish(d);},
   aularetell:function(){aulaRetell();},
   mixnext:function(){mixNext();},
   mixshow:function(){var M=S.mode,c=M&&M.cur&&M.cur.x&&M.cur.x.c;if(!c)return;$('#ex').innerHTML='<div class="eyebrow">For example</div><div class="row"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="pt grow">'+esc(c.pt)+'</div></div><div class="small muted">'+esc(c.en)+'</div>';say(c.pt);},
@@ -1879,7 +1886,7 @@ var A={
 };
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-a]');if(!el)return;
-  var f=A[el.dataset.a];if(f){if(el.dataset.a==='say'||el.dataset.a==='en')e.stopPropagation();f(el.dataset,el);}
+  var f=A[el.dataset.a];if(f){if(el.dataset.a==='say'||el.dataset.a==='en')e.stopPropagation();try{f(el.dataset,el);}catch(err){logErr(err,'tap '+el.dataset.a+(S.mode?' in '+S.mode.k:''));toast('Something went wrong ('+(err&&err.message||err)+'). It\'s been noted so it can be fixed.');}}
 });
 document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey&&e.target&&e.target.id==='ans'&&S.mode){
