@@ -318,6 +318,8 @@ var errBusy=false;
 function logErr(e,where){if(errBusy)return;errBusy=true;try{var d=theDay(),l=(d.errs||[]).slice(-7);l.push({t:new Date().toTimeString().slice(0,8),w:String(where||'').slice(0,80),m:String(e&&e.message||e).slice(0,200),s:String(e&&e.stack||'').split('\n').slice(0,3).join(' | ').slice(0,300)});d.errs=l;S.days[d.date]=d;save('days/'+d.date,d);}catch(x){}errBusy=false;}
 window.addEventListener('error',function(ev){logErr(ev.error||ev.message,'error @'+(ev.lineno||''));});
 window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;if(r===0||r==null)return;logErr(r,'promise');});
+/* database data arrives frozen on iOS: always work on a copy */
+function un(x){return x==null?x:JSON.parse(JSON.stringify(x));}
 function saveSrs(){save('me/srs',{c:S.srs,t:Date.now()});}
 
 /* ---------- voice out: recorded clip, else Claude voice, else the phone's voice ---------- */
@@ -517,21 +519,23 @@ function loadDb(){
     db.collection('cards').get(),db.collection('days').orderBy('date','desc').limit(30).get(),db.collection('exams').orderBy('date','desc').limit(8).get(),db.doc('me/prefs').get(),db.doc('me/eps').get(),db.doc('sys/history').get(),db.collection('notes').where('date','==',t).get(),db.collection('sessions').orderBy('date','desc').limit(200).get(),db.doc('sys/report').get()])
   .then(function(r){
     clearTimeout(timer);S.dbState='ok';
-    var ahead=mergeSrs(r[0].exists?((r[0].data()||{}).c||{}):{});
-    if(r[1].exists){var rs=(r[1].data()||{}).s||{};for(var k in rs){var a=S.sitState[k];if(!a||(rs[k].tries||0)>=(a.tries||0))S.sitState[k]=rs[k];}}
-    if(r[2].exists)S.plan=r[2].data();
-    if(r[3].exists)S.cfg=Object.assign(S.cfg,r[3].data());
+    var ahead=mergeSrs(r[0].exists?((un(r[0].data())||{}).c||{}):{});
+    if(r[1].exists){var rs=(un(r[1].data())||{}).s||{};for(var k in rs){var a=S.sitState[k];if(!a||(rs[k].tries||0)>=(a.tries||0))S.sitState[k]=rs[k];}}
+    if(r[2].exists)S.plan=un(r[2].data());
+    if(r[3].exists)S.cfg=Object.assign(S.cfg,un(r[3].data()));
     var have={};S.cards.forEach(function(c){have[c.id]=1;});
-    r[4].docs.forEach(function(d){var c=Object.assign({},d.data(),{id:d.id});if(have[c.id]){Object.assign(S.byId[c.id],c);}else{S.cards.unshift(c);}});
+    r[4].docs.forEach(function(d){var c=Object.assign({},un(d.data()),{id:d.id});if(have[c.id]){Object.assign(S.byId[c.id],c);}else{S.cards.unshift(c);}});
     indexCards();
-    r[5].docs.forEach(function(d){var x=d.data(),loc=S.days[x.date];if(!loc){S.days[x.date]=Object.assign({},x);}else{for(var f in x)if(typeof x[f]==='number')loc[f]=Math.max(loc[f]||0,x[f]);else if(loc[f]==null)loc[f]=x[f];}});
-    r[6].docs.forEach(function(d){S.exams[d.id]=d.data();});
-    if(r[7].exists)S.prefs=Object.assign(S.prefs,r[7].data());
-    if(r[8].exists){var ed=(r[8].data()||{}).d||{};for(var en in ed)if(!S.epsDone[en])S.epsDone[en]=ed[en];}
-    if(r[9].exists)S.hist=(r[9].data()||{}).days||{};
-    S.sessions=r[11].docs.map(function(d){return d.data();});
-    if(r[12].exists)S.report=r[12].data();
-    r[10].docs.forEach(function(d){var x=d.data(),loc=S.notes[d.id];if(!loc||((x.turns||[]).length>=((loc.turns||[]).length))&&(!loc.ok||x.ok))S.notes[d.id]=x;});
+    r[5].docs.forEach(function(d){var x=un(d.data()),loc=S.days[x.date];if(!loc){S.days[x.date]=Object.assign({},x);}else{for(var f in x)if(typeof x[f]==='number')loc[f]=Math.max(loc[f]||0,x[f]);else if(loc[f]==null)loc[f]=x[f];}});
+    r[6].docs.forEach(function(d){S.exams[d.id]=un(d.data());});
+    if(r[7].exists)S.prefs=Object.assign(S.prefs,un(r[7].data()));
+    /* George restarted on 30 Nov: undo the Day 1 he previewed on 29 Nov */
+    if(S.prefs.aulas&&S.prefs.aulas[1]&&S.prefs.aulas[1].s1==='2026-11-29'){S.prefs.aulas=Object.assign({},S.prefs.aulas);delete S.prefs.aulas[1];save('me/prefs',S.prefs);}
+    if(r[8].exists){var ed=(un(r[8].data())||{}).d||{};for(var en in ed)if(!S.epsDone[en])S.epsDone[en]=ed[en];}
+    if(r[9].exists)S.hist=(un(r[9].data())||{}).days||{};
+    S.sessions=r[11].docs.map(function(d){return un(d.data());});
+    if(r[12].exists)S.report=un(r[12].data());
+    r[10].docs.forEach(function(d){var x=un(d.data()),loc=S.notes[d.id];if(!loc||((x.turns||[]).length>=((loc.turns||[]).length))&&(!loc.ok||x.ok))S.notes[d.id]=x;});
     S.day=null;theDay();foldExternal();if(ahead)saveSrs();var td=S.days[t];if(td&&LS.get('days/'+t))save('days/'+t,td);
   },function(){clearTimeout(timer);S.dbState='err';});
 }
@@ -1211,7 +1215,7 @@ function importVoice(){
   if(!S.db)return Promise.resolve();
   return S.db.collection('voice').get().then(function(q){
     var seen=S.prefs.voiceSeen||[],n=0;
-    q.docs.forEach(function(d){if(seen.indexOf(d.id)>=0)return;var r=d.data()||{};var s=r.sit?(sitById(r.sit)||S.sits.filter(function(x){return String(x.n)===String(r.sit);})[0]):null;
+    q.docs.forEach(function(d){if(seen.indexOf(d.id)>=0)return;var r=un(d.data())||{};var s=r.sit?(sitById(r.sit)||S.sits.filter(function(x){return String(x.n)===String(r.sit);})[0]):null;
       logVoice(r,s,/^\d{4}-\d\d-\d\d$/.test(r.date||'')?r.date:today());seen.push(d.id);n++;});
     if(n){S.prefs.voiceSeen=seen.slice(-300);save('me/prefs',S.prefs);setTimeout(function(){toast('Logged '+n+' voice-mode chat'+(n>1?'s':'')+' from Claude.');},900);}
   },function(){});
