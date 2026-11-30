@@ -39,6 +39,14 @@
   {
    "pt": "Bom trabalho!",
    "en": "Have a good day at work!"
+  },
+  {
+   "pt": "Tá cheio hoje",
+   "en": "It's busy today"
+  },
+  {
+   "pt": "Por conta da casa",
+   "en": "On the house"
   }
  ],
  "lines": [
@@ -99,8 +107,58 @@
   },
   {
    "speaker": "george",
-   "pt": "Valeu. Quanto deu tudo?",
-   "en": "Thanks. How much is it all?"
+   "pt": "Valeu. Nossa, tá cheio hoje, hein?",
+   "en": "Thanks. Wow, it's busy today, isn't it?"
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Tá. Segunda de manhã é o dia mais movimentado. Ninguém tem tempo de fazer café em casa.",
+   "en": "It is. Monday morning is the busiest. Nobody has time to make coffee at home."
+  },
+  {
+   "speaker": "george",
+   "pt": "Eu também não! Hoje eu acordei tarde e saí correndo.",
+   "en": "Me neither! Today I woke up late and ran out the door."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Dormiu mal?",
+   "en": "Sleep badly?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Não, dormi bem, mas fiquei até tarde vendo futebol.",
+   "en": "No, I slept fine, but I stayed up late watching football."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Ah, então a culpa é do futebol! E você torce pra quem aqui no Brasil?",
+   "en": "Ah, so football's to blame! And who do you support here in Brazil?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Pro São Paulo, por causa da minha namorada. Ela é são-paulina.",
+   "en": "São Paulo, because of my girlfriend. She's a São Paulo fan."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Ih, eu sou corintiano. Aí complicou a nossa amizade!",
+   "en": "Oh no, I'm a Corinthians fan. That complicates our friendship!"
+  },
+  {
+   "speaker": "george",
+   "pt": "Hahaha, a gente dá um jeito. Mas e o pão, Seu Zé, tá saindo?",
+   "en": "Ha, we'll work it out. But the bread, Seu Zé, is it coming?"
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Tá aqui, quentinho. Cuidado que a manteiga tá derretendo.",
+   "en": "Here it is, nice and hot. Careful, the butter's melting."
+  },
+  {
+   "speaker": "george",
+   "pt": "Hum, que cheiro bom. Quanto deu tudo?",
+   "en": "Mmm, smells good. How much is it all?"
   },
   {
    "speaker": "seu zé",
@@ -119,8 +177,28 @@
   },
   {
    "speaker": "george",
-   "pt": "Beleza. Amanhã eu venho com mais calma pra gente conversar.",
-   "en": "Great. Tomorrow I'll come with more time so we can chat."
+   "pt": "Ah, e me vê uma garrafinha de água pra levar, por favor.",
+   "en": "Oh, and can I get a little bottle of water to take away, please."
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Com gás ou sem gás?",
+   "en": "Sparkling or still?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Sem gás. Quanto fica?",
+   "en": "Still. How much is it?"
+  },
+  {
+   "speaker": "seu zé",
+   "pt": "Essa é por conta da casa. Amanhã você paga!",
+   "en": "That one's on the house. You can pay tomorrow!"
+  },
+  {
+   "speaker": "george",
+   "pt": "Valeu, Seu Zé! Amanhã eu venho com mais calma pra gente conversar.",
+   "en": "Thanks, Seu Zé! Tomorrow I'll come with more time so we can chat."
   },
   {
    "speaker": "seu zé",
@@ -143,6 +221,11 @@
    "written": "me vê",
    "said": "mi vê",
    "tip": "Unstressed 'e' at the end of little words sounds like 'i': 'mi vê', 'di casa'."
+  },
+  {
+   "written": "quentinho",
+   "said": "quentchinho",
+   "tip": "A 't' before an 'i' sound becomes 'tch': quentchinho, noitchi (noite), tchia (tia)."
   }
  ],
  "questions": [
@@ -161,6 +244,22 @@
   {
    "q": "How does George pay?",
    "a": "By debit card (tapping it)."
+  },
+  {
+   "q": "Why is the bakery so busy?",
+   "a": "It's Monday morning and nobody has time to make coffee at home."
+  },
+  {
+   "q": "Why did George wake up late?",
+   "a": "He stayed up late watching football."
+  },
+  {
+   "q": "Which Brazilian team does George support, and why?",
+   "a": "São Paulo, because his girlfriend is a São Paulo fan."
+  },
+  {
+   "q": "What does he get for free?",
+   "a": "A bottle of still water, on the house."
   }
  ],
  "retell": "Retell the scene as George, in the past: Hoje de manhã eu fui na padaria... Say what you ordered, what you talked about and how you paid.",
@@ -242,7 +341,28 @@
    {
     "en": "Work is tough this week.",
     "pt": "O trabalho tá puxado essa semana."
+   },
+   {
+    "en": "I'm tired today.",
+    "pt": "Hoje eu tô cansado."
+   },
+   {
+    "en": "She's Brazilian.",
+    "pt": "Ela é brasileira."
+   },
+   {
+    "en": "The bread is hot.",
+    "pt": "O pão tá quente."
    }
   ]
- }
+ },
+ "dita": [
+  3,
+  8,
+  13,
+  19,
+  28
+ ],
+ "you": "george",
+ "v": 2
 }

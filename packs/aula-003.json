@@ -39,6 +39,14 @@
   {
    "pt": "Traz um documento",
    "en": "Bring some ID"
+  },
+  {
+   "pt": "Pode repetir mais devagar?",
+   "en": "Can you repeat that more slowly?"
+  },
+  {
+   "pt": "Melhoras!",
+   "en": "Get well soon!"
   }
  ],
  "lines": [
@@ -60,27 +68,27 @@
   {
    "speaker": "george",
    "pt": "É, sim. Eu sou inglês, tô aqui de visita.",
-   "en": "Yes. I'm English, I'm here visiting."
+   "en": "Yes, it is. I'm English, I'm visiting."
   },
   {
    "speaker": "atendente",
    "pt": "Tá bom. E o que você tá sentindo?",
-   "en": "OK. And what are you feeling?"
+   "en": "OK. And what are your symptoms?"
   },
   {
    "speaker": "george",
    "pt": "Tô com dor de garganta e um pouco de febre. Faz três dias.",
-   "en": "I've got a sore throat and a bit of a fever. It's been three days."
+   "en": "I've got a sore throat and a bit of a fever. For three days."
   },
   {
    "speaker": "atendente",
    "pt": "Entendi. Deixa eu ver a agenda... Amanhã eu tenho às dez e meia ou às quatro da tarde.",
-   "en": "I see. Let me check the diary... Tomorrow I have ten thirty or four in the afternoon."
+   "en": "I see. Let me check the diary... Tomorrow I've got half ten or four in the afternoon."
   },
   {
    "speaker": "george",
    "pt": "Às dez e meia tá ótimo.",
-   "en": "Ten thirty is great."
+   "en": "Half ten is great."
   },
   {
    "speaker": "atendente",
@@ -95,7 +103,7 @@
   {
    "speaker": "atendente",
    "pt": "Por favor, o sobrenome.",
-   "en": "The surname, please."
+   "en": "Please, the surname."
   },
   {
    "speaker": "george",
@@ -105,7 +113,7 @@
   {
    "speaker": "atendente",
    "pt": "Anotado. É particular ou tem convênio?",
-   "en": "Got it. Is it private, or do you have health insurance?"
+   "en": "Got it. Is it private or do you have health insurance?"
   },
   {
    "speaker": "george",
@@ -115,17 +123,77 @@
   {
    "speaker": "atendente",
    "pt": "Fica trezentos reais. Chega quinze minutos antes e traz um documento com foto, tá?",
-   "en": "It's three hundred reais. Arrive fifteen minutes early and bring a photo ID, OK?"
+   "en": "It's three hundred reais. Arrive fifteen minutes early and bring photo ID, OK?"
   },
   {
    "speaker": "george",
-   "pt": "Pode deixar. Muito obrigado, Juliana.",
-   "en": "Will do. Thanks very much, Juliana."
+   "pt": "Pode deixar. E qual é o endereço da clínica?",
+   "en": "Will do. And what's the clinic's address?"
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Rua Augusta, mil e duzentos, segundo andar. Fica perto do metrô Consolação.",
+   "en": "Rua Augusta, twelve hundred, second floor. It's near Consolação metro."
+  },
+  {
+   "speaker": "george",
+   "pt": "Mil e duzentos... Desculpa, pode repetir mais devagar?",
+   "en": "Twelve hundred... Sorry, can you repeat that more slowly?"
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Claro. Rua Augusta, número mil e duzentos. Segundo andar, sala vinte e um.",
+   "en": "Sure. Rua Augusta, number twelve hundred. Second floor, room twenty-one."
+  },
+  {
+   "speaker": "george",
+   "pt": "Anotei. E dá pra pagar no cartão?",
+   "en": "Written down. And can I pay by card?"
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Dá, sim. Crédito, débito ou Pix.",
+   "en": "Yes. Credit, debit or Pix."
+  },
+  {
+   "speaker": "george",
+   "pt": "Ótimo. Ah, e até amanhã, eu posso tomar alguma coisa pra febre?",
+   "en": "Great. Oh, and until tomorrow, can I take something for the fever?"
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Isso eu não posso te falar, eu não sou médica. Mas a farmácia aqui do lado pode te ajudar.",
+   "en": "I can't tell you that, I'm not a doctor. But the pharmacy next door can help you."
+  },
+  {
+   "speaker": "george",
+   "pt": "Tá certo. Vou passar lá agora.",
+   "en": "Right. I'll pop in there now."
+  },
+  {
+   "speaker": "atendente",
+   "pt": "E se piorar hoje à noite, vai direto pro pronto-socorro, tá bom?",
+   "en": "And if it gets worse tonight, go straight to A&E, OK?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Tá bom. Pronto-socorro é tipo a emergência, né?",
+   "en": "OK. Pronto-socorro is like the emergency department, right?"
+  },
+  {
+   "speaker": "atendente",
+   "pt": "Isso, a emergência. Mas tenho certeza que não vai precisar.",
+   "en": "That's it, emergency. But I'm sure you won't need it."
+  },
+  {
+   "speaker": "george",
+   "pt": "Tomara! Muito obrigado, Juliana.",
+   "en": "Hopefully! Thanks very much, Juliana."
   },
   {
    "speaker": "atendente",
    "pt": "Imagina! Melhoras, viu? Até amanhã.",
-   "en": "No problem! Get well soon. See you tomorrow."
+   "en": "Not at all! Get well soon, OK? See you tomorrow."
   }
  ],
  "sounds": [
@@ -143,6 +211,11 @@
    "written": "pode deixar",
    "said": "pódi dexá",
    "tip": "Final 'r' on verbs often vanishes: deixar → dexá, falar → falá."
+  },
+  {
+   "written": "pode repetir",
+   "said": "pódi rrepetchir",
+   "tip": "Final 'e' sounds like 'i', and 'ti' becomes 'tchi': pódi, repetchir."
   }
  ],
  "questions": [
@@ -161,6 +234,22 @@
   {
    "q": "What must he bring?",
    "a": "A photo ID, and arrive 15 minutes early."
+  },
+  {
+   "q": "Where exactly is the clinic?",
+   "a": "Rua Augusta 1200, second floor, room 21, near Consolação metro."
+  },
+  {
+   "q": "How can he pay?",
+   "a": "Credit, debit or Pix."
+  },
+  {
+   "q": "Where can he get something for the fever?",
+   "a": "At the pharmacy next door."
+  },
+  {
+   "q": "What should he do if he gets worse tonight?",
+   "a": "Go straight to the pronto-socorro (A&E)."
   }
  ],
  "retell": "Phone the clinic yourself, out loud: book an appointment for a different problem (e.g. dor nas costas) and ask how much it costs.",
@@ -242,7 +331,28 @@
    {
     "en": "I've been ill for three days.",
     "pt": "Faz três dias que eu tô doente."
+   },
+   {
+    "en": "I've got a fever.",
+    "pt": "Tô com febre."
+   },
+   {
+    "en": "I'd like a coffee, please.",
+    "pt": "Eu queria um café, por favor."
+   },
+   {
+    "en": "I've had a headache for two days.",
+    "pt": "Faz dois dias que eu tô com dor de cabeça."
    }
   ]
- }
+ },
+ "dita": [
+  5,
+  6,
+  14,
+  18,
+  21
+ ],
+ "you": "george",
+ "v": 2
 }

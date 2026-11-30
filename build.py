@@ -523,9 +523,11 @@ def build_aulas():
             sys.exit(f"\n❌ {p.name} needs 'n', 'title' and 'lines'")
         f = AUDIO / aula_file(x)
         vstamp, vsp = f.with_suffix(".voices"), speakers_in(x)
-        if FORCE or not f.exists() or voices_stale(vstamp, vsp):
+        # the stamp covers the voices AND the script, so a rewritten lesson is re-recorded
+        sig = voice_sig(vsp) + "-" + hashlib.sha1(json.dumps([x["lines"], x.get("speed", 0)], ensure_ascii=False).encode()).hexdigest()[:10]
+        if FORCE or not f.exists() or not vstamp.exists() or vstamp.read_text().strip() != sig:
             export(aula_audio(x), f, f"Aula {x['n']} · {x['title']}")
-            vstamp.write_text(voice_sig(vsp))
+            vstamp.write_text(sig)
             print(f"   🎧 {f.name}")
         aulas.append(x)
     return aulas

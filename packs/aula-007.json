@@ -39,6 +39,14 @@
   {
    "pt": "Vou pensar e te falo",
    "en": "I'll think about it and let you know"
+  },
+  {
+   "pt": "É menor do que eu pensei",
+   "en": "It's smaller than I thought"
+  },
+  {
+   "pt": "Fica longe?",
+   "en": "Is it far?"
   }
  ],
  "lines": [
@@ -50,12 +58,12 @@
   {
    "speaker": "george",
    "pt": "Nossa, é bem iluminado!",
-   "en": "Wow, it's nice and bright!"
+   "en": "Wow, it's really bright!"
   },
   {
    "speaker": "vendedor",
    "pt": "É de frente pro sol da manhã. Aqui é a sala, ali a cozinha americana.",
-   "en": "It faces the morning sun. This is the living room, over there the open-plan kitchen."
+   "en": "It faces the morning sun. This is the living room, there's the open-plan kitchen."
   },
   {
    "speaker": "george",
@@ -65,7 +73,7 @@
   {
    "speaker": "vendedor",
    "pt": "Dois quartos, um banheiro e uma vaga na garagem.",
-   "en": "Two bedrooms, one bathroom and one parking space."
+   "en": "Two bedrooms, one bathroom and a parking space."
   },
   {
    "speaker": "george",
@@ -85,22 +93,72 @@
   {
    "speaker": "vendedor",
    "pt": "Não, é separado. E tem o IPTU também, mas é pouquinho.",
-   "en": "No, it's separate. And there's the property tax too, but it's small."
+   "en": "No, it's separate. And there's council tax too, but it's very little."
   },
   {
    "speaker": "george",
    "pt": "Hum... só que a rua é bem barulhenta, né?",
-   "en": "Hmm... the thing is, the street is really noisy, isn't it?"
+   "en": "Hmm... the thing is, the street's really noisy, isn't it?"
   },
   {
    "speaker": "vendedor",
    "pt": "De dia sim, mas à noite fica tranquilo. E o quarto é virado pros fundos.",
-   "en": "In the day yes, but at night it's quiet. And the bedroom faces the back."
+   "en": "In the day, yes, but at night it's quiet. And the bedroom faces the back."
   },
   {
    "speaker": "george",
-   "pt": "Entendi. Dá pra negociar o valor?",
-   "en": "I see. Can we negotiate the price?"
+   "pt": "Posso ver o quarto?",
+   "en": "Can I see the bedroom?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Claro, vem comigo. Olha, cabe uma cama de casal tranquilo.",
+   "en": "Of course, come with me. Look, a double bed fits easily."
+  },
+  {
+   "speaker": "george",
+   "pt": "É menor do que eu pensei. E esse armário fica?",
+   "en": "It's smaller than I thought. And does this wardrobe stay?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Fica, é embutido. A cozinha também já vem com geladeira e fogão.",
+   "en": "It stays, it's built in. The kitchen also comes with a fridge and cooker."
+  },
+  {
+   "speaker": "george",
+   "pt": "Ah, isso é bom. E máquina de lavar?",
+   "en": "Oh, that's good. And a washing machine?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Tem a área de serviço, mas a máquina não vem. Você teria que comprar.",
+   "en": "There's a utility area, but the machine doesn't come with it. You'd have to buy one."
+  },
+  {
+   "speaker": "george",
+   "pt": "Entendi. E o prédio tem academia?",
+   "en": "I see. And does the building have a gym?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Tem academia e piscina no térreo. E portaria vinte e quatro horas.",
+   "en": "There's a gym and a pool on the ground floor. And a 24-hour concierge."
+  },
+  {
+   "speaker": "george",
+   "pt": "Portaria vinte e quatro horas é importante pra mim. E o metrô, fica longe?",
+   "en": "A 24-hour concierge is important to me. And the metro, is it far?"
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Dez minutinhos a pé. Estação Fradique Coutinho.",
+   "en": "Just ten minutes' walk. Fradique Coutinho station."
+  },
+  {
+   "speaker": "george",
+   "pt": "Boa. Mas me fala uma coisa: dá pra negociar o valor?",
+   "en": "Good. But tell me something: can the price be negotiated?"
   },
   {
    "speaker": "vendedor",
@@ -116,6 +174,16 @@
    "speaker": "vendedor",
    "pt": "Claro, sem problema. Mas não demora muito, que esse apê sai rápido!",
    "en": "Of course, no problem. But don't take too long, this flat will go fast!"
+  },
+  {
+   "speaker": "george",
+   "pt": "Pode deixar. Eu te mando mensagem até sexta.",
+   "en": "Will do. I'll message you by Friday."
+  },
+  {
+   "speaker": "vendedor",
+   "pt": "Combinado. Obrigado pela visita, George!",
+   "en": "Deal. Thanks for coming to see it, George!"
   }
  ],
  "sounds": [
@@ -133,6 +201,11 @@
    "written": "te falo",
    "said": "tchi falo",
    "tip": "'Te' sounds like 'tchi' in São Paulo: tchi falo, tchi ligo."
+  },
+  {
+   "written": "tranquilo",
+   "said": "tranquilu",
+   "tip": "Final 'o' sounds like 'u': tranquilu, quartu, apê novu."
   }
  ],
  "questions": [
@@ -151,6 +224,22 @@
   {
    "q": "What deal does the agent suggest?",
    "a": "A 30-month contract might get a lower price."
+  },
+  {
+   "q": "What comes with the kitchen?",
+   "a": "A fridge and a cooker."
+  },
+  {
+   "q": "What doesn't come with the flat?",
+   "a": "A washing machine."
+  },
+  {
+   "q": "What does the building have?",
+   "a": "A gym, a pool and a 24-hour concierge."
+  },
+  {
+   "q": "How far is the metro?",
+   "a": "Ten minutes' walk, Fradique Coutinho station."
   }
  ],
  "retell": "Ask an agent about a flat, out loud: how many rooms, the rent, what's included, and try to negotiate.",
@@ -232,7 +321,28 @@
    {
     "en": "Is it possible to change the date?",
     "pt": "Dá pra mudar a data?"
+   },
+   {
+    "en": "Can you have pets?",
+    "pt": "Dá pra ter animal?"
+   },
+   {
+    "en": "Tomorrow's no good.",
+    "pt": "Amanhã não dá."
+   },
+   {
+    "en": "Can you walk there?",
+    "pt": "Dá pra ir a pé?"
    }
   ]
- }
+ },
+ "dita": [
+  4,
+  6,
+  13,
+  19,
+  22
+ ],
+ "you": "george",
+ "v": 2
 }

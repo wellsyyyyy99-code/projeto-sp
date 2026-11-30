@@ -39,23 +39,31 @@
   {
    "pt": "Nem me fala",
    "en": "Don't even get me started"
+  },
+  {
+   "pt": "Eu te pago um café",
+   "en": "I'll buy you a coffee"
+  },
+  {
+   "pt": "Não vou mentir",
+   "en": "I'm not going to lie"
   }
  ],
  "lines": [
   {
    "speaker": "george",
    "pt": "E aí, Rafa! Como foi o fim de semana?",
-   "en": "Hey Rafa! How was the weekend?"
+   "en": "Hey Rafa! How was your weekend?"
   },
   {
    "speaker": "rafa",
    "pt": "Cara, foi corrido demais. No sábado a gente fez um churrasco lá em casa.",
-   "en": "Man, it was so busy. On Saturday we had a barbecue at my place."
+   "en": "Mate, it was so hectic. On Saturday we had a barbecue at my place."
   },
   {
    "speaker": "george",
    "pt": "Churrasco? Que inveja! Quem foi?",
-   "en": "A barbecue? I'm jealous! Who went?"
+   "en": "Barbecue? So jealous! Who came?"
   },
   {
    "speaker": "rafa",
@@ -65,12 +73,12 @@
   {
    "speaker": "george",
    "pt": "Vinte pessoas! E quem ficou na churrasqueira?",
-   "en": "Twenty people! And who did the grilling?"
+   "en": "Twenty people! And who was on the grill?"
   },
   {
    "speaker": "rafa",
    "pt": "Eu, né? Fiquei umas cinco horas na frente da churrasqueira.",
-   "en": "Me, obviously. I was in front of the grill for about five hours."
+   "en": "Me, obviously. I spent about five hours in front of the grill."
   },
   {
    "speaker": "george",
@@ -80,7 +88,7 @@
   {
    "speaker": "rafa",
    "pt": "Nada! No domingo teve jogo do Corinthians. Fui no estádio com o meu irmão.",
-   "en": "No way! On Sunday there was a Corinthians game. I went to the stadium with my brother."
+   "en": "Not at all! On Sunday Corinthians played. I went to the stadium with my brother."
   },
   {
    "speaker": "george",
@@ -95,12 +103,12 @@
   {
    "speaker": "george",
    "pt": "Que sorte! O Spurs perdeu de novo, nem me fala.",
-   "en": "Lucky you! Spurs lost again, don't even get me started."
+   "en": "Lucky! Spurs lost again, don't even get me started."
   },
   {
    "speaker": "rafa",
    "pt": "Hahaha, sofredor! E você, fez o quê?",
-   "en": "Ha, sufferer! And you, what did you do?"
+   "en": "Ha, poor you! And what did you do?"
   },
   {
    "speaker": "george",
@@ -110,17 +118,92 @@
   {
    "speaker": "rafa",
    "pt": "Olha só, que disciplina! Por isso que você tá falando tão bem.",
-   "en": "Look at that, what discipline! That's why you're speaking so well."
+   "en": "Look at that, such discipline! That's why you're speaking so well."
   },
   {
    "speaker": "george",
    "pt": "Valeu, cara. Mas e hoje, você tá cansado?",
-   "en": "Thanks, man. But today, are you tired?"
+   "en": "Thanks, mate. But today, are you tired?"
   },
   {
    "speaker": "rafa",
    "pt": "Tô morto! Fiquei até tarde comemorando. Preciso de um café urgente.",
-   "en": "I'm shattered! I stayed up late celebrating. I need a coffee urgently."
+   "en": "I'm dead! I stayed up late celebrating. I urgently need a coffee."
+  },
+  {
+   "speaker": "george",
+   "pt": "Vamos ali na padaria? Eu te pago um café.",
+   "en": "Shall we go to the bakery over there? I'll buy you a coffee."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Opa, aceito! Mas e aí, foi bom ficar em casa estudando?",
+   "en": "Oh, I'll take that! But was it good staying home studying?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Foi. Eu assisti uma série brasileira com legenda em português.",
+   "en": "It was. I watched a Brazilian series with Portuguese subtitles."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Qual?",
+   "en": "Which one?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Aquela sobre o Senna. Gostei muito.",
+   "en": "The one about Senna. I really liked it."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Ah, eu vi! Chorei no final, não vou mentir.",
+   "en": "Oh, I saw it! I cried at the end, I'm not going to lie."
+  },
+  {
+   "speaker": "george",
+   "pt": "Eu também quase chorei, cara.",
+   "en": "I nearly cried too, mate."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "E no sábado à noite, cê saiu?",
+   "en": "And on Saturday night, did you go out?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Saí, sim. Fui num bar com uns colegas do trabalho, mas voltei cedo.",
+   "en": "Yes, I did. I went to a bar with some colleagues from work, but I went home early."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Cedo? Que horas?",
+   "en": "Early? What time?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Umas onze. Eu tava cansado da academia.",
+   "en": "Around eleven. I was tired from the gym."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Onze horas! Aqui em São Paulo a festa nem começou às onze!",
+   "en": "Eleven! Here in São Paulo the party hasn't even started at eleven!"
+  },
+  {
+   "speaker": "george",
+   "pt": "Eu sei, eu sei. No Brasil eu vou me esforçar mais.",
+   "en": "I know, I know. In Brazil I'll make more of an effort."
+  },
+  {
+   "speaker": "rafa",
+   "pt": "Vai mesmo! No Réveillon ninguém dorme antes das cinco.",
+   "en": "You'd better! On New Year's Eve nobody sleeps before five."
+  },
+  {
+   "speaker": "george",
+   "pt": "Combinado. Agora bora, que o café tá me chamando.",
+   "en": "Deal. Now let's go, the coffee's calling me."
   }
  ],
  "sounds": [
@@ -138,6 +221,11 @@
    "written": "a gente",
    "said": "a genti",
    "tip": "'A gente' (we) takes the 'ele' verb form: a gente fez, a gente vai."
+  },
+  {
+   "written": "você",
+   "said": "cê",
+   "tip": "'Você' often shrinks to 'cê' in speech: cê saiu? cê tá bem?"
   }
  ],
  "questions": [
@@ -156,6 +244,22 @@
   {
    "q": "What did George do?",
    "a": "Gym on Saturday, studied Portuguese at home on Sunday."
+  },
+  {
+   "q": "What did George watch on Sunday?",
+   "a": "A Brazilian series about Senna, with Portuguese subtitles."
+  },
+  {
+   "q": "Where did George go on Saturday night?",
+   "a": "To a bar with some colleagues from work."
+  },
+  {
+   "q": "Why did he go home early?",
+   "a": "He was tired from the gym."
+  },
+  {
+   "q": "What does Rafa say about New Year's Eve?",
+   "a": "Nobody sleeps before five in the morning."
   }
  ],
  "retell": "Tell Rafa about YOUR weekend, in the past: No sábado eu... No domingo eu... Use 'a gente' at least once.",
@@ -237,7 +341,28 @@
    {
     "en": "What did you do yesterday?",
     "pt": "O que você fez ontem?"
+   },
+   {
+    "en": "I went to the gym.",
+    "pt": "Eu fui pra academia."
+   },
+   {
+    "en": "We watched a series.",
+    "pt": "A gente assistiu uma série."
+   },
+   {
+    "en": "I went home early.",
+    "pt": "Eu voltei cedo."
    }
   ]
- }
+ },
+ "dita": [
+  1,
+  7,
+  12,
+  18,
+  24
+ ],
+ "you": "george",
+ "v": 2
 }

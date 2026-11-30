@@ -18,13 +18,16 @@ and a new track `["X", "frequentesN"]` (next letter). Same card shape as the exi
 ## B. Write each lesson (`packs/aula-NNN.json`, indent 1, UTF-8)
 Copy the shape of `packs/aula-007.json` exactly: `id`, `n`, `date`, `title` (Portuguese), `level`, `topic`
 ("Your life" or "Everyday Brazil", alternate), `intro` (one English line on what to listen for), `speed` 0,
-`before` (8–10 phrases that occur in the dialogue, `pt`/`en`), `lines` (24–34 lines, `speaker`/`pt`/`en`),
-`sounds` (3–4: `written`, `said`, `tip` on how it really sounds), `questions` (4–5 English `q` with short `a`),
+`before` (10 phrases that occur word for word in the dialogue, `pt`/`en`), `lines` (28–32 lines, `speaker`/`pt`/`en`,
+about 3 minutes of audio), `sounds` (4: `written`, `said`, `tip` on how it really sounds), `questions` (8 English `q`
+with short `a`, spread across the whole dialogue), `v` 2, `you` (the speaker George plays in "Play a part": `george`
+when he's in the scene, otherwise the main speaker), `dita` (5 line indexes, 0-based, for dictation: medium-length
+lines, 8–16 words, with numbers, contractions or linked sounds; not the first line),
 `retell` (an English speaking task that makes him reuse the phrases about his own life).
 Also: `fala` {`pt`, `en`, `frames` (6 sentence starters for that topic, e.g. "Eu acordo às…"), `model` (6 {`pt`,`en`}: a short example answer at his level, true to his life)}: a Fala livre topic about George's own life;
 `scene` {`char` (a VOICES speaker), `place` (Portuguese), `brief` (English), `goals` (4 English goals he must do)}:
 a role-play continuing the lesson's situation; `grammar` {`title`, `rule` (2–3 plain English sentences),
-`examples` (3 {`pt`,`en`} taken from or close to the dialogue), `practice` (3 {`en`,`pt`} to say aloud)}: ONE point
+`examples` (3 {`pt`,`en`} taken from or close to the dialogue), `practice` (6 {`en`,`pt`} to say aloud, each a different sentence from the `before` phrases)}: ONE point
 that the dialogue uses heavily, in a sensible order across lessons (don't repeat a point from the last 10 lessons).
 - Denser than a story episode: natural, unscripted-sounding São Paulo speech at native speed: fillers (tipo, né,
   então, aí, sabe?), contractions (tô, tá, cê, pra), interruptions, a little slang. Level: one step above the level in

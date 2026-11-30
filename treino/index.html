@@ -529,8 +529,8 @@ function loadDb(){
     r[5].docs.forEach(function(d){var x=un(d.data()),loc=S.days[x.date];if(!loc){S.days[x.date]=Object.assign({},x);}else{for(var f in x)if(typeof x[f]==='number')loc[f]=Math.max(loc[f]||0,x[f]);else if(loc[f]==null)loc[f]=x[f];}});
     r[6].docs.forEach(function(d){S.exams[d.id]=un(d.data());});
     if(r[7].exists)S.prefs=Object.assign(S.prefs,un(r[7].data()));
-    /* George restarted on 30 Nov: undo the Day 1 he previewed on 29 Nov */
-    if(S.prefs.aulas&&S.prefs.aulas[1]&&S.prefs.aulas[1].s1==='2026-11-29'){S.prefs.aulas=Object.assign({},S.prefs.aulas);delete S.prefs.aulas[1];save('me/prefs',S.prefs);}
+    /* lessons were rewritten (v2, 30 Nov): Aula 1 starts again from Day 1, once */
+    if(S.prefs.aulaV!==2){S.prefs.aulas=Object.assign({},S.prefs.aulas||{});delete S.prefs.aulas[1];S.prefs.aulaV=2;save('me/prefs',S.prefs);}
     if(r[8].exists){var ed=(un(r[8].data())||{}).d||{};for(var en in ed)if(!S.epsDone[en])S.epsDone[en]=ed[en];}
     if(r[9].exists)S.hist=(un(r[9].data())||{}).days||{};
     S.sessions=r[11].docs.map(function(d){return un(d.data());});
@@ -1580,8 +1580,21 @@ function viewOuvir(){
 }
 
 /* ---------- Aulas: one dense listening lesson, worked through over about three days ---------- */
-var AST=[{k:'s1',lab:'Day 1 · Get the gist',tabs:['antes','ouvir','perguntas']},{k:'s2',lab:'Day 2 · Every word',tabs:['texto','gramatica','soa','ouvir']},{k:'s3',lab:'Day 3 · Make it yours',tabs:['ouvir','reconta']}];
-var ATAB={gramatica:'Grammar',antes:'Phrases',ouvir:'Listen',perguntas:'Questions',texto:'Transcript',soa:'How it sounds',reconta:'Retell'};
+var AST=[{k:'s1',lab:'Day 1 · Get the gist',tabs:['antes','lembra','ouvir','perguntas']},{k:'s2',lab:'Day 2 · Every word',tabs:['texto','linhas','dita','gramatica','soa','ouvir']},{k:'s3',lab:'Day 3 · Make it yours',tabs:['ouvir','papel','reconta']}];
+var ATAB={gramatica:'Grammar',antes:'Phrases',lembra:'Recall',ouvir:'Listen',perguntas:'Questions',texto:'Transcript',linhas:'Line by line',dita:'Dictation',soa:'How it sounds',papel:'Play a part',reconta:'Retell'};
+function aulaTabs(a,stg){return AST[stg].tabs.filter(function(t){return t==='dita'?(a.dita||[]).length>0:t==='lembra'?(a.before||[]).length>0:true;});}
+/* the speakers in a lesson, the one George plays first */
+function aulaCast(a){var c=[];(a.lines||[]).forEach(function(l){if(c.indexOf(l.speaker)<0)c.push(l.speaker);});var y=a.you||'george';if(c.indexOf(y)<0)y=c[c.length>1?1:0];return {you:y,other:c.filter(function(x){return x!==y;})};}
+/* word-by-word check of a dictation: which words of the line he got (longest common subsequence) */
+function ditaMark(target,typed){
+  var tw=String(target).split(/\s+/).filter(Boolean),tn=tw.map(function(w){return norm(w);}),yn=String(typed).split(/\s+/).map(function(w){return norm(w);}).filter(Boolean);
+  var n=tn.length,m=yn.length,L=[],i,j;for(i=0;i<=n;i++){L[i]=[];for(j=0;j<=m;j++)L[i][j]=0;}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=tn[i]&&tn[i]===yn[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var hit={};i=0;j=0;while(i<n&&j<m){if(tn[i]&&tn[i]===yn[j]){hit[i]=1;i++;j++;}else if(L[i+1][j]>=L[i][j+1])i++;else j++;}
+  var got=0,tot=0;var html=tw.map(function(w,k){if(!tn[k])return esc(w);tot++;if(hit[k]){got++;return '<span style="color:var(--green,#0a7a3e);font-weight:600">'+esc(w)+'</span>';}return '<span style="background:rgba(230,57,70,.15);color:#c0262f;border-radius:4px;padding:0 3px;font-weight:700">'+esc(w)+'</span>';}).join(' ');
+  return {html:html,got:got,tot:tot};
+}
+function aulaSayLine(l,slow){return say(l.pt,slow?0.75:null,l.speaker);}
 function aulaSt(n){var a=(S.prefs.aulas||{})[n];return a&&typeof a==='object'?a:{};}
 function aulaStage(n){var st=aulaSt(n);return st.s3?3:st.s2?2:st.s1?1:0;}
 function aulaDone(n){return aulaStage(n)>=3;}
@@ -1590,22 +1603,22 @@ function aulaById(n){return (S.aulas||[]).filter(function(a){return a.n===+n;})[
 function startAula(n){
   var a=aulaById(n);if(!a){toast('That lesson isn\'t ready yet.');return;}
   var stg=Math.min(aulaStage(a.n),2);
-  S.mode={k:'aula',a:a,stage:stg,tab:AST[stg].tabs[0],pt:true,en:false,shown:{}};
+  S.mode={k:'aula',a:a,stage:stg,tab:aulaTabs(a,stg)[0],pt:true,en:false,shown:{}};
   openMode('Aula '+a.n+' · '+a.title,'','');drawAula();
   if(a.audio)fetch('aula/'+a.audio).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
     if(!S.mode||S.mode.a!==a)return;if(epUrl)URL.revokeObjectURL(epUrl);epUrl=URL.createObjectURL(b);epPlayer.src=epUrl;epPlayer.playbackRate=S.prefs.epRate||1;drawPlayer();
   }).catch(function(){var x=$('#epaudio');if(x)x.innerHTML='<p class="small muted">Couldn\'t load the recording. Tap any line in the transcript to hear it.</p>';});
 }
 function drawAula(){
-  var M=S.mode,a=M.a,st=aulaSt(a.n),cur=AST[M.stage],h='';
+  var M=S.mode,a=M.a,st=aulaSt(a.n),cur=AST[M.stage],tabs=aulaTabs(a,M.stage),h='';
   h+='<div class="chips">'+AST.map(function(s,i){var ok=!!st[s.k];return '<button class="pill '+(ok?'good':i===M.stage?'warn':'off')+'" data-a="aulastage" data-v="'+i+'" style="border:0">'+(ok?'✓ ':'')+esc(s.lab)+'</button>';}).join('')+'</div>';
-  h+='<div class="row" style="gap:6px;flex-wrap:wrap">'+cur.tabs.map(function(t){return '<button class="btn'+(M.tab===t?' pri':'')+'" data-a="aulatab" data-v="'+t+'" style="padding:8px 12px;min-height:40px">'+ATAB[t]+'</button>';}).join('')+'</div>';
+  h+='<div class="row" style="gap:6px;flex-wrap:wrap">'+tabs.map(function(t){return '<button class="btn'+(M.tab===t?' pri':'')+'" data-a="aulatab" data-v="'+t+'" style="padding:8px 12px;min-height:40px">'+ATAB[t]+'</button>';}).join('')+'</div>';
   var T=M.tab;
   if(T==='antes'){
     h+='<p class="muted">'+esc(a.intro)+'</p><div class="eyebrow">Phrases you\'ll hear · say each one out loud</div>'+a.before.map(function(c){return '<div class="row"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="grow"><b>'+esc(c.pt)+'</b><br><span class="small muted">'+esc(c.en)+'</span></div></div>';}).join('')+
       '<div class="note"><span class="eyebrow">Listen out for</span><br>'+a.questions.map(function(q){return '• '+esc(q.q);}).join('<br>')+'</div><p class="small muted">Next: <b>Listen</b>, without the text.</p>';
   }else if(T==='ouvir'){
-    h+='<div class="card" id="epaudio"><p class="small muted"><span class="spin"></span> Loading…</p></div><p class="small muted">'+(M.stage===0?'First time: no text. Just get the gist. Don\'t worry about every word; listen twice.':M.stage===1?'Now listen with the transcript open in your head: you\'ve read it, so try to hear every word. Try ×0.9 if it\'s fast.':'Last time: full speed, no text. You should follow almost all of it now.')+'</p>';
+    h+='<div class="card" id="epaudio"><p class="small muted"><span class="spin"></span> Loading…</p></div><p class="small muted">'+(M.stage===0?'No text. Listen twice: once just for the gist, then again with the questions in mind (they\'re on the Phrases tab). Don\'t chase every word.':M.stage===1?'Now listen with the transcript open in your head: you\'ve read it, so try to hear every word. Try ×0.9 if it\'s fast.':'Last time: full speed, no text. You should follow almost all of it now.')+'</p>';
   }else if(T==='perguntas'){
     h+=a.questions.map(function(q,i){return '<div class="card"><b>'+esc(q.q)+'</b><div class="small" style="margin-top:6px">'+(M.shown[i]?esc(q.a):'<button class="link" data-a="aulaq" data-i="'+i+'">Answer it out loud, then check</button>')+'</div></div>';}).join('');
   }else if(T==='texto'){
@@ -1617,13 +1630,51 @@ function drawAula(){
       '<div class="eyebrow" style="margin-top:6px">Your turn · say it out loud, then check</div>'+(g.practice||[]).map(function(x,i){return '<div class="card"><b>'+esc(x.en)+'</b><div style="margin-top:6px">'+(M.shown['g'+i]?'<span class="row" style="gap:8px"><button class="play" data-a="say" data-t="'+esc(x.pt)+'" aria-label="Play">'+ICON.play+'</button><span class="pt">'+esc(x.pt)+'</span></span>':'<button class="link" data-a="aulaq" data-i="g'+i+'">Check</button>')+'</div></div>';}).join('')+'<p class="small muted">These come back in your drills from tomorrow.</p>':'<p class="muted">No grammar point in this lesson.</p>';
   }else if(T==='soa'){
     h+='<p class="muted">Why it\'s hard to catch at full speed: what\'s written vs what you actually hear.</p>'+a.sounds.map(function(x){return '<div class="card"><div class="row" style="gap:10px;flex-wrap:wrap"><span class="chip">'+esc(x.written)+'</span><span>→</span><b style="color:var(--blue);font-size:18px">'+esc(x.said)+'</b></div><div class="small muted" style="margin-top:6px">'+esc(x.tip)+'</div></div>';}).join('');
+  }else if(T==='lembra'){
+    if(!M.rq){M.rq=a.before.map(function(x,i){return i;});M.rok=0;M.rmiss={};M.rs=false;}
+    if(!M.rq.length){h+='<div class="card" style="text-align:center"><div class="big num">'+M.rok+'<span class="muted" style="font-size:22px"> / '+a.before.length+'</span></div><p class="muted">recalled first time</p><button class="btn" data-a="aularecall" data-v="again">Go again</button></div><p class="small muted">Now you know what to listen for. Next: <b>Listen</b>, without the text.</p>';}
+    else{var b=a.before[M.rq[0]];
+      h+='<div class="eyebrow">Recall · '+(a.before.length-M.rq.length+1)+' of '+a.before.length+(Object.keys(M.rmiss).length?' · '+Object.keys(M.rmiss).length+' to retry':'')+'</div><div class="card"><div class="prompt">'+esc(b.en)+'</div>'+
+        (M.rs?'<div class="row" style="gap:10px;margin-top:8px"><button class="play" data-a="say" data-t="'+esc(b.pt)+'" aria-label="Play">'+ICON.play+'</button><b class="pt grow">'+esc(b.pt)+'</b></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn grow" data-a="aularecall" data-v="miss">Not yet</button><button class="btn pri grow" data-a="aularecall" data-v="ok">Got it</button></div>':
+        '<p class="small muted">Say it in Portuguese, out loud.</p><button class="btn pri wide" data-a="aularecall" data-v="show">Check</button>')+'</div>';}
+  }else if(T==='linhas'){
+    var li=Math.min(M.li||0,a.lines.length-1),l=a.lines[li];M.li=li;
+    h+='<p class="small muted">Hear the line, repeat it straight away out loud (copy the rhythm), then show it and say it once more.</p><div class="eyebrow">Line '+(li+1)+' of '+a.lines.length+' · '+esc(l.speaker)+'</div>'+
+      '<div class="card"><div class="row" style="gap:8px"><button class="btn pri" data-a="aulaline" data-v="play">▶ Play</button><button class="btn" data-a="aulaline" data-v="slow">Slow</button><span class="grow"></span>'+(M.ls?'':'<button class="btn" data-a="aulaline" data-v="show">Show</button>')+'</div>'+
+      (M.ls?'<div style="margin-top:10px"><b class="pt">'+esc(l.pt)+'</b><div class="small muted">'+esc(l.en)+'</div></div>':'')+'</div>'+
+      '<div class="row" style="gap:8px"><button class="btn grow" data-a="aulaline" data-v="prev"'+(li?'':' disabled')+'>‹ Back</button><button class="btn '+(M.ls?'pri ':'')+'grow" data-a="aulaline" data-v="next"'+(li<a.lines.length-1?'':' disabled')+'>Next line ›</button></div>';
+  }else if(T==='dita'){
+    var D=a.dita,di=Math.min(M.di||0,D.length),dl=a.lines[D[di]];
+    if(!M.dsc)M.dsc=[];
+    if(di>=D.length){var g=0,t=0;M.dsc.forEach(function(x){g+=x.got;t+=x.tot;});h+='<div class="card" style="text-align:center"><div class="big num">'+(t?Math.round(g/t*100):0)+'%</div><p class="muted">of words caught across '+D.length+' lines</p><button class="btn" data-a="aulad" data-v="again">Go again</button></div><p class="small muted">The red words are the ones your ear skips at speed. Listen for them on the full recording.</p>';}
+    else{h+='<p class="small muted">Type exactly what you hear. Replay as often as you like, use Slow if you need it. Type it with the keyboard, not dictation: the point is training your ear.</p><div class="eyebrow">Line '+(di+1)+' of '+D.length+' · '+esc(dl.speaker)+'</div>'+
+      '<div class="card"><div class="row" style="gap:8px"><button class="btn pri" data-a="aulad" data-v="play">▶ Play</button><button class="btn" data-a="aulad" data-v="slow">Slow</button></div>'+
+      (M.dr?'<div style="margin-top:10px;font-size:18px;line-height:1.5">'+M.dr.html+'</div><div class="small muted">'+esc(dl.en)+'</div><div class="small" style="margin-top:6px"><b>'+M.dr.got+' / '+M.dr.tot+'</b> words · you typed: <span class="muted">'+esc(M.dr.typed)+'</span></div>':
+      '<textarea id="dita" rows="2" lang="pt-BR" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" placeholder="Type what you hear…" style="margin-top:10px;width:100%"></textarea>')+'</div>'+
+      (M.dr?'<button class="btn pri wide" data-a="aulad" data-v="next">'+(di<D.length-1?'Next line ›':'See your score')+'</button>':'<button class="btn pri wide" data-a="aulad" data-v="check">Check</button>');}
+  }else if(T==='papel'){
+    var cast=aulaCast(a);if(!M.you)M.you=cast.you;var pi=Math.min(M.pi||0,a.lines.length);M.pi=pi;
+    h+='<p class="small muted">You\'re <b>'+esc(M.you)+'</b>. The others speak; on your lines you get the English. Say it in Portuguese out loud, then check.</p>';
+    var from=Math.max(0,pi-3);
+    h+='<div style="display:flex;flex-direction:column;gap:8px">'+a.lines.slice(from,pi).map(function(l){return '<div class="small"><span class="eyebrow">'+esc(l.speaker)+'</span><br>'+esc(l.pt)+'</div>';}).join('');
+    if(pi>=a.lines.length){h+='</div><div class="card" style="text-align:center"><div class="prompt">Scene done ✓</div><p class="muted">'+(M.pok||0)+' of your lines said without peeking'+'</p><div class="row" style="gap:8px;justify-content:center"><button class="btn" data-a="aulapart" data-v="again">Again</button>'+(cast.other.length?'<button class="btn" data-a="aulapart" data-v="swap">Play '+esc(M.you===cast.you?cast.other[0]:cast.you)+' instead</button>':'')+'</div></div>';}
+    else{var pl=a.lines[pi];
+      if(pl.speaker!==M.you){h+='<div class="card"><span class="eyebrow">'+esc(pl.speaker)+'</span><br><b class="pt">'+esc(pl.pt)+'</b><div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-a="aulapart" data-v="replay">▶ Again</button><button class="btn pri grow" data-a="aulapart" data-v="next">Next ›</button></div></div></div>';}
+      else{h+='<div class="card" style="border:2px solid var(--yellow,#ffd23f)"><span class="eyebrow">You · '+esc(pl.speaker)+'</span><div class="prompt" style="margin-top:4px">'+esc(pl.en)+'</div>'+
+        (M.ps?'<div class="row" style="gap:10px;margin-top:8px"><button class="play" data-a="aulapart" data-v="replay" aria-label="Play">'+ICON.play+'</button><b class="pt grow">'+esc(pl.pt)+'</b></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-a="aulapart" data-v="miss">Needed it</button><button class="btn pri grow" data-a="aulapart" data-v="ok">Said it ›</button></div>':
+        '<button class="btn pri wide" data-a="aulapart" data-v="show" style="margin-top:8px">Check</button>')+'</div></div>';}}
   }else if(T==='reconta'){
     h+='<div class="note"><span class="eyebrow">Your task</span><br>'+esc(a.retell)+'</div><p class="small muted">Say it out loud first, at least twice. Then dictate or type your best go for corrections. The fixes become drills.</p><div id="fres"></div>';
   }
   setBody(h);
+  if(T==='linhas'&&M.lauto!==M.li){M.lauto=M.li;aulaSayLine(a.lines[M.li]);}
+  if(T==='dita'&&a.dita[M.di||0]!=null&&!M.dr&&M.dauto!==(M.di||0)){M.dauto=M.di||0;aulaSayLine(a.lines[a.dita[M.di||0]]);}
+  if(T==='papel'&&M.pi<a.lines.length&&a.lines[M.pi].speaker!==M.you&&M.pauto!==M.pi){var pi0=M.pi;M.pauto=pi0;aulaSayLine(a.lines[pi0]).then(function(r){
+    /* the other speaker's line played: move straight on, unless he's left or replayed */
+    if(r!=null&&S.mode===M&&M.tab==='papel'&&M.pi===pi0){M.pi++;drawAula();}});}
   if(T==='ouvir'){if(epPlayer.src)drawPlayer();else if(!a.audio)$('#epaudio').innerHTML='<p class="small muted">The recording is still being made. Use the transcript lines for now.</p>';}
-  var last=cur.tabs[cur.tabs.length-1]===T,done=!!st[cur.k];
-  setFoot((T==='reconta'&&!M.checked?answerFoot('aularetell',''):'')+(last?(done?'<p class="small muted" style="text-align:center">'+esc(cur.lab)+' done ✓'+(M.stage<2?' · next stage tomorrow':'')+'</p>':'<button class="btn '+(T==='reconta'?'':'pri ')+'wide" data-a="aulafin" data-n="'+a.n+'" data-s="'+M.stage+'">Finish '+esc(cur.lab.split(' · ')[0])+'</button>'):'<button class="btn pri wide" data-a="aulatab" data-v="'+cur.tabs[cur.tabs.indexOf(T)+1]+'">Next: '+ATAB[cur.tabs[cur.tabs.indexOf(T)+1]]+'</button>'));
+  var last=tabs[tabs.length-1]===T,done=!!st[cur.k],nt=tabs[tabs.indexOf(T)+1];
+  setFoot((T==='reconta'&&!M.checked?answerFoot('aularetell',''):'')+(last?(done?'<p class="small muted" style="text-align:center">'+esc(cur.lab)+' done ✓'+(M.stage<2?' · next stage tomorrow':'')+'</p>':'<button class="btn '+(T==='reconta'?'':'pri ')+'wide" data-a="aulafin" data-n="'+a.n+'" data-s="'+M.stage+'">Finish '+esc(cur.lab.split(' · ')[0])+'</button>'):'<button class="btn '+(/^(lembra|linhas|dita|papel)$/.test(T)?'':'pri ')+'wide" data-a="aulatab" data-v="'+nt+'">Next: '+ATAB[nt]+'</button>'));
 }
 function aulaFinish(dd){
   dd=dd||{};var M=S.mode&&S.mode.k==='aula'?S.mode:null,n=+dd.n||(M&&M.a.n),stg=dd.s!=null&&dd.s!==''?+dd.s:(M?M.stage:Math.min(aulaStage(n),2)),cur=AST[stg];
@@ -1752,7 +1803,7 @@ function sendPaste(){
 
 /* the guided day */
 var DRILL_GOAL=25;
-var STEPS=[{k:'aula',lab:'Lesson stage',min:15},{k:'drill',lab:'Drills',min:10},{k:'fala',lab:'Fala livre',min:6},{k:'conv',lab:'Conversa',min:10}];
+var STEPS=[{k:'aula',lab:'Lesson stage',min:25},{k:'drill',lab:'Drills',min:10},{k:'fala',lab:'Fala livre',min:6},{k:'conv',lab:'Conversa',min:10}];
 function stepDone(k,d){d=d||theDay();return k==='aula'?(d.aula||0)>0||(aulaNow()&&aulaDone(aulaNow().n)&&!aulaNow().next):k==='drill'?!!d.r1||(d.drills||0)>=DRILL_GOAL:k==='fala'?(d.fala||0)>0:(d.chats||0)>0;}
 function nextStep(){var d=theDay();for(var i=0;i<STEPS.length;i++)if(!stepDone(STEPS[i].k,d))return STEPS[i];return null;}
 function runStep(s){if(!s){S.chain=false;closeMode();toast('Today\'s session is done ✓ Boa!');return;}
@@ -1817,7 +1868,20 @@ var A={
   convdone:function(){var x=theDay();if(!(x.chats>0)){x.chats=1;x.r2=1;S.days[x.date]=x;save('days/'+x.date,x);}next();},
   aula:function(d){S.chain=false;startAula(d.n);},
   aulatab:function(d){S.mode.tab=d.v;drawAula();},
-  aulastage:function(d){var M=S.mode,i=+d.v,st=aulaSt(M.a.n);if(i>0&&!st[AST[i-1].k]){toast('Finish '+AST[i-1].lab.split(' · ')[0]+' first.');return;}M.stage=i;M.tab=AST[i].tabs[0];drawAula();},
+  aulastage:function(d){var M=S.mode,i=+d.v,st=aulaSt(M.a.n);if(i>0&&!st[AST[i-1].k]){toast('Finish '+AST[i-1].lab.split(' · ')[0]+' first.');return;}M.stage=i;M.tab=aulaTabs(M.a,i)[0];drawAula();},
+  aularecall:function(d){var M=S.mode,v=d.v;if(v==='show'){M.rs=true;say(M.a.before[M.rq[0]].pt);}else if(v==='again'){M.rq=null;}else{var i=M.rq.shift();if(v==='ok'&&!M.rmiss[i])M.rok++;if(v==='miss'){M.rmiss[i]=1;M.rq.push(i);}M.rs=false;bump({speakSecs:4});}drawAula();},
+  aulaline:function(d){var M=S.mode,a=M.a;if(d.v==='play'||d.v==='slow'){aulaSayLine(a.lines[M.li],d.v==='slow');return;}if(d.v==='show'){M.ls=true;drawAula();return;}M.li=Math.max(0,Math.min(a.lines.length-1,M.li+(d.v==='next'?1:-1)));M.ls=false;if(d.v==='next')bump({speakSecs:5});drawAula();},
+  aulad:function(d){var M=S.mode,a=M.a,di=M.di||0,l=a.lines[a.dita[di]];
+    if(d.v==='play'||d.v==='slow'){aulaSayLine(l,d.v==='slow');return;}
+    if(d.v==='check'){var t=($('#dita')&&$('#dita').value||'').trim();if(!t){toast('Type what you heard first.');return;}var r=ditaMark(l.pt,t);r.typed=t;M.dr=r;M.dsc[di]=r;bump({listenSecs:20});drawAula();return;}
+    if(d.v==='again'){M.di=0;M.dsc=[];M.dr=null;M.dauto=-1;drawAula();return;}
+    M.di=di+1;M.dr=null;drawAula();},
+  aulapart:function(d){var M=S.mode,a=M.a,l=a.lines[M.pi];
+    if(d.v==='replay'){if(l)aulaSayLine(l);return;}
+    if(d.v==='show'){M.ps=true;aulaSayLine(l);drawAula();return;}
+    if(d.v==='again'||d.v==='swap'){if(d.v==='swap'){var c=aulaCast(a);M.you=M.you===c.you?c.other[0]:c.you;}M.pi=0;M.pok=0;M.ps=false;M.pauto=-1;drawAula();return;}
+    if(d.v==='ok')M.pok=(M.pok||0)+1;if(d.v==='ok'||d.v==='miss')bump({speakSecs:5});
+    M.pi++;M.ps=false;drawAula();},
   aulatog:function(d){S.mode[d.v]=!S.mode[d.v];drawAula();},
   aulaq:function(d){S.mode.shown[/^g/.test(d.i)?d.i:+d.i]=1;drawAula();},
   aulafin:function(d){aulaFinish(d);},

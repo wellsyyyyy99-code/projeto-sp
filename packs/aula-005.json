@@ -39,6 +39,14 @@
   {
    "pt": "Pode me deixar aqui",
    "en": "You can drop me here"
+  },
+  {
+   "pt": "Sinto falta",
+   "en": "I miss it"
+  },
+  {
+   "pt": "Sou fraco pra pimenta",
+   "en": "I can't handle spicy food"
   }
  ],
  "lines": [
@@ -65,7 +73,7 @@
   {
    "speaker": "motorista",
    "pt": "Sexta-feira, fim de tarde, e ainda vai cair um temporal. Olha o céu!",
-   "en": "Friday, late afternoon, and there's a downpour coming. Look at the sky!"
+   "en": "Friday, late afternoon, and there's a storm coming. Look at the sky!"
   },
   {
    "speaker": "george",
@@ -90,7 +98,7 @@
   {
    "speaker": "george",
    "pt": "Mais ou menos. Lá chove muito, mas é uma chuvinha. Aqui é um dilúvio!",
-   "en": "Sort of. It rains a lot, but it's drizzle. Here it's a flood!"
+   "en": "Sort of. It rains a lot there, but it's drizzle. Here it's a flood!"
   },
   {
    "speaker": "motorista",
@@ -119,13 +127,68 @@
   },
   {
    "speaker": "george",
-   "pt": "Boa dica. Ó, pode me deixar aqui na esquina, por favor.",
-   "en": "Good tip. Look, you can drop me here on the corner, please."
+   "pt": "E o senhor, é daqui mesmo, de São Paulo?",
+   "en": "And you, are you actually from here, São Paulo?"
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Não, sou da Bahia. Vim pra cá faz vinte anos, pra trabalhar.",
+   "en": "No, I'm from Bahia. I came here twenty years ago, to work."
+  },
+  {
+   "speaker": "george",
+   "pt": "Vinte anos! E sente falta da Bahia?",
+   "en": "Twenty years! And do you miss Bahia?"
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Muita. Do mar, da comida... Aqui é só trabalho, trabalho.",
+   "en": "A lot. The sea, the food... Here it's just work, work."
+  },
+  {
+   "speaker": "george",
+   "pt": "Eu ainda não fui pra Salvador, mas quero muito ir.",
+   "en": "I haven't been to Salvador yet, but I really want to go."
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Tem que ir! E tem que comer acarajé.",
+   "en": "You have to go! And you have to eat acarajé."
+  },
+  {
+   "speaker": "george",
+   "pt": "Nunca comi. É apimentado?",
+   "en": "I've never had it. Is it spicy?"
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Pode ser. Se você pede frio, vem sem pimenta.",
+   "en": "It can be. If you ask for it 'cold', it comes without chilli."
+  },
+  {
+   "speaker": "george",
+   "pt": "Boa. Então eu peço frio, que eu sou fraco pra pimenta.",
+   "en": "Good. Then I'll ask for it cold, because I can't handle spice."
+  },
+  {
+   "speaker": "motorista",
+   "pt": "Hahaha, igual todo gringo! Olha, tamo chegando. É aqui?",
+   "en": "Ha, like every foreigner! Look, we're nearly there. Is it here?"
+  },
+  {
+   "speaker": "george",
+   "pt": "Ó, pode me deixar aqui na esquina, por favor.",
+   "en": "Look, you can drop me here on the corner, please."
   },
   {
    "speaker": "motorista",
    "pt": "Beleza. Corre que já tá começando a chover! Boa tarde!",
-   "en": "Sure. Run, it's starting to rain! Good afternoon!"
+   "en": "Sure. Run, it's already starting to rain! Good afternoon!"
+  },
+  {
+   "speaker": "george",
+   "pt": "Valeu! Boa tarde pro senhor também.",
+   "en": "Thanks! Good afternoon to you too."
   }
  ],
  "sounds": [
@@ -143,6 +206,11 @@
    "written": "chuvinha",
    "said": "chuvinha",
    "tip": "'-inha/-inho' makes things small or friendly: chuvinha (drizzle), cafezinho."
+  },
+  {
+   "written": "estamos",
+   "said": "tamo",
+   "tip": "'Estamos' shrinks to 'tamo' in fast speech: tamo chegando, tamo junto."
   }
  ],
  "questions": [
@@ -161,6 +229,22 @@
   {
    "q": "What does the driver recommend?",
    "a": "The mortadella sandwich at the Mercadão."
+  },
+  {
+   "q": "Where is the driver from?",
+   "a": "Bahia."
+  },
+  {
+   "q": "How long has he lived in São Paulo?",
+   "a": "Twenty years."
+  },
+  {
+   "q": "What does he miss?",
+   "a": "The sea and the food."
+  },
+  {
+   "q": "How do you order acarajé without chilli?",
+   "a": "Ask for it 'frio' (cold)."
   }
  ],
  "retell": "Be the passenger: tell the driver where you're from, what you think of São Paulo, and ask for one tip. Out loud, 4–5 sentences.",
@@ -242,7 +326,28 @@
    {
     "en": "I've already eaten.",
     "pt": "Eu já comi."
+   },
+   {
+    "en": "I haven't been to Salvador yet.",
+    "pt": "Eu ainda não fui pra Salvador."
+   },
+   {
+    "en": "Have you eaten acarajé?",
+    "pt": "Você já comeu acarajé?"
+   },
+   {
+    "en": "Have you arrived yet?",
+    "pt": "Você já chegou?"
    }
   ]
- }
+ },
+ "dita": [
+  2,
+  9,
+  12,
+  16,
+  19
+ ],
+ "you": "george",
+ "v": 2
 }

@@ -181,7 +181,8 @@ def collect():
                       "audio": aud[0].name if aud else "", "before": x.get("before", []),
                       "lines": [{k: l[k] for k in ("speaker", "pt", "en") if l.get(k)} for l in x.get("lines", [])],
                       "sounds": x.get("sounds", []), "questions": x.get("questions", []), "retell": x.get("retell", ""),
-                      "fala": x.get("fala"), "scene": x.get("scene"), "grammar": x.get("grammar")})
+                      "fala": x.get("fala"), "scene": x.get("scene"), "grammar": x.get("grammar"),
+                      "dita": x.get("dita", []), "you": x.get("you", "george"), "v": x.get("v", 1)})
     AULAS[:] = aulas
     if SITS.exists():
         for st in _load(SITS).get("situations", []):

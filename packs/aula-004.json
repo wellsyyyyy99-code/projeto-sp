@@ -39,13 +39,21 @@
   {
    "pt": "Vai dar certo",
    "en": "It'll work out"
+  },
+  {
+   "pt": "Todo mundo morre de fome",
+   "en": "Everyone will be starving"
+  },
+  {
+   "pt": "O amigo secreto",
+   "en": "Secret Santa"
   }
  ],
  "lines": [
   {
    "speaker": "mãe",
    "pt": "Filha, a gente precisa decidir a ceia de Natal. Já é daqui a três semanas!",
-   "en": "Darling, we need to sort out Christmas Eve dinner. It's three weeks away!"
+   "en": "Darling, we need to decide on Christmas Eve dinner. It's three weeks away!"
   },
   {
    "speaker": "gabi",
@@ -65,7 +73,7 @@
   {
    "speaker": "mãe",
    "pt": "Mais ou menos. Eu tava pensando em fazer peru, arroz com passas e farofa.",
-   "en": "More or less. I was thinking of doing turkey, rice with raisins and farofa."
+   "en": "More or less. I was thinking of making turkey, rice with raisins and farofa."
   },
   {
    "speaker": "gabi",
@@ -85,32 +93,102 @@
   {
    "speaker": "mãe",
    "pt": "Nem ovo? Nossa, então a maionese tá fora.",
-   "en": "Not even eggs? Gosh, so the mayonnaise salad is out."
+   "en": "Not even eggs? Gosh, so the potato salad's out."
   },
   {
    "speaker": "gabi",
    "pt": "Pode fazer a maionese, mãe, ele come o peru e a farofa.",
-   "en": "You can make the potato salad, Mum, he'll eat the turkey and the farofa."
+   "en": "You can make the potato salad, Mum, he'll eat the turkey and farofa."
   },
   {
    "speaker": "mãe",
    "pt": "E a sobremesa? O pavê tem ovo...",
-   "en": "And dessert? The pavê has eggs..."
+   "en": "And dessert? The pavê has eggs in it..."
   },
   {
    "speaker": "gabi",
    "pt": "Faz um pudim pra todo mundo e uma salada de frutas pra ele.",
-   "en": "Make a flan for everyone and a fruit salad for him."
+   "en": "Make a pudim for everyone and a fruit salad for him."
   },
   {
    "speaker": "mãe",
    "pt": "Boa ideia. A salada de frutas fica por sua conta, então.",
-   "en": "Good idea. The fruit salad is up to you, then."
+   "en": "Good idea. The fruit salad's on you, then."
   },
   {
    "speaker": "gabi",
    "pt": "Fica por minha conta. E eu ajudo com o peru também.",
-   "en": "I'll do it. And I'll help with the turkey too."
+   "en": "Leave it to me. And I'll help with the turkey too."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "E bebida? O seu pai vai querer comprar aquele vinho caro de novo.",
+   "en": "And drinks? Your dad's going to want to buy that expensive wine again."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Deixa ele, mãe. É Natal! E o George gosta de cerveja, compra umas latinhas.",
+   "en": "Let him, Mum. It's Christmas! And George likes beer, buy a few cans."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Cerveja na ceia? Que coisa de inglês!",
+   "en": "Beer at Christmas dinner? How English!"
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Hahaha, mãe! Lá na Inglaterra eles bebem cerveja com tudo.",
+   "en": "Ha, Mum! In England they drink beer with everything."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Tá bom. E a que horas a gente vai comer?",
+   "en": "Fine. And what time are we going to eat?"
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Meia-noite, como sempre, né?",
+   "en": "Midnight, as always, right?"
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Meia-noite. Mas o pessoal chega lá pelas nove.",
+   "en": "Midnight. But everyone arrives around nine."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Então a gente tem que ter uns petiscos antes, senão todo mundo morre de fome.",
+   "en": "So we need some snacks before, otherwise everyone will be starving."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Verdade. Faço umas coxinhas... ah, não, coxinha às vezes tem queijo.",
+   "en": "True. I'll make some coxinhas... oh no, coxinhas sometimes have cheese."
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Faz só de frango, sem catupiry. Ele vai amar.",
+   "en": "Just make chicken ones, without catupiry. He'll love them."
+  },
+  {
+   "speaker": "mãe",
+   "pt": "E o amigo secreto? O George vai participar?",
+   "en": "And Secret Santa? Is George going to take part?"
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Vai! Eu já falei pra ele. O limite é cem reais, né?",
+   "en": "Yes! I've already told him. The limit's a hundred reais, right?"
+  },
+  {
+   "speaker": "mãe",
+   "pt": "Cem reais. E ninguém pode contar quem tirou!",
+   "en": "A hundred reais. And nobody can say who they got!"
+  },
+  {
+   "speaker": "gabi",
+   "pt": "Pode deixar, mãe. Ninguém vai contar.",
+   "en": "Don't worry, Mum. Nobody will tell."
   },
   {
    "speaker": "mãe",
@@ -138,6 +216,11 @@
    "written": "tava",
    "said": "tava",
    "tip": "'Estava' is 'tava' in speech: eu tava pensando = I was thinking."
+  },
+  {
+   "written": "meia-noite",
+   "said": "meia-noitchi",
+   "tip": "Final 'te' sounds like 'tchi': noitchi, leitchi, partchi."
   }
  ],
  "questions": [
@@ -156,6 +239,22 @@
   {
    "q": "What will Gabi make?",
    "a": "A fruit salad, and she'll help with the turkey."
+  },
+  {
+   "q": "What does Gabi's dad always want to buy?",
+   "a": "That expensive wine."
+  },
+  {
+   "q": "What time do they eat, and when do people arrive?",
+   "a": "They eat at midnight; people arrive around nine."
+  },
+  {
+   "q": "What snacks will Mum make?",
+   "a": "Chicken coxinhas, without catupiry (cheese)."
+  },
+  {
+   "q": "What's the Secret Santa limit?",
+   "a": "A hundred reais."
   }
  ],
  "retell": "Imagine you're at the table: thank Gabi's mum for the dinner and say what you liked most, out loud, in 3–4 sentences.",
@@ -237,7 +336,28 @@
    {
     "en": "We're going to travel in January.",
     "pt": "A gente vai viajar em janeiro."
+   },
+   {
+    "en": "We're going to eat at midnight.",
+    "pt": "A gente vai comer à meia-noite."
+   },
+   {
+    "en": "I'm going to buy some beers.",
+    "pt": "Eu vou comprar umas cervejas."
+   },
+   {
+    "en": "Are you going to take part?",
+    "pt": "Você vai participar?"
    }
   ]
- }
+ },
+ "dita": [
+  2,
+  7,
+  15,
+  21,
+  26
+ ],
+ "you": "gabi",
+ "v": 2
 }
