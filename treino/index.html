@@ -1482,9 +1482,39 @@ function falaCheck(){
     var fx=(r&&r.fixes||[]).filter(function(f){return f&&f.ok&&realFix(f.said||'',f.ok);}).slice(0,3);
     fx.forEach(function(f){addMistake({said:f.said,ok:f.ok,en:f.en,why:f.why,type:'grammar'},'fala');});if(fx.length)saveSrs();
     var h='<div class="eyebrow">Corrections</div>'+(fx.length?fx.map(function(f){return '<div class="fix" style="align-self:stretch;max-width:none"><s>'+esc(f.said)+'</s> → <b>'+esc(f.ok)+'</b><br><span class="muted">'+esc(f.why||'')+'</span></div>';}).join(''):'<p>Nothing big to fix. Boa!</p>')+
-      (r&&r.better?'<div class="eyebrow" style="margin-top:8px">How a Paulistano would say it</div><div class="row"><button class="play" data-a="say" data-t="'+esc(r.better)+'" aria-label="Play">'+ICON.play+'</button><div class="grow">'+esc(r.better)+'</div></div><p class="small muted">Read it aloud once. The fixes come back as drills.</p>':'');
-    $('#fres').innerHTML=h;setFoot('<button class="btn pri wide" data-a="next">'+(S.chain==='today'?'Continue':'Done')+'</button>');
+      (r&&r.better?'<div class="eyebrow" style="margin-top:8px">How a Paulistano would say it</div><div class="row"><button class="play" data-a="say" data-t="'+esc(r.better)+'" aria-label="Play">'+ICON.play+'</button><div class="grow">'+esc(r.better)+'</div></div>':'');
+    M.fx=fx;M.better=r&&r.better||'';
+    $('#fres').innerHTML=h+'<p class="small muted">Now lock it in: fix the mistakes out loud, shadow the natural version, then one last go. About 5 minutes.</p>';
+    setFoot('<button class="btn pri wide" data-a="falapost" data-v="start">Fix it now ›</button><button class="btn wide" data-a="next" style="margin-top:6px">Skip</button>');
   },function(){toast('Couldn\'t check that just now.');setFoot(answerFoot('falacheck',''));});
+}
+
+/* after the corrections: fix them out loud, shadow the natural version, one last short go */
+function falaSentences(t){return (String(t||'').match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim();}).filter(function(x){return x.length>1;});}
+function drawFalaPost(){
+  var M=S.mode,P=M.post,h='',f='';clearInterval(M.lt);
+  if(P.st==='fix'){
+    if(!P.q.length){P.st=M.better?'shadow':'last';P.i=0;return drawFalaPost();}
+    var x=M.fx[P.q[0]];
+    h='<div class="eyebrow">1 · Fix it now · '+(M.fx.length-P.q.length+1)+' of '+M.fx.length+'</div><div class="card"><div class="small muted">You said: <s>'+esc(x.said)+'</s></div><div class="prompt" style="margin-top:6px">'+esc(x.en||x.why||'Say it correctly')+'</div>'+
+      (P.sh?'<div class="row" style="gap:10px;margin-top:8px"><button class="play" data-a="say" data-t="'+esc(x.ok)+'" aria-label="Play">'+ICON.play+'</button><b class="pt grow">'+esc(x.ok)+'</b></div><div class="small muted">'+esc(x.why||'')+'</div>':'<p class="small muted">Say the correct version out loud, then check.</p>')+'</div>';
+    f=P.sh?'<div class="row" style="gap:8px"><button class="btn grow" data-a="falapost" data-v="miss">Not yet</button><button class="btn pri grow" data-a="falapost" data-v="ok">Got it</button></div>':'<button class="btn pri wide" data-a="falapost" data-v="show">Check</button>';
+  }else if(P.st==='shadow'){
+    var ss=falaSentences(M.better);if(P.i>=ss.length){P.st='last';return drawFalaPost();}
+    h='<div class="eyebrow">2 · Shadow it · sentence '+(P.i+1)+' of '+ss.length+'</div><p class="small muted">Listen, then say it straight away, copying the rhythm. Play it again and speak along with it.</p><div class="card"><b class="pt" style="font-size:20px">'+esc(ss[P.i])+'</b><div class="row" style="gap:8px;margin-top:10px"><button class="btn pri" data-a="falapost" data-v="play">▶ Play</button><button class="btn" data-a="falapost" data-v="slow">Slow</button></div></div>';
+    f='<button class="btn pri wide" data-a="falapost" data-v="snext">'+(P.i<ss.length-1?'Next sentence ›':'Last go ›')+'</button>';
+    if(P.auto!==P.i){P.auto=P.i;say(ss[P.i]);}
+  }else if(P.st==='last'){
+    h='<div class="eyebrow">3 · Last go · 45 seconds</div><div class="prompt">'+esc(M.tp.pt)+'</div><p class="small muted">The whole talk once more, using the fixes. Don\'t look at the text.</p>'+
+      (M.fx.length?'<div class="chips">'+M.fx.map(function(x){return '<span class="chip">'+esc(x.ok)+'</span>';}).join('')+'</div>':'')+
+      '<div class="big num" id="lastt" style="text-align:center;margin-top:14px">'+(P.left)+'s</div>';
+    f=P.run?'<button class="btn wide" data-a="falapost" data-v="stop">Done</button>':'<button class="btn pri wide" data-a="falapost" data-v="go">Start 45 seconds</button><button class="btn wide" data-a="falapost" data-v="end" style="margin-top:6px">Skip</button>';
+    if(P.run)M.lt=setInterval(function(){if(S.mode!==M){clearInterval(M.lt);return;}P.left--;var el=$('#lastt');if(el)el.textContent=Math.max(0,P.left)+'s';if(P.left<=0){clearInterval(M.lt);beep();P.run=false;P.st='done';bump({speakSecs:45});drawFalaPost();}},1000);
+  }else{
+    h='<div class="card" style="text-align:center"><div class="prompt">Fala livre done ✓</div><p class="muted">'+(M.fx.length?'The fixes come back in your drills over the next few days.':'Nice talk.')+'</p></div>';
+    f='<button class="btn pri wide" data-a="next">'+(S.chain==='today'?'Continue':'Done')+'</button>';
+  }
+  setBody(h);setFoot(f);
 }
 
 /* ---------- hands-free shadowing playlist (train, gym, walking) ---------- */
@@ -1894,6 +1924,16 @@ var A={
   falago:function(){falaGo();},
   falastop:function(){falaStop(false);},
   falacheck:function(){falaCheck();},
+  falapost:function(d){var M=S.mode,P=M.post,v=d.v;
+    if(v==='start'){M.post={st:M.fx&&M.fx.length?'fix':(M.better?'shadow':'last'),q:(M.fx||[]).map(function(x,i){return i;}),miss:{},sh:false,i:0,left:45,run:false};return drawFalaPost();}
+    if(v==='show'){P.sh=true;say(M.fx[P.q[0]].ok);}
+    else if(v==='ok'||v==='miss'){var i=P.q.shift();if(v==='miss'&&!P.miss[i]){P.miss[i]=1;P.q.push(i);}P.sh=false;bump({speakSecs:5});}
+    else if(v==='play'||v==='slow'){say(falaSentences(M.better)[P.i],v==='slow'?0.75:null);return;}
+    else if(v==='snext'){P.i++;bump({speakSecs:6});}
+    else if(v==='go'){P.run=true;P.left=45;}
+    else if(v==='stop'){P.run=false;bump({speakSecs:Math.max(0,45-P.left)});P.st='done';}
+    else if(v==='end'){P.st='done';}
+    drawFalaPost();},
   shadow:function(){S.chain=false;startShadow();},
   shplay:function(){var M=S.mode;if(!M)return;M.play=!M.play;if(M.play){drawShadow();shadowLoop();}else{M.tok++;stopAudio();drawShadow();}},
   shnext:function(){var M=S.mode;if(!M)return;M.tok=(M.tok||0)+1;stopAudio();M.i=Math.min(M.lines.length-1,M.i+1);drawShadow();if(M.play)shadowLoop();},
