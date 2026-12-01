@@ -295,6 +295,24 @@
    "Say where you're from and compare the weather",
    "Give your opinion of São Paulo",
    "Ask for and react to a tip (já ouvi falar, vale a pena?)"
+  ],
+  "prep": [
+   [
+    "Boa tarde! Pra Vila Madalena, por favor.",
+    "Pode me deixar aqui na esquina."
+   ],
+   [
+    "Sou da Inglaterra, moro perto de Londres.",
+    "Lá chove muito, mas é uma chuvinha. Aqui é um dilúvio!"
+   ],
+   [
+    "Tô adorando São Paulo.",
+    "O pessoal é muito simpático e a comida é incrível."
+   ],
+   [
+    "O que o senhor recomenda?",
+    "Já ouvi falar! Vale a pena?"
+   ]
   ]
  },
  "grammar": {

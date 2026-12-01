@@ -310,6 +310,25 @@
    "Say what you did on Sunday",
    "Ask Rafa about his weekend",
    "React to his story (que sorte!, sério?)"
+  ],
+  "prep": [
+   [
+    "No sábado eu fui pra academia e depois…",
+    "À noite eu saí com uns amigos."
+   ],
+   [
+    "No domingo eu fiquei em casa e…",
+    "Eu assisti uma série / Eu estudei português."
+   ],
+   [
+    "E você, fez o quê no fim de semana?",
+    "E aí, foi bom?"
+   ],
+   [
+    "Que sorte!",
+    "Sério? Que legal!",
+    "Nossa, que pena."
+   ]
   ]
  },
  "grammar": {

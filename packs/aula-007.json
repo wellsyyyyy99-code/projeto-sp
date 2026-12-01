@@ -290,6 +290,24 @@
    "Ask the rent and what's included",
    "Point out something you don't like (só que...)",
    "Try to negotiate (dá pra...?) and say you'll think about it"
+  ],
+  "prep": [
+   [
+    "Quantos quartos tem?",
+    "Posso ver o quarto?"
+   ],
+   [
+    "Quanto é o aluguel?",
+    "O condomínio tá incluso?"
+   ],
+   [
+    "Gostei, só que a rua é bem barulhenta.",
+    "É menor do que eu pensei."
+   ],
+   [
+    "Dá pra negociar o valor?",
+    "Vou pensar e te falo."
+   ]
   ]
  },
  "grammar": {

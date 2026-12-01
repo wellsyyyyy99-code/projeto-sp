@@ -300,6 +300,24 @@
    "Describe a symptom with 'tô com' and say since when",
    "Choose a time",
    "Ask how much it costs"
+  ],
+  "prep": [
+   [
+    "Bom dia. Eu queria marcar uma consulta, por favor.",
+    "Eu queria ver um clínico geral."
+   ],
+   [
+    "Tô com dor de garganta / febre / dor de cabeça.",
+    "Faz dois dias que eu tô assim."
+   ],
+   [
+    "Às dez e meia tá ótimo.",
+    "Amanhã de manhã dá?"
+   ],
+   [
+    "Quanto fica a consulta?",
+    "Dá pra pagar no cartão?"
+   ]
   ]
  },
  "grammar": {

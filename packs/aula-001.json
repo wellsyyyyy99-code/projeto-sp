@@ -310,6 +310,25 @@
    "Say you're in a hurry or late",
    "Answer what you do for work",
    "Ask how much it is and pay by card"
+  ],
+  "prep": [
+   [
+    "Me vê um pingado e um pão na chapa, por favor.",
+    "E me vê uma água sem gás pra levar."
+   ],
+   [
+    "Tô meio atrasado hoje.",
+    "É que eu tô com pressa, então quero uma coisa rápida."
+   ],
+   [
+    "Trabalho com câmbio.",
+    "Cuido do relacionamento com os bancos.",
+    "É puxado, mas eu gosto."
+   ],
+   [
+    "Quanto deu tudo?",
+    "Pode passar no débito?"
+   ]
   ]
  },
  "grammar": {

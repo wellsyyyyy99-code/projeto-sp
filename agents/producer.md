@@ -25,7 +25,7 @@ when he's in the scene, otherwise the main speaker), `dita` (5 line indexes, 0-b
 lines, 8–16 words, with numbers, contractions or linked sounds; not the first line),
 `retell` (an English speaking task that makes him reuse the phrases about his own life).
 Also: `fala` {`pt`, `en`, `frames` (6 sentence starters for that topic, e.g. "Eu acordo às…"), `model` (6 {`pt`,`en`}: a short example answer at his level, true to his life)}: a Fala livre topic about George's own life;
-`scene` {`char` (a VOICES speaker), `place` (Portuguese), `brief` (English), `goals` (4 English goals he must do)}:
+`scene` {`char` (a VOICES speaker), `place` (Portuguese), `brief` (English), `goals` (4 English goals he must do), `prep` (for each goal, 2–3 short Portuguese sentence frames he could say, at his level, true to his life)}:
 a role-play continuing the lesson's situation; `grammar` {`title`, `rule` (2–3 plain English sentences),
 `examples` (3 {`pt`,`en`} taken from or close to the dialogue), `practice` (6 {`en`,`pt`} to say aloud, each a different sentence from the `before` phrases)}: ONE point
 that the dialogue uses heavily, in a sensible order across lessons (don't repeat a point from the last 10 lessons).

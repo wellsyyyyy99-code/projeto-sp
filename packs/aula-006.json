@@ -295,6 +295,24 @@
    "Explain what you need from her team",
    "Agree a time (mention the time difference)",
    "Close the call politely"
+  ],
+  "prep": [
+   [
+    "Oi, Bia! Tá me ouvindo?",
+    "Vamos direto ao ponto?"
+   ],
+   [
+    "A gente precisa dos dados de conexão até sexta.",
+    "O pessoal de TI ficou de mandar, né?"
+   ],
+   [
+    "Pra mim, às duas da tarde é melhor. Pra vocês são onze.",
+    "Que horas fica bom pra você?"
+   ],
+   [
+    "Então tá. Te mando um e-mail hoje.",
+    "Obrigado, Bia, foi ótimo. Até amanhã!"
+   ]
   ]
  },
  "grammar": {
