@@ -226,6 +226,12 @@
    "en": "I'm learning Portuguese because my girlfriend is Brazilian."
   },
   {
+   "id": "m1e53a174",
+   "k": "mistake",
+   "pt": "Depois a Gabi e eu vamos viajar pro Rio.",
+   "en": "Then Gabi and I are going to travel to Rio."
+  },
+  {
    "id": "m20",
    "k": "mistake",
    "pt": "O Spurs perde muito.",
@@ -284,6 +290,18 @@
    "en": "Do you have a girlfriend?"
   },
   {
+   "id": "m272bb6f7",
+   "k": "mistake",
+   "pt": "Acordei tarde, então tô atrasado pro trabalho",
+   "en": "I woke up late, so I'm late for work"
+  },
+  {
+   "id": "m27e1042c",
+   "k": "mistake",
+   "pt": "pego o trem às 7h00, levo 45 minutos",
+   "en": "I catch the train at 7:00, it takes 45 minutes"
+  },
+  {
    "id": "m30dc0fc0",
    "k": "mistake",
    "pt": "Eu ganhei, claro!",
@@ -318,6 +336,24 @@
    "k": "mistake",
    "pt": "Tô aprendendo porque a minha namorada é brasileira.",
    "en": "I'm learning because my girlfriend is Brazilian."
+  },
+  {
+   "id": "m42cab653",
+   "k": "mistake",
+   "pt": "depois trabalho o dia inteiro",
+   "en": "after that I work all day"
+  },
+  {
+   "id": "m502c3ad4",
+   "k": "mistake",
+   "pt": "E fui pra academia todo dia.",
+   "en": "And I went to the gym every day."
+  },
+  {
+   "id": "m503d8b71",
+   "k": "mistake",
+   "pt": "Arrumei a minha casa e visitei a minha família.",
+   "en": "I tidied my house and visited my family."
   },
   {
    "id": "m52a631b4",
@@ -392,6 +428,12 @@
    "en": "I'm not going to the gym because today is my rest day."
   },
   {
+   "id": "m7cd0e41a",
+   "k": "mistake",
+   "pt": "Mais nada, foi uma semana normal.",
+   "en": "Nothing else, it was a normal week."
+  },
+  {
    "id": "m7d002753",
    "k": "mistake",
    "pt": "Feliz Natal pra você também! Tchau!",
@@ -416,6 +458,12 @@
    "en": "I needed to tidy the house, but I didn't because I'm lazy."
   },
   {
+   "id": "m892e17e6",
+   "k": "mistake",
+   "pt": "Eu entendo mais do que eu falo.",
+   "en": "I understand more than I speak."
+  },
+  {
    "id": "m8ac8d2c7",
    "k": "mistake",
    "pt": "Pode repetir, por favor?",
@@ -426,6 +474,18 @@
    "k": "mistake",
    "pt": "Não gosto de peixe, nem de queijo, nem de ovo.",
    "en": ""
+  },
+  {
+   "id": "m8ec4f31d",
+   "k": "mistake",
+   "pt": "Me vê um pingado e um pão na chapa",
+   "en": "Can I get a coffee with milk and toast"
+  },
+  {
+   "id": "m8f41c865",
+   "k": "mistake",
+   "pt": "Hoje não, quero outra coisa",
+   "en": "Not today, I want something else"
   },
   {
    "id": "m9314c8cc",
@@ -464,6 +524,12 @@
    "en": "I think it's Maddison."
   },
   {
+   "id": "ma528d141",
+   "k": "mistake",
+   "pt": "No fim de semana eu visitei minha família",
+   "en": "At the weekend I visited my family"
+  },
+  {
    "id": "ma8104988",
    "k": "mistake",
    "pt": "A Gabi vai me contar.",
@@ -482,10 +548,22 @@
    "en": "I didn't have many meetings, but I got loads of emails."
   },
   {
+   "id": "mb21b3695",
+   "k": "mistake",
+   "pt": "A gente se conheceu em fevereiro e viajou pra Paris.",
+   "en": "We met in February and travelled to Paris."
+  },
+  {
    "id": "mb479dca1",
    "k": "mistake",
    "pt": "Normalmente tomo, sim.",
    "en": "Yes, I usually have one (drink coffee)."
+  },
+  {
+   "id": "mb4d80124",
+   "k": "mistake",
+   "pt": "Chego no trabalho às dez pra oito",
+   "en": "I arrive at work at 7:50"
   },
   {
    "id": "mb65a597b",
@@ -504,6 +582,12 @@
    "k": "mistake",
    "pt": "E aí, Rafa, obrigado.",
    "en": "Hey, Rafa, thanks."
+  },
+  {
+   "id": "mbc0506f6",
+   "k": "mistake",
+   "pt": "Nossa, que barato! Valeu!",
+   "en": "Wow, that's cheap! Thanks!"
   },
   {
    "id": "mbfb4c801",
