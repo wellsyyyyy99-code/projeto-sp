@@ -64,10 +64,22 @@
    "en": "On Fridays I work from home."
   },
   {
+   "id": "m08562ef7",
+   "k": "mistake",
+   "pt": "fico no trabalho até as 9h",
+   "en": "I stay at work until 9"
+  },
+  {
    "id": "m09",
    "k": "mistake",
    "pt": "Como se diz isso em inglês?",
    "en": "How do you say that in English?"
+  },
+  {
+   "id": "m096495c7",
+   "k": "mistake",
+   "pt": "eu pego o trem",
+   "en": "I take the train"
   },
   {
    "id": "m09ef556b",
@@ -106,6 +118,12 @@
    "k": "mistake",
    "pt": "Não, mais nada, obrigado.",
    "en": ""
+  },
+  {
+   "id": "m11b8f22d",
+   "k": "mistake",
+   "pt": "Me vê uma água sem gás pra viagem também",
+   "en": "Can I get a still water to go as well"
   },
   {
    "id": "m11c79d3a",
@@ -302,6 +320,12 @@
    "en": "I catch the train at 7:00, it takes 45 minutes"
   },
   {
+   "id": "m2e92a575",
+   "k": "mistake",
+   "pt": "Valeu, bom dia pra você!",
+   "en": "Thanks, have a good day!"
+  },
+  {
    "id": "m30dc0fc0",
    "k": "mistake",
    "pt": "Eu ganhei, claro!",
@@ -378,6 +402,12 @@
    "k": "mistake",
    "pt": "Prefiro trabalhar de casa porque durmo mais.",
    "en": "I prefer working from home because I sleep more."
+  },
+  {
+   "id": "m5c92e962",
+   "k": "mistake",
+   "pt": "Tô atrasado hoje, então pode ser rapidinho?",
+   "en": "I'm late today, so can it be quick?"
   },
   {
    "id": "m5d94d203",
@@ -596,6 +626,12 @@
    "en": "Yesterday work was easy."
   },
   {
+   "id": "mc234d3a7",
+   "k": "mistake",
+   "pt": "Foi tranquilo, nada de especial",
+   "en": "It was chilled, nothing special"
+  },
+  {
    "id": "mc7138943",
    "k": "mistake",
    "pt": "Como assim, sete ondas? O que é isso?",
@@ -612,6 +648,12 @@
    "k": "mistake",
    "pt": "Eu comi muita comida não saudável, mas amanhã vai ser melhor.",
    "en": "I ate a lot of unhealthy food, but tomorrow will be better."
+  },
+  {
+   "id": "mcc1e821f",
+   "k": "mistake",
+   "pt": "chego às 8h",
+   "en": "I arrive at 8"
   },
   {
    "id": "mcd982ebd",
@@ -648,6 +690,12 @@
    "k": "mistake",
    "pt": "Vou pra pizzaria.",
    "en": "I'm going to the pizzeria."
+  },
+  {
+   "id": "me8782d18",
+   "k": "mistake",
+   "pt": "Só isso, obrigado",
+   "en": "That's all, thanks"
   },
   {
    "id": "mec9a90a6",

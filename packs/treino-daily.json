@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Terça-feira, hein? Bom dia!",
-      "en": "Hey, sufferer! Tuesday, eh? Good morning!"
+      "pt": "Bom dia, sofredor! Quarta-feira já, hein?",
+      "en": "Morning, sufferer! Wednesday already, eh?"
      },
      {
-      "pt": "Hoje de manhã eu passei na padaria do Seu Zé, e ele já falou: o de sempre?",
-      "en": "This morning I stopped by Seu Zé's bakery, and he already said: the usual?"
+      "pt": "Hoje a padaria tava cheia de novo, mas o Seu Zé guardou um pão na chapa pra mim.",
+      "en": "The bakery was packed again today, but Seu Zé saved me a toasted roll."
      },
      {
-      "pt": "Eu tô atrasado, então pedi um pingado e um pão na chapa.",
-      "en": "I'm late, so I ordered a pingado and a toasted roll."
+      "pt": "Eu perguntei: pode passar no débito? E ele falou: hoje é por conta da casa!",
+      "en": "I asked: can you put it on debit? And he said: today it's on the house!"
      },
      {
-      "pt": "A semana tá puxada, mas pelo menos o café é bom!",
-      "en": "The week is tough, but at least the coffee is good!"
+      "pt": "Aí eu falei: então fica pra próxima, Seu Zé. Amanhã eu pago!",
+      "en": "So I said: then next time, Seu Zé. Tomorrow I'll pay!"
      }
     ],
     "q": {
-     "pt": "Na padaria, o Seu Zé pergunta como cê vai pagar. Cê responde o quê?",
-     "en": "At the bakery, Seu Zé asks how you're paying. What do you say?"
+     "pt": "Na padaria tem brigadeiro e coxinha. Cê pede o quê pro Seu Zé?",
+     "en": "The bakery has brigadeiro and coxinha. What do you ask Seu Zé for?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Na padaria, o Seu Zé falou \"por conta da casa\" e o George ficou feliz. E o seu dia hoje? Escreve três frases no passado: \"Hoje eu fui… / Hoje eu tava atrasado… / Hoje tava puxado…\"",
-    "en": "At the bakery, Seu Zé said \"on the house\" and George was happy. And your day today? Write three sentences in the past tense: \"Today I went… / Today I was late… / Today was tough…\""
+    "pt": "Hoje a padaria tava cheia e o Seu Zé guardou um pão pro George. E o seu dia? Escreve três frases no passado e usa \"tava cheio\" ou \"fica pra próxima\": \"Hoje eu fui… / Ontem tava cheio… / Hoje foi puxado…\"",
+    "en": "Today the bakery was packed and Seu Zé saved George a roll. And your day? Write three sentences in the past tense and use \"it was busy\" or \"next time\": \"Today I went… / Yesterday was busy… / Today was tough…\""
    }
   }
  ]
