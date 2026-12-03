@@ -1611,6 +1611,10 @@ function viewOuvir(){
 
 /* ---------- Aulas: one dense listening lesson, worked through over about three days ---------- */
 var AST=[{k:'s1',lab:'Day 1 · Get the gist',tabs:['antes','lembra','ouvir','perguntas']},{k:'s2',lab:'Day 2 · Every word',tabs:['texto','linhas','dita','gramatica','soa','ouvir']},{k:'s3',lab:'Day 3 · Make it yours',tabs:['ouvir','papel','reconta']}];
+var AULA_KEEP=['tab','shown','vis','rq','rok','rmiss','li','di','dsc','pi','pok','you','pt','en'];
+var aulaSaveT=0;
+function aulaSave(){var M=S.mode;if(!M||M.k!=='aula')return;var o={n:M.a.n,stage:M.stage,d:today(),t:Date.now()};AULA_KEEP.forEach(function(k){if(M[k]!=null)o[k]=M[k];});
+  S.prefs.aulaProg=un(o);clearTimeout(aulaSaveT);aulaSaveT=setTimeout(function(){save('me/prefs',S.prefs);},1500);try{LS.set('aulaProg',S.prefs.aulaProg);}catch(e){}}
 var ATAB={gramatica:'Grammar',antes:'Phrases',lembra:'Recall',ouvir:'Listen',perguntas:'Questions',texto:'Transcript',linhas:'Line by line',dita:'Dictation',soa:'How it sounds',papel:'Play a part',reconta:'Retell'};
 function aulaTabs(a,stg){return AST[stg].tabs.filter(function(t){return t==='dita'?(a.dita||[]).length>0:t==='lembra'?(a.before||[]).length>0:true;});}
 /* the speakers in a lesson, the one George plays first */
@@ -1633,7 +1637,10 @@ function aulaById(n){return (S.aulas||[]).filter(function(a){return a.n===+n;})[
 function startAula(n){
   var a=aulaById(n);if(!a){toast('That lesson isn\'t ready yet.');return;}
   var stg=Math.min(aulaStage(a.n),2);
-  S.mode={k:'aula',a:a,stage:stg,tab:aulaTabs(a,stg)[0],pt:true,en:false,shown:{}};
+  S.mode={k:'aula',a:a,stage:stg,tab:aulaTabs(a,stg)[0],pt:true,en:false,shown:{},vis:{}};
+  /* pick up where he left off in this lesson stage */
+  var pg=S.prefs.aulaProg,pl=null;try{pl=LS.get('aulaProg');}catch(e){}if(pl&&(!pg||(pl.t||0)>(pg.t||0)))pg=pl;if(pg&&pg.n===a.n&&pg.stage===stg){AULA_KEEP.forEach(function(k){if(pg[k]!=null)S.mode[k]=un(pg[k]);});if(aulaTabs(a,stg).indexOf(S.mode.tab)<0)S.mode.tab=aulaTabs(a,stg)[0];S.mode.resumed=1;}
+  if(S.mode.resumed)setTimeout(function(){toast('Picked up where you left off.');},300);
   openMode('Aula '+a.n+' · '+a.title,'','');drawAula();
   if(a.audio)fetch('aula/'+a.audio).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
     if(!S.mode||S.mode.a!==a)return;if(epUrl)URL.revokeObjectURL(epUrl);epUrl=URL.createObjectURL(b);epPlayer.src=epUrl;epPlayer.playbackRate=S.prefs.epRate||1;drawPlayer();
@@ -1642,7 +1649,7 @@ function startAula(n){
 function drawAula(){
   var M=S.mode,a=M.a,st=aulaSt(a.n),cur=AST[M.stage],tabs=aulaTabs(a,M.stage),h='';
   h+='<div class="chips">'+AST.map(function(s,i){var ok=!!st[s.k];return '<button class="pill '+(ok?'good':i===M.stage?'warn':'off')+'" data-a="aulastage" data-v="'+i+'" style="border:0">'+(ok?'✓ ':'')+esc(s.lab)+'</button>';}).join('')+'</div>';
-  h+='<div class="row" style="gap:6px;flex-wrap:wrap">'+tabs.map(function(t){return '<button class="btn'+(M.tab===t?' pri':'')+'" data-a="aulatab" data-v="'+t+'" style="padding:8px 12px;min-height:40px">'+ATAB[t]+'</button>';}).join('')+'</div>';
+  h+='<div class="row" style="gap:6px;flex-wrap:wrap">'+tabs.map(function(t){return '<button class="btn'+(M.tab===t?' pri':'')+'" data-a="aulatab" data-v="'+t+'" style="padding:8px 12px;min-height:40px">'+(M.vis&&M.vis[t]&&M.tab!==t?'✓ ':'')+ATAB[t]+'</button>';}).join('')+'</div>';
   var T=M.tab;
   if(T==='antes'){
     h+='<p class="muted">'+esc(a.intro)+'</p><div class="eyebrow">Phrases you\'ll hear · say each one out loud</div>'+a.before.map(function(c){return '<div class="row"><button class="play" data-a="say" data-t="'+esc(c.pt)+'" aria-label="Play">'+ICON.play+'</button><div class="grow"><b>'+esc(c.pt)+'</b><br><span class="small muted">'+esc(c.en)+'</span></div></div>';}).join('')+
@@ -1697,6 +1704,7 @@ function drawAula(){
     h+='<div class="note"><span class="eyebrow">Your task</span><br>'+esc(a.retell)+'</div><p class="small muted">Say it out loud first, at least twice. Then dictate or type your best go for corrections. The fixes become drills.</p><div id="fres"></div>';
   }
   setBody(h);
+  aulaSave();
   if(T==='linhas'&&M.lauto!==M.li){M.lauto=M.li;aulaSayLine(a.lines[M.li]);}
   if(T==='dita'&&a.dita[M.di||0]!=null&&!M.dr&&M.dauto!==(M.di||0)){M.dauto=M.di||0;aulaSayLine(a.lines[a.dita[M.di||0]]);}
   if(T==='papel'&&M.pi<a.lines.length&&a.lines[M.pi].speaker!==M.you&&M.pauto!==M.pi){var pi0=M.pi;M.pauto=pi0;aulaSayLine(a.lines[pi0]).then(function(r){
@@ -1709,7 +1717,7 @@ function drawAula(){
 function aulaFinish(dd){
   dd=dd||{};var M=S.mode&&S.mode.k==='aula'?S.mode:null,n=+dd.n||(M&&M.a.n),stg=dd.s!=null&&dd.s!==''?+dd.s:(M?M.stage:Math.min(aulaStage(n),2)),cur=AST[stg];
   if(!n||!cur){toast('Couldn\'t tell which lesson this is. Close it and open it again.');return;}
-  S.prefs.aulas=S.prefs.aulas||{};var st=Object.assign({},aulaSt(n));st[cur.k]=today();S.prefs.aulas[n]=st;save('me/prefs',S.prefs);
+  delete S.prefs.aulaProg;try{LS.set('aulaProg',null);}catch(e){}S.prefs.aulas=S.prefs.aulas||{};var st=Object.assign({},aulaSt(n));st[cur.k]=today();S.prefs.aulas[n]=st;save('me/prefs',S.prefs);
   var x=theDay();x.aula=(x.aula||0)+1;S.days[x.date]=x;save('days/'+x.date,x);
   toast(stg===2?'Lesson done ✓ Its phrases join your drills.':cur.lab.split(' · ')[0]+' done ✓ Next stage tomorrow.');
   if(!M){closeMode();return;}
@@ -1898,7 +1906,7 @@ var A={
   copyrole:function(d){var a=aulaById(d.n),t=rolePrompt(a);try{navigator.clipboard.writeText(t).then(function(){toast('Copied. Paste it into a new Claude chat, then tap voice mode.');},function(){toast('Couldn\'t copy. Long-press to select instead.');});}catch(e){toast('Couldn\'t copy here.');}},
   convdone:function(){var x=theDay();if(!(x.chats>0)){x.chats=1;x.r2=1;S.days[x.date]=x;save('days/'+x.date,x);}next();},
   aula:function(d){S.chain=false;startAula(d.n);},
-  aulatab:function(d){S.mode.tab=d.v;drawAula();},
+  aulatab:function(d){var M=S.mode;M.vis=M.vis||{};M.vis[M.tab]=1;M.tab=d.v;drawAula();},
   aulastage:function(d){var M=S.mode,i=+d.v,st=aulaSt(M.a.n);if(i>0&&!st[AST[i-1].k]){toast('Finish '+AST[i-1].lab.split(' · ')[0]+' first.');return;}M.stage=i;M.tab=aulaTabs(M.a,i)[0];drawAula();},
   aularecall:function(d){var M=S.mode,v=d.v;if(v==='show'){M.rs=true;say(M.a.before[M.rq[0]].pt);}else if(v==='again'){M.rq=null;}else{var i=M.rq.shift();if(v==='ok'&&!M.rmiss[i])M.rok++;if(v==='miss'){M.rmiss[i]=1;M.rq.push(i);}M.rs=false;bump({speakSecs:4});}drawAula();},
   aulaline:function(d){var M=S.mode,a=M.a;if(d.v==='play'||d.v==='slow'){aulaSayLine(a.lines[M.li],d.v==='slow');return;}if(d.v==='show'){M.ls=true;drawAula();return;}M.li=Math.max(0,Math.min(a.lines.length-1,M.li+(d.v==='next'?1:-1)));M.ls=false;if(d.v==='next')bump({speakSecs:5});drawAula();},
