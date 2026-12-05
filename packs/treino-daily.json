@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Sexta-feira, finalmente, hein?",
-      "en": "Hey, sufferer! Friday, finally, eh?"
+      "pt": "E aí, sofredor! Sábado de manhã, e eu já tô na padaria.",
+      "en": "Hey, sufferer! Saturday morning, and I'm already at the bakery."
      },
      {
-      "pt": "Hoje a padaria tava cheia, mas o Seu Zé me deu o pingado por conta da casa!",
-      "en": "Today the bakery was busy, but Seu Zé gave me the coffee on the house!"
+      "pt": "Hoje tá cheio, mas o Seu Zé me deu um pão na chapa por conta da casa!",
+      "en": "It's busy today, but Seu Zé gave me a toasted roll on the house!"
      },
      {
-      "pt": "Eu falei: valeu, Seu Zé, fica pra próxima!",
-      "en": "I said: thanks, Seu Zé, next time!"
+      "pt": "Eu tô meio atrasado pro jogo, então ele falou: fica pra próxima, né?",
+      "en": "I'm a bit late for the match, so he said: next time, right?"
      },
      {
-      "pt": "Amanhã é o rodízio, e o garçom sempre pergunta como a gente vai pagar.",
-      "en": "Tomorrow is the rodízio, and the waiter always asks how we're going to pay."
+      "pt": "Daqui a doze dias cê tá aqui, sofredor! O Natal tá chegando.",
+      "en": "In twelve days you're here, sufferer! Christmas is coming."
      }
     ],
     "q": {
-     "pt": "Ele vai perguntar: débito ou crédito? O que cê vai falar?",
-     "en": "He'll ask: debit or credit? What are you going to say?"
+     "pt": "Me conta: quantas pessoas vão ter no Natal da família da Gabi?",
+     "en": "Tell me: how many people will there be at Gabi's family Christmas?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje o Rafa ganhou o pingado por conta da casa. E o seu dia? Escreve três frases no passado e usa \"tá cheio\" ou \"fica pra próxima\" em uma delas: \"Hoje eu acordei… / Eu fui… / Eu comi…\"",
-    "en": "Today Rafa got his coffee on the house. And your day? Write three sentences in the past tense and use \"it's busy\" or \"next time\" in one of them: \"Today I woke up… / I went… / I ate…\""
+    "pt": "Hoje o Rafa tava atrasado, mas ganhou um pão por conta da casa. E o seu dia? Escreve três frases no passado (\"Hoje eu fui… / Hoje eu tive…\") e usa \"tá puxado\" ou \"fica pra próxima\" em uma delas.",
+    "en": "Today Rafa was late but got a roll on the house. And your day? Write three sentences in the past tense (\"Today I went… / Today I had…\") and use \"it's tough\" or \"next time\" in one of them."
    }
   }
  ]
