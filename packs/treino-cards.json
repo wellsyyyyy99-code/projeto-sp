@@ -70,6 +70,12 @@
    "en": "I stay at work until 9"
   },
   {
+   "id": "m0862cab3",
+   "k": "mistake",
+   "pt": "Eu torço pra Ferrari porque eu gosto do Lewis Hamilton.",
+   "en": "I support Ferrari because I like Lewis Hamilton."
+  },
+  {
    "id": "m09",
    "k": "mistake",
    "pt": "Como se diz isso em inglês?",
@@ -92,6 +98,12 @@
    "k": "mistake",
    "pt": "Sim, vou visitar ela em dezembro.",
    "en": "Yes, I'm going to visit her in December."
+  },
+  {
+   "id": "m0e9d11fe",
+   "k": "mistake",
+   "pt": "Não, vai ser bem menor.",
+   "en": "No, it's going to be much smaller."
   },
   {
    "id": "m0f42d391",
@@ -232,6 +244,12 @@
    "en": "I want to travel around South America for six months."
   },
   {
+   "id": "m19b51183",
+   "k": "mistake",
+   "pt": "Preciso sair agora.",
+   "en": "I need to leave now."
+  },
+  {
    "id": "m1d31a836",
    "k": "mistake",
    "pt": "Hoje comi iogurte.",
@@ -368,6 +386,12 @@
    "en": "after that I work all day"
   },
   {
+   "id": "m43eff11b",
+   "k": "mistake",
+   "pt": "Elas são muito parecidas.",
+   "en": "They're very similar."
+  },
+  {
    "id": "m502c3ad4",
    "k": "mistake",
    "pt": "E fui pra academia todo dia.",
@@ -402,6 +426,12 @@
    "k": "mistake",
    "pt": "Prefiro trabalhar de casa porque durmo mais.",
    "en": "I prefer working from home because I sleep more."
+  },
+  {
+   "id": "m5c7d0846",
+   "k": "mistake",
+   "pt": "Minha bebida favorita é Guinness.",
+   "en": "My favourite drink is Guinness."
   },
   {
    "id": "m5c92e962",
@@ -452,6 +482,18 @@
    "en": "We met online"
   },
   {
+   "id": "m6f36f580",
+   "k": "mistake",
+   "pt": "Eu quero praticar o meu português com você.",
+   "en": "I want to practise my Portuguese with you."
+  },
+  {
+   "id": "m700fc1d1",
+   "k": "mistake",
+   "pt": "Eu trabalhei das oito às cinco e depois fui pra academia.",
+   "en": "I worked from eight to five and then went to the gym."
+  },
+  {
    "id": "m74e18aa4",
    "k": "mistake",
    "pt": "Não vou pra academia porque hoje é meu dia de descanso.",
@@ -486,6 +528,12 @@
    "k": "mistake",
    "pt": "Eu precisava arrumar a casa, mas não arrumei porque sou preguiçoso.",
    "en": "I needed to tidy the house, but I didn't because I'm lazy."
+  },
+  {
+   "id": "m869ca189",
+   "k": "mistake",
+   "pt": "Mas eu não sou muito bom.",
+   "en": "But I'm not very good."
   },
   {
    "id": "m892e17e6",
@@ -536,6 +584,12 @@
    "en": "But the worst player is Richarlison."
   },
   {
+   "id": "m98bc4372",
+   "k": "mistake",
+   "pt": "No dia 19.",
+   "en": "On the 19th."
+  },
+  {
    "id": "m9d72686c",
    "k": "mistake",
    "pt": "Hoje eu estudei bastante português, falei com a minha namorada e joguei F1.",
@@ -558,6 +612,12 @@
    "k": "mistake",
    "pt": "No fim de semana eu visitei minha família",
    "en": "At the weekend I visited my family"
+  },
+  {
+   "id": "ma5b0753b",
+   "k": "mistake",
+   "pt": "Comecei com uns dezesseis anos.",
+   "en": "I started at about sixteen."
   },
   {
    "id": "ma8104988",
@@ -588,6 +648,12 @@
    "k": "mistake",
    "pt": "Normalmente tomo, sim.",
    "en": "Yes, I usually have one (drink coffee)."
+  },
+  {
+   "id": "mb488a9fb",
+   "k": "mistake",
+   "pt": "É muito longe da casa da minha namorada.",
+   "en": "It's very far from my girlfriend's house."
   },
   {
    "id": "mb4d80124",
@@ -624,6 +690,24 @@
    "k": "mistake",
    "pt": "Ontem o trabalho foi tranquilo.",
    "en": "Yesterday work was easy."
+  },
+  {
+   "id": "mc14a1446",
+   "k": "mistake",
+   "pt": "Eu gosto do Matuê.",
+   "en": "I like Matuê."
+  },
+  {
+   "id": "mc161b7d1",
+   "k": "mistake",
+   "pt": "A minha namorada e eu vamos pro show do Veigh.",
+   "en": "My girlfriend and I are going to the Veigh show."
+  },
+  {
+   "id": "mc1647024",
+   "k": "mistake",
+   "pt": "O mais rápido sou eu.",
+   "en": "The fastest one is me."
   },
   {
    "id": "mc234d3a7",
@@ -674,10 +758,22 @@
    "en": "I do cardio every other day."
   },
   {
+   "id": "md5aabb60",
+   "k": "mistake",
+   "pt": "Eu jogo com eles há quatro anos.",
+   "en": "I've been playing with them for four years."
+  },
+  {
    "id": "md7367812",
    "k": "mistake",
    "pt": "Eu passei o meu pai muitas vezes.",
    "en": "I overtook my dad loads of times."
+  },
+  {
+   "id": "mdddadf60",
+   "k": "mistake",
+   "pt": "Gosto de pão de queijo e brigadeiro, mas não gosto de banana frita.",
+   "en": "I like pão de queijo and brigadeiro, but I don't like fried banana."
   },
   {
    "id": "me1e069a0",
@@ -738,6 +834,12 @@
    "k": "mistake",
    "pt": "Estou aprendendo português porque eu amo o Brasil.",
    "en": "I'm learning Portuguese because I love Brazil."
+  },
+  {
+   "id": "mfb9bcf22",
+   "k": "mistake",
+   "pt": "Hoje eu vou fazer treino de superiores.",
+   "en": "Today I'm going to do an upper-body workout."
   },
   {
    "id": "mfc6fb8cb",
