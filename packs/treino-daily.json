@@ -31,7 +31,29 @@
    "diario": {
     "pt": "Hoje o Rafa pediu um pingado na padaria. E o seu dia? Escreve três frases no passado (\"Hoje eu fui… / Hoje eu tive…\") e usa \"o de sempre\" em uma delas.",
     "en": "Today Rafa ordered a coffee with a dash of milk at the bakery. And your day? Write three sentences in the past tense (\"Today I went… / Today I had…\") and use \"the usual\" in one of them."
-   }
+   },
+   "exam": [
+    {
+     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
+     "who": "Mãe"
+    },
+    {
+     "pt": "E aí, George! Me conta uma coisa legal e uma coisa chata que aconteceu com você essa semana.",
+     "who": "Rafa"
+    },
+    {
+     "pt": "Feliz Natal, George! Gostou da ceia? E me conta uma coisa: cês pensam em casar um dia?",
+     "who": "Mãe"
+    },
+    {
+     "pt": "Como é um dia normal seu? Que horas cê acorda, como cê vai pro trabalho e o que cê faz depois?",
+     "who": "Rafa"
+    },
+    {
+     "pt": "No Natal, Londres é frio e São Paulo é calor. Qual cê prefere, e por quê?",
+     "who": "Ana"
+    }
+   ]
   }
  ]
 }
