@@ -4,7 +4,8 @@
  "intro": "As mais usadas: the most common words in spoken Brazilian Portuguese, in everyday sentences. You'll hear the English: say it in Portuguese out loud, then repeat it twice.",
  "topics": {
   "frequentes": "Most common words, part 1",
-  "frequentes2": "Most common words, part 2"
+  "frequentes2": "Most common words, part 2",
+  "frequentes3": "Most common words, part 3"
  },
  "tracks": [
   [
@@ -14,6 +15,10 @@
   [
    "B",
    "frequentes2"
+  ],
+  [
+   "C",
+   "frequentes3"
   ]
  ],
  "about": "Sentences built to cover the most frequent spoken Brazilian Portuguese words George hadn't met yet (from a subtitle frequency list).",
@@ -582,6 +587,156 @@
    "topic": "frequentes2",
    "en": "The hotel is near the beach.",
    "pt": "O hotel é perto da praia."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "I'll probably work late today, but we could go out tomorrow.",
+   "pt": "Hoje eu devo trabalhar até tarde, mas a gente poderia sair amanhã."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "I should sleep earlier, but I've got a lot of problems at work.",
+   "pt": "Eu devia dormir mais cedo, mas tenho muitos problemas no trabalho."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Hello! That man over there owns the restaurant.",
+   "pt": "Olá! Aquele homem ali é o dono do restaurante."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "It was only two minutes' wait; the woman at the till was quick.",
+   "pt": "Foram apenas dois minutos de espera, a mulher do caixa foi rápida."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Don't worry, let me pay.",
+   "pt": "Fique tranquilo, deixe que eu pago."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Look, the goal was scored in the fortieth minute.",
+   "pt": "Veja só: o gol foi feito aos quarenta minutos."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Tottenham have never been so bad against Arsenal.",
+   "pt": "O Tottenham nunca tinha sido tão ruim contra o Arsenal."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "No player did well, and the fans are saying the manager has to go.",
+   "pt": "Nenhum jogador foi bem, e a torcida tá dizendo que o técnico tem que sair."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "My body's tired and so are my eyes.",
+   "pt": "Meu corpo tá cansado e os meus olhos também."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "After boxing, my hand and my whole body ache.",
+   "pt": "Depois do boxe, minha mão e meu corpo inteiro doem."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "The husband and wife work together at the bakery.",
+   "pt": "O marido e a esposa trabalham juntos na padaria."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "The boy at the bakery and the girl at the till are siblings.",
+   "pt": "O garoto da padaria e a garota do caixa são irmãos."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "The baby already says dad and mum.",
+   "pt": "O bebê já fala papai e mamãe."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "My brothers and I are from Essex, but my real hometown is Brentwood.",
+   "pt": "Eu e meus irmãos somos de Essex, mas minha terra mesmo é Brentwood."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "If I were you, I'd accept, and if I had time I'd go along.",
+   "pt": "Se eu fosse você, eu aceitava, e se eu tivesse tempo, eu ia junto."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "There were loads of people in the street, and there was even a fight on the metro.",
+   "pt": "Havia muita gente na rua, e houve até briga no metrô."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "That was the only time I missed the train, and it was a rare case.",
+   "pt": "Essa foi a única vez que eu perdi o trem, foi um caso raro."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Say hi to your brother and give him a hug from me.",
+   "pt": "Dê um oi pro seu irmão e um abraço meu."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Come over for dinner tomorrow, if you like.",
+   "pt": "Venha jantar com a gente amanhã, se você quiser."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Wait here, I'll go and see if there's a table.",
+   "pt": "Espere aqui, que eu vou ver se tem mesa."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Go down the right side and stop at the traffic light.",
+   "pt": "Vá pela direita e pare no semáforo."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Being able to sleep in on Sunday is the best thing.",
+   "pt": "Poder dormir até tarde no domingo é a melhor coisa."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "May I ask you a question, sir?",
+   "pt": "Posso lhe fazer uma pergunta, senhor?"
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Our friends arrive at eight, and all these tables are already full.",
+   "pt": "Nossos amigos chegam às oito, e todas essas mesas já estão ocupadas."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "This restaurant is great, and this here is delicious!",
+   "pt": "Este restaurante é ótimo, e isto aqui tá uma delícia!"
+  },
+  {
+   "topic": "frequentes3",
+   "en": "The other day I saw an incredible match.",
+   "pt": "Esses dias eu vi um jogo incrível."
+  },
+  {
+   "topic": "frequentes3",
+   "en": "How about a coffee after training?",
+   "pt": "Que tal um café depois do treino?"
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Do you think it'll rain tomorrow?",
+   "pt": "Será que vai chover amanhã?"
+  },
+  {
+   "topic": "frequentes3",
+   "en": "Can we ask for the bill?",
+   "pt": "Podemos pedir a conta?"
+  },
+  {
+   "topic": "frequentes3",
+   "en": "You should watch the Tottenham match.",
+   "pt": "Você deveria ver o jogo do Tottenham."
   }
  ]
 }
