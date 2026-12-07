@@ -1611,7 +1611,7 @@ function viewOuvir(){
 
 /* ---------- Aulas: one dense listening lesson, worked through over about three days ---------- */
 var AST=[{k:'s1',lab:'Day 1 · Get the gist',tabs:['antes','lembra','ouvir','perguntas']},{k:'s2',lab:'Day 2 · Every word',tabs:['texto','linhas','dita','gramatica','soa','ouvir']},{k:'s3',lab:'Day 3 · Make it yours',tabs:['ouvir','papel','reconta']}];
-var AULA_KEEP=['tab','shown','vis','rq','rok','rmiss','li','di','dsc','pi','pok','you','pt','en'];
+var AULA_KEEP=['full','tab','shown','vis','rq','rok','rmiss','li','di','dsc','pi','pok','you','pt','en'];
 var aulaSaveT=0;
 function aulaSave(){var M=S.mode;if(!M||M.k!=='aula')return;var o={n:M.a.n,stage:M.stage,d:today(),t:Date.now()};AULA_KEEP.forEach(function(k){if(M[k]!=null)o[k]=M[k];});
   S.prefs.aulaProg=un(o);clearTimeout(aulaSaveT);aulaSaveT=setTimeout(function(){save('me/prefs',S.prefs);},1500);try{LS.set('aulaProg',S.prefs.aulaProg);}catch(e){}}
@@ -1628,6 +1628,13 @@ function ditaMark(target,typed){
   var got=0,tot=0;var html=tw.map(function(w,k){if(!tn[k])return esc(w);tot++;if(hit[k]){got++;return '<span style="color:var(--green,#0a7a3e);font-weight:600">'+esc(w)+'</span>';}return '<span style="background:rgba(230,57,70,.15);color:#c0262f;border-radius:4px;padding:0 3px;font-weight:700">'+esc(w)+'</span>';}).join(' ');
   return {html:html,got:got,tot:tot};
 }
+/* Play a part: by default he only says the key lines (ones with this lesson's phrases), the rest play for him */
+function aulaKeyLines(a,you){var B=(a.before||[]).map(function(b){return norm(b.pt);}).filter(function(x){return x.length>3;}),k={},mine=[];
+  a.lines.forEach(function(l,i){if(l.speaker!==you)return;mine.push(i);var n=norm(l.pt);if(B.some(function(b){return n.indexOf(b)>=0;}))k[i]=1;});
+  if(Object.keys(k).length<5)mine.slice().sort(function(x,y){return a.lines[x].pt.length-a.lines[y].pt.length;}).forEach(function(i){if(Object.keys(k).length<5)k[i]=1;});
+  return k;}
+function aulaMine(M,i){var l=M.a.lines[i];if(!l||l.speaker!==M.you)return false;if(M.full)return true;if(!M.keys||M.keysFor!==M.you){M.keys=aulaKeyLines(M.a,M.you);M.keysFor=M.you;}return !!M.keys[i];}
+function aulaGap(t){return String(t).split(' ').map(function(w){var m=w.match(/^([^A-Za-zÀ-ÿ]*)([A-Za-zÀ-ÿ-]+)(.*)$/);if(!m||m[2].length<4)return w;return m[1]+m[2][0]+m[2].slice(1).replace(/[^-]/g,'_')+m[3];}).join(' ');}
 function aulaSayLine(l,slow){return say(l.pt,slow?0.75:null,l.speaker);}
 function aulaSt(n){var a=(S.prefs.aulas||{})[n];return a&&typeof a==='object'?a:{};}
 function aulaStage(n){var st=aulaSt(n);return st.s3?3:st.s2?2:st.s1?1:0;}
@@ -1691,15 +1698,16 @@ function drawAula(){
       (M.dr?'<button class="btn pri wide" data-a="aulad" data-v="next">'+(di<D.length-1?'Next line ›':'See your score')+'</button>':'<button class="btn pri wide" data-a="aulad" data-v="check">Check</button>');}
   }else if(T==='papel'){
     var cast=aulaCast(a);if(!M.you)M.you=cast.you;var pi=Math.min(M.pi||0,a.lines.length);M.pi=pi;
-    h+='<p class="small muted">You\'re <b>'+esc(M.you)+'</b>. The others speak; on your lines you get the English. Say it in Portuguese out loud, then check.</p>';
+    var nk=0;for(var ki=0;ki<a.lines.length;ki++)if(aulaMine(M,ki))nk++;
+    h+='<p class="small muted">You\'re <b style="text-transform:capitalize">'+esc(M.you)+'</b>. '+(M.full?'You say every one of your lines':'You say <b>'+nk+' key lines</b> (the ones with this lesson\'s phrases); your other lines play for you')+'. Stuck? Tap <b>Hint</b>.</p>';
     var from=Math.max(0,pi-3);
     h+='<div style="display:flex;flex-direction:column;gap:8px">'+a.lines.slice(from,pi).map(function(l){return '<div class="small"><span class="eyebrow">'+esc(l.speaker)+'</span><br>'+esc(l.pt)+'</div>';}).join('');
-    if(pi>=a.lines.length){h+='</div><div class="card" style="text-align:center"><div class="prompt">Scene done ✓</div><p class="muted">'+(M.pok||0)+' of your lines said without peeking'+'</p><div class="row" style="gap:8px;justify-content:center"><button class="btn" data-a="aulapart" data-v="again">Again</button>'+(cast.other.length?'<button class="btn" data-a="aulapart" data-v="swap">Play '+esc(M.you===cast.you?cast.other[0]:cast.you)+' instead</button>':'')+'</div></div>';}
+    if(pi>=a.lines.length){h+='</div><div class="card" style="text-align:center"><div class="prompt">Scene done ✓</div><p class="muted">'+(M.pok||0)+' of '+nk+' lines said without peeking'+'</p><div class="row" style="gap:8px;justify-content:center"><button class="btn" data-a="aulapart" data-v="again">Again</button>'+'<button class="btn" data-a="aulapart" data-v="full">'+(M.full?'Key lines only':'Do every line')+'</button>'+(cast.other.length?'<button class="btn" data-a="aulapart" data-v="swap">Play '+esc(M.you===cast.you?cast.other[0]:cast.you)+' instead</button>':'')+'</div></div>';}
     else{var pl=a.lines[pi];
-      if(pl.speaker!==M.you){h+='<div class="card"><span class="eyebrow">'+esc(pl.speaker)+'</span><br><b class="pt">'+esc(pl.pt)+'</b><div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-a="aulapart" data-v="replay">▶ Again</button><button class="btn pri grow" data-a="aulapart" data-v="next">Next ›</button></div></div></div>';}
+      if(!aulaMine(M,pi)){h+='<div class="card"><span class="eyebrow">'+esc(pl.speaker)+'</span><br><b class="pt">'+esc(pl.pt)+'</b><div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-a="aulapart" data-v="replay">▶ Again</button><button class="btn pri grow" data-a="aulapart" data-v="next">Next ›</button></div></div></div>';}
       else{h+='<div class="card" style="border:2px solid var(--yellow,#ffd23f)"><span class="eyebrow">You · '+esc(pl.speaker)+'</span><div class="prompt" style="margin-top:4px">'+esc(pl.en)+'</div>'+
         (M.ps?'<div class="row" style="gap:10px;margin-top:8px"><button class="play" data-a="aulapart" data-v="replay" aria-label="Play">'+ICON.play+'</button><b class="pt grow">'+esc(pl.pt)+'</b></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-a="aulapart" data-v="miss">Needed it</button><button class="btn pri grow" data-a="aulapart" data-v="ok">Said it ›</button></div>':
-        '<button class="btn pri wide" data-a="aulapart" data-v="show" style="margin-top:8px">Check</button>')+'</div></div>';}}
+        (M.ph?'<div class="pt small" style="margin-top:6px;letter-spacing:.5px">'+esc(aulaGap(pl.pt))+'</div>':'')+'<div class="row" style="gap:8px;margin-top:8px">'+(M.ph?'':'<button class="btn" data-a="aulapart" data-v="hint">Hint</button>')+'<button class="btn pri grow" data-a="aulapart" data-v="show">Check</button></div>')+'</div></div>';}}
   }else if(T==='reconta'){
     h+='<div class="note"><span class="eyebrow">Your task</span><br>'+esc(a.retell)+'</div><p class="small muted">Say it out loud first, at least twice. Then dictate or type your best go for corrections. The fixes become drills.</p><div id="fres"></div>';
   }
@@ -1707,7 +1715,7 @@ function drawAula(){
   aulaSave();
   if(T==='linhas'&&M.lauto!==M.li){M.lauto=M.li;aulaSayLine(a.lines[M.li]);}
   if(T==='dita'&&a.dita[M.di||0]!=null&&!M.dr&&M.dauto!==(M.di||0)){M.dauto=M.di||0;aulaSayLine(a.lines[a.dita[M.di||0]]);}
-  if(T==='papel'&&M.pi<a.lines.length&&a.lines[M.pi].speaker!==M.you&&M.pauto!==M.pi){var pi0=M.pi;M.pauto=pi0;aulaSayLine(a.lines[pi0]).then(function(r){
+  if(T==='papel'&&M.pi<a.lines.length&&!aulaMine(M,M.pi)&&M.pauto!==M.pi){var pi0=M.pi;M.pauto=pi0;aulaSayLine(a.lines[pi0]).then(function(r){
     /* the other speaker's line played: move straight on, unless he's left or replayed */
     if(r!=null&&S.mode===M&&M.tab==='papel'&&M.pi===pi0){M.pi++;drawAula();}});}
   if(T==='ouvir'){if(epPlayer.src)drawPlayer();else if(!a.audio)$('#epaudio').innerHTML='<p class="small muted">The recording is still being made. Use the transcript lines for now.</p>';}
@@ -1917,10 +1925,11 @@ var A={
     M.di=di+1;M.dr=null;drawAula();},
   aulapart:function(d){var M=S.mode,a=M.a,l=a.lines[M.pi];
     if(d.v==='replay'){if(l)aulaSayLine(l);return;}
+    if(d.v==='hint'){M.ph=true;drawAula();return;}
     if(d.v==='show'){M.ps=true;aulaSayLine(l);drawAula();return;}
-    if(d.v==='again'||d.v==='swap'){if(d.v==='swap'){var c=aulaCast(a);M.you=M.you===c.you?c.other[0]:c.you;}M.pi=0;M.pok=0;M.ps=false;M.pauto=-1;drawAula();return;}
+    if(d.v==='again'||d.v==='swap'||d.v==='full'){if(d.v==='full')M.full=!M.full;M.ph=false;if(d.v==='swap'){var c=aulaCast(a);M.you=M.you===c.you?c.other[0]:c.you;}M.pi=0;M.pok=0;M.ps=false;M.pauto=-1;drawAula();return;}
     if(d.v==='ok')M.pok=(M.pok||0)+1;if(d.v==='ok'||d.v==='miss')bump({speakSecs:5});
-    M.pi++;M.ps=false;drawAula();},
+    M.pi++;M.ps=false;M.ph=false;drawAula();},
   aulatog:function(d){S.mode[d.v]=!S.mode[d.v];drawAula();},
   aulaq:function(d){S.mode.shown[/^g/.test(d.i)?d.i:+d.i]=1;drawAula();},
   aulafin:function(d){aulaFinish(d);},
