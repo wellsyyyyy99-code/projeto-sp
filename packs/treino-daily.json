@@ -2,48 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Segunda-feira e eu tô atrasado pro trabalho!",
-      "en": "Hey, sufferer! It's Monday and I'm late for work!"
+      "pt": "E aí, sofredor! Tô atrasado hoje, acordei tarde de novo.",
+      "en": "Hey, sufferer! I'm late today, I woke up late again."
      },
      {
-      "pt": "Mas vi o jogo de ontem: Tottenham e Arsenal, um a um.",
-      "en": "But I watched yesterday's game: Tottenham and Arsenal, one-one."
+      "pt": "Parei na padaria e tava cheio. Tá puxado essa semana, hein!",
+      "en": "I stopped at the bakery and it was busy. This week is tough, huh!"
      },
      {
-      "pt": "O Kudus fez um golaço aos trinta e sete minutos.",
-      "en": "Kudus scored a great goal in the 37th minute."
+      "pt": "Pedi o de sempre: um pingado e um pão na chapa.",
+      "en": "I ordered the usual: a coffee with a dash of milk and a toasted roll."
      },
      {
-      "pt": "Mas aos setenta e quatro o Gabriel empatou, de cabeça.",
-      "en": "But in the 74th Gabriel equalised, with a header."
-     },
-     {
-      "pt": "O Tottenham não ganhou do Arsenal de novo, sofredor! Tá puxado, hein? Fica pra próxima!",
-      "en": "Tottenham didn't beat Arsenal again, sufferer! It's tough, huh? Next time, then!"
-     },
-     {
-      "pt": "Daqui a dez dias cê tá aqui!",
-      "en": "In ten days you're here!"
+      "pt": "Daqui a nove dias cê tá aqui, e eu te levo nessa padaria!",
+      "en": "In nine days you're here, and I'll take you to this bakery!"
      }
     ],
     "q": {
-     "pt": "Me conta: vai ter quantas pessoas na ceia de Natal?",
-     "en": "Tell me: how many people will there be at the Christmas dinner?"
+     "pt": "Me conta: na padaria, cê paga no crédito ou no débito?",
+     "en": "Tell me: at the bakery, do you pay by credit or debit?"
     },
-    "sources": [
-     {
-      "title": "Spurs 1-1 Arsenal match report (Sky Sports)",
-      "url": "https://www.skysports.com/football/tottenham-hotspur-vs-arsenal/report/559583"
-     }
-    ]
+    "sources": []
    },
    "diario": {
-    "pt": "Hoje é segunda-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"tá puxado\" em uma delas.",
-    "en": "Today is Monday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"it's tough\" in one of them."
+    "pt": "Hoje é terça-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"tô atrasado\" ou \"fica pra próxima\" em uma delas.",
+    "en": "Today is Tuesday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"I'm late\" or \"next time, then\" in one of them."
    }
   }
  ]
