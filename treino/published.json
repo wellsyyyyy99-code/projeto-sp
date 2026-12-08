@@ -49,8 +49,8 @@
  "b/core-7.mp3": "f639d6bd42eaeba2983632c386e5f057efa7646d",
  "b/core-8.mp3": "b22f37466ec78f908358e94774171ae0990b3f00",
  "b/core-9.mp3": "949efca5557af0eeaec3828d45fe255cca78132c",
- "b/d-0.mp3": "532561c177571e3c17e1ecc10a0c6fd8f69d476d",
- "b/index.json": "d80d9770cb9f71bad20de98c0a91673d43fa342e",
+ "b/d-0.mp3": "deefe4643a4ab9a91ac4e18d5fdb6330d6b21d0c",
+ "b/index.json": "35cbc9c6e8bc72f1ae3edcc722d03d71de85f1d2",
  "b/p01-0.mp3": "596a36fc75682fae419957aeb03bb5c57c645780",
  "b/p01-1.mp3": "9892622e36eaf1c04ce03bfc28f3e7e663f3dd08",
  "b/p01-2.mp3": "72801f8dc1b5861b6b160f9f09bae87a16a316c3",
@@ -141,7 +141,6 @@
  "data/eps.json": "a0f51d52d5bc0afbda2cb53b1bf892fbed460a4d",
  "data/meta.json": "f61e03d305249523431cbd4e73f4e9cb6051439c",
  "data/sits.json": "534d0685551078b5a24c375a54e7959d8ea99c48",
- "ep/ep34-ceia-de-natal.mp3": "e3d258b49b04d073344b6b01593c1ce817e09d1c",
  "ep/ep35-perguntas-pessoais.mp3": "454b3d9cfc60d42ad08ef672aee561e0ff341fed",
  "ep/ep36-futebol-e-f1.mp3": "12cfcc15419a6db5e0e65416c2bddc2e6066e0f2",
  "index.html": "dd6c7ec9fe347432a16dbdff076ce7f4fbf98abf"
