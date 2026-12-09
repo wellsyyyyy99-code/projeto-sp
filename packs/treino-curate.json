@@ -1,5 +1,5 @@
 {
- "about": "Card clean-up, 29 Nov 2026. drop: retired cards (by pt). dup: near-duplicates; the app keeps the one George has practised most and retires the rest.",
+ "about": "Card clean-up, 29 Nov 2026. drop: retired cards (by pt). dup: near-duplicates; the app keeps the one George has practised most and retires the rest. dropIds: ids of cards not in the packs (his mistake cards) to retire.",
  "drop": [
   "A cidade é grande.",
   "A gente se conheceu em... (where) ... em (year). Add one funny detail!",
@@ -249,5 +249,8 @@
    "Gosto muito. É corrido, mas é legal.",
    "Gosto, sim. É corrido, mas é legal."
   ]
+ ],
+ "dropIds": [
+  "m08562ef7"
  ]
 }

@@ -230,7 +230,7 @@ def write_data():
         cz, have = _load(cur), {c["id"] for c in cards}
         cid = lambda pt: "c" + fnv(pt)
         (d / "curate.json").write_text(dump({
-            "drop": [cid(p) for p in cz.get("drop", []) if cid(p) in have],
+            "drop": [cid(p) for p in cz.get("drop", []) if cid(p) in have] + list(cz.get("dropIds", [])),
             "dup": [g for g in ([cid(p) for p in grp if cid(p) in have] for grp in cz.get("dup", [])) if len(g) > 1]}), encoding="utf-8")
     meta = ROOT / "curriculum" / "episodes.json"
     if meta.exists():

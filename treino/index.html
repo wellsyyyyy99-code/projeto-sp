@@ -282,7 +282,6 @@ function gradeCard(st,res,day){
   }else if(res==='hard'){
     st.i=st.m===day?1:Math.max(1,LADDER[Math.max(st.r-1,0)]);st.d=spreadDay(day,st.i,(st.f||'')+'|'+st.n);st.i=diffDays(day,st.d);
   }else{st.m=day;st.r=0;st.i=0;st.d=day;if(res==='wrong')st.l++;}
-  var last=addDays(S.cfg.flight,-5);if(st.d>last&&day<last)st.d=addDays(last,-(parseInt(fnv((st.f||'')+'|'+st.n+'|'+st.l),16)%9)); /* one more go before the flight, spread over the last 9 days */
   st.s=st.ok.length>=3?'beaten':'open';
   return st;
 }
@@ -431,7 +430,22 @@ function examPrompt(items){
 function retiredSet(){
   if(S.retired)return S.retired;var R={},cz=S.curate||{};(cz.drop||[]).forEach(function(id){R[id]=1;});
   (cz.dup||[]).forEach(function(g){var best=g.slice().sort(function(a,b){var x=S.srs[a]||{},y=S.srs[b]||{};return ((y.ok||[]).length-(x.ok||[]).length)||((y.n||0)-(x.n||0));})[0];g.forEach(function(id){if(id!==best)R[id]=1;});});
+  if(S.ready)nearDups(R);
   if(S.ready)S.retired=R;return R;
+}
+/* the same sentence often exists in several versions (pack, drill, speaking, Anki, his mistakes):
+   keep only the one he's practised most, so reviews aren't the same idea five times over */
+function nearDups(R){
+  var L=S.cards.filter(function(c){var st=S.srs[c.id];return c.pt&&!R[c.id]&&!(st&&st.s==='removed')&&!c.frame;}).map(function(c){var w=norm(c.pt).split(' ').filter(Boolean);return {c:c,w:w,set:w.reduce(function(o,x){o[x]=1;return o;},{})};}).filter(function(x){return x.w.length>=4;});
+  var par={};function f(i){while(par[i]!==undefined&&par[i]!==i)i=par[i];return i;}
+  for(var i=0;i<L.length;i++)par[i]=i;
+  for(i=0;i<L.length;i++)for(var j=i+1;j<L.length;j++){var a=L[i],b=L[j],sm=a.w.length<=b.w.length?a:b,lg=sm===a?b:a;
+    if(sm.w.length/lg.w.length<0.6)continue;var k=0;for(var x in sm.set)if(lg.set[x])k++;var ns=Object.keys(sm.set).length,nl=Object.keys(lg.set).length;
+    if(k/(ns+nl-k)>=0.75||(k===ns&&ns/nl>=0.7)){par[f(i)]=f(j);}}
+  var G={};L.forEach(function(x,i){var r=f(i);(G[r]=G[r]||[]).push(x.c);});
+  Object.keys(G).forEach(function(r){var g=G[r];if(g.length<2)return;
+    var keep=g.slice().sort(function(a,b){var x=S.srs[a.id]||{},y=S.srs[b.id]||{};return (b.aula?1:0)-(a.aula?1:0)||((y.ok||[]).length-(x.ok||[]).length)||((y.n||0)-(x.n||0))||((b.k==='mistake')-(a.k==='mistake'));})[0];
+    g.forEach(function(c){if(c!==keep&&!c.aula)R[c.id]=1;});});
 }
 function hidden(c){var st=S.srs[c.id];return !!retiredSet()[c.id]||(st&&st.s==='removed')||(c.k==='mistake'&&c.said&&c.said.charAt(0)!=='('&&!realFix(c.said,c.pt));}
 function indexCards(){S.byId={};S.cards.forEach(function(c){S.byId[c.id]=c;});}
@@ -455,7 +469,13 @@ function buildQueue(){
   var t=today(),dn=dayNum(),foc={};focusCards().forEach(function(c){foc[c.id]=1;});
   var avail=S.cards.filter(function(c){return !hidden(c)&&c.pt&&c.en&&(!c.ep||c.ep<dn||(c.ep===dn&&epDone(dn)))&&aulaCardOpen(c);}); /* today's episode cards unlock once it's listened to */
   var due=avail.filter(function(c){var st=S.srs[c.id];return st&&st.n>0&&st.d<=t;});
-  due.sort(function(a,b){var x=S.srs[a.id],y=S.srs[b.id];return (foc[b.id]||0)-(foc[a.id]||0)||(y.l||0)-(x.l||0)||(x.d<y.d?-1:x.d>y.d?1:0);});
+  /* most overdue for its interval first (a card due 10 days ago on a 4-day gap beats one due yesterday on a 20-day gap);
+     lapses add a little weight, but mistakes can't take more than a third of the reviews, or the same ones come every day */
+  var pr=function(c){var st=S.srs[c.id];return (diffDays(st.d,t)+1)/Math.max(1,st.i||1)+Math.min(st.l||0,3)*0.15+(foc[c.id]?0.5:0);};
+  due.forEach(function(c){c._p=pr(c);});due.sort(function(a,b){return b._p-a._p;});
+  var dm=due.filter(isMistake),dn2=due.filter(function(c){return !isMistake(c);}),mixd=[],mi=0,ni=0;
+  while(mi<dm.length||ni<dn2.length){if(ni<dn2.length){mixd.push(dn2[ni++]);}if(ni<dn2.length){mixd.push(dn2[ni++]);}if(mi<dm.length&&(mi<8||ni>=dn2.length))mixd.push(dm[mi++]);else if(ni>=dn2.length)break;}
+  due=mixd;
   var fresh=avail.filter(function(c){var st=S.srs[c.id];return !st||!st.n;});
   var newToday=avail.filter(function(c){var st=S.srs[c.id];return st&&st.n>0&&st.f===t&&!isMistake(c);}).length;
   var room=Math.max(0,S.cfg.newPerDay-newToday);
@@ -463,7 +483,7 @@ function buildQueue(){
   var sit=todaySit(),must={};if(sit)(sit.must||[]).forEach(function(m){must[norm(m.pt)]=1;});
   rest.sort(function(a,b){return (must[norm(b.pt)]||0)-(must[norm(a.pt)]||0)||rank(a)-rank(b)||(a.fq||0)-(b.fq||0);});
   function rank(c){var au=aulaNow();return au&&c.aula===au.n?-3:c.aula?-2:c.topic==='sobre-mim'?-1:/^frequentes/.test(c.topic||'')?-0.5:c.k==='core'?0:c.k==='speak'?1:c.k==='chunk'?2:3;}
-  return due.slice(0,60).concat(mist.slice(0,12),rest.slice(0,room)).slice(0,70);
+  return due.slice(0,60).concat(mist.slice(0,4),rest.slice(0,room)).slice(0,70);
 }
 function dueCount(){return buildQueue().length;}
 
@@ -500,7 +520,6 @@ function smoothOnce(){
   if(LS.get('smooth1'))return;var t=today(),cnt=dueLoad(),ids=Object.keys(S.srs).sort(),n=0;
   ids.forEach(function(id){var st=S.srs[id];if(!st||st.s==='removed'||!st.d||st.d<=addDays(t,1)||(st.i||0)<3)return;
     var base=diffDays(t,st.d);cnt[st.d]--;var nd=spreadDay(t,base,id,cnt);
-    var last=addDays(S.cfg.flight,-5);if(nd>last)nd=last;
     if(nd!==st.d){st.d=nd;n++;}cnt[st.d]=(cnt[st.d]||0)+1;});
   if(n)saveSrs();LS.set('smooth1',1);
 }
