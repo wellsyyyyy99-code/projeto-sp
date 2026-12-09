@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Tô atrasado hoje, acordei tarde de novo.",
-      "en": "Hey, sufferer! I'm late today, I woke up late again."
+      "pt": "E aí, sofredor! Tô morto hoje, foi uma semana corrida.",
+      "en": "Hey, sufferer! I'm shattered today, it's been a busy week."
      },
      {
-      "pt": "Parei na padaria e tava cheio. Tá puxado essa semana, hein!",
-      "en": "I stopped at the bakery and it was busy. This week is tough, huh!"
+      "pt": "No sábado a gente fez um churrasco lá em casa e eu fiquei até tarde.",
+      "en": "On Saturday we had a barbecue at my place and I stayed up late."
      },
      {
-      "pt": "Pedi o de sempre: um pingado e um pão na chapa.",
-      "en": "I ordered the usual: a coffee with a dash of milk and a toasted roll."
+      "pt": "Mas tudo bem, porque daqui a oito dias cê tá aqui!",
+      "en": "But it's fine, because in eight days you're here!"
      },
      {
-      "pt": "Daqui a nove dias cê tá aqui, e eu te levo nessa padaria!",
-      "en": "In nine days you're here, and I'll take you to this bakery!"
+      "pt": "Vai ter churrasco de novo, e eu vou torcer pro Corinthians, tá?",
+      "en": "There'll be a barbecue again, and I'll be cheering for Corinthians, ok?"
      }
     ],
     "q": {
-     "pt": "Me conta: na padaria, cê paga no crédito ou no débito?",
-     "en": "Tell me: at the bakery, do you pay by credit or debit?"
+     "pt": "Me conta: se a gente parar numa doceria, o que cê pede?",
+     "en": "Tell me: if we stop at a sweet shop, what do you order?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é terça-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"tô atrasado\" ou \"fica pra próxima\" em uma delas.",
-    "en": "Today is Tuesday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"I'm late\" or \"next time, then\" in one of them."
+    "pt": "Hoje é quarta-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
+    "en": "Today is Wednesday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"it was busy\" or \"I stayed up late\" in one of them."
    }
   }
  ]

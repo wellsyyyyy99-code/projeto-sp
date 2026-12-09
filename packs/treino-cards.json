@@ -152,6 +152,12 @@
    "qs": "Bia"
   },
   {
+   "id": "m124a838d",
+   "k": "mistake",
+   "pt": "em casa",
+   "en": "at home"
+  },
+  {
    "id": "m12e69399",
    "k": "mistake",
    "pt": "Eu estudo há uns quatro meses",
@@ -180,6 +186,12 @@
    "k": "mistake",
    "pt": "Eu sou da Inglaterra e moro em Brentwood, perto de Londres.",
    "en": "I'm from England and I live in Brentwood, near London."
+  },
+  {
+   "id": "m1473fbc0",
+   "k": "mistake",
+   "pt": "todo mundo não tem tempo de tomar um café em casa",
+   "en": "everyone doesn't have time to have a coffee at home"
   },
   {
    "id": "m15",
@@ -514,6 +526,12 @@
    "k": "mistake",
    "pt": "Quero, sim! Pega uma cerveja pra mim?",
    "en": ""
+  },
+  {
+   "id": "m85632416",
+   "k": "mistake",
+   "pt": "uma água sem gás",
+   "en": "a sparkling-free water"
   },
   {
    "id": "m8641bb1d",
