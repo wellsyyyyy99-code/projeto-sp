@@ -19,7 +19,7 @@
    "id": "m0287c84b",
    "k": "mistake",
    "pt": "Me vê um brigadeiro, por favor.",
-   "en": ""
+   "en": "Can I get a brigadeiro, please?"
   },
   {
    "id": "m03",
@@ -84,8 +84,8 @@
   {
    "id": "m096495c7",
    "k": "mistake",
-   "pt": "eu pego o trem",
-   "en": "I take the train"
+   "pt": "Todo dia eu pego o trem.",
+   "en": "Every day I take the train."
   },
   {
    "id": "m09ef556b",
@@ -109,7 +109,7 @@
    "id": "m0f42d391",
    "k": "mistake",
    "pt": "No crédito, por favor.",
-   "en": ""
+   "en": "By credit card, please."
   },
   {
    "id": "m10",
@@ -129,7 +129,7 @@
    "id": "m11603f6e",
    "k": "mistake",
    "pt": "Não, mais nada, obrigado.",
-   "en": ""
+   "en": "No, nothing else, thanks."
   },
   {
    "id": "m11b8f22d",
@@ -140,8 +140,8 @@
   {
    "id": "m11c79d3a",
    "k": "mistake",
-   "pt": "Eu como bem / Eu como de forma saudável.",
-   "en": "I eat healthy / I eat well."
+   "pt": "Eu como bem.",
+   "en": "I eat healthily / I eat well."
   },
   {
    "id": "m12",
@@ -154,8 +154,8 @@
   {
    "id": "m124a838d",
    "k": "mistake",
-   "pt": "em casa",
-   "en": "at home"
+   "pt": "Hoje eu fiquei em casa.",
+   "en": "Today I stayed at home."
   },
   {
    "id": "m12e69399",
@@ -190,8 +190,8 @@
   {
    "id": "m1473fbc0",
    "k": "mistake",
-   "pt": "todo mundo não tem tempo de tomar um café em casa",
-   "en": "everyone doesn't have time to have a coffee at home"
+   "pt": "Ninguém tem tempo de tomar café em casa.",
+   "en": "Nobody has time to have coffee at home."
   },
   {
    "id": "m15",
@@ -215,7 +215,7 @@
    "id": "m160066c1",
    "k": "mistake",
    "pt": "Não como peixe, nem queijo, nem ovo.",
-   "en": ""
+   "en": "I don't eat fish, cheese or eggs."
   },
   {
    "id": "m17",
@@ -235,13 +235,13 @@
    "id": "m187556ca",
    "k": "mistake",
    "pt": "Mesa pra dois, por favor.",
-   "en": ""
+   "en": "A table for two, please."
   },
   {
    "id": "m188d3571",
    "k": "mistake",
    "pt": "É bem difícil, mas tô tentando.",
-   "en": ""
+   "en": "It's really hard, but I'm trying."
   },
   {
    "id": "m189f8ea9",
@@ -338,8 +338,8 @@
   {
    "id": "m27e1042c",
    "k": "mistake",
-   "pt": "pego o trem às 7h00, levo 45 minutos",
-   "en": "I catch the train at 7:00, it takes 45 minutes"
+   "pt": "Pego o trem às sete e levo uns quarenta e cinco minutos.",
+   "en": "I catch the train at seven and it takes me about 45 minutes."
   },
   {
    "id": "m2e92a575",
@@ -386,8 +386,8 @@
   {
    "id": "m42cab653",
    "k": "mistake",
-   "pt": "depois trabalho o dia inteiro",
-   "en": "after that I work all day"
+   "pt": "Depois eu trabalho o dia inteiro.",
+   "en": "After that I work all day."
   },
   {
    "id": "m43eff11b",
@@ -525,13 +525,13 @@
    "id": "m80698e7e",
    "k": "mistake",
    "pt": "Quero, sim! Pega uma cerveja pra mim?",
-   "en": ""
+   "en": "Yes, please! Will you get me a beer?"
   },
   {
    "id": "m85632416",
    "k": "mistake",
-   "pt": "uma água sem gás",
-   "en": "a sparkling-free water"
+   "pt": "Me vê uma água sem gás, por favor.",
+   "en": "Can I get a still water, please?"
   },
   {
    "id": "m8641bb1d",
@@ -561,7 +561,7 @@
    "id": "m8c21100e",
    "k": "mistake",
    "pt": "Não gosto de peixe, nem de queijo, nem de ovo.",
-   "en": ""
+   "en": "I don't like fish, cheese or eggs."
   },
   {
    "id": "m8ec4f31d",
@@ -681,7 +681,7 @@
    "id": "mb90467b6",
    "k": "mistake",
    "pt": "Me vê um café com leite, por favor.",
-   "en": ""
+   "en": "Can I get a coffee with milk, please?"
   },
   {
    "id": "mbab6ac8b",
@@ -746,8 +746,8 @@
   {
    "id": "mcc1e821f",
    "k": "mistake",
-   "pt": "chego às 8h",
-   "en": "I arrive at 8"
+   "pt": "Normalmente eu chego às oito.",
+   "en": "I usually get there at eight."
   },
   {
    "id": "mcd982ebd",
@@ -831,7 +831,7 @@
    "id": "mf550bd13",
    "k": "mistake",
    "pt": "Nossa, que barato!",
-   "en": ""
+   "en": "Wow, that's cheap!"
   },
   {
    "id": "mf958f478",
@@ -855,7 +855,7 @@
    "id": "mfc6fb8cb",
    "k": "mistake",
    "pt": "Não, tá ótimo, obrigado.",
-   "en": ""
+   "en": "No, it's great, thanks. (turning down more)"
   },
   {
    "id": "mfe21f029",

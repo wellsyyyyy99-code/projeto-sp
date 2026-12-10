@@ -2,35 +2,31 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Tô morto hoje, foi uma semana corrida.",
-      "en": "Hey, sufferer! I'm shattered today, it's been a busy week."
+      "pt": "E aí, sofredor! A Ana fez brigadeiro ontem e eu comi quase tudo.",
+      "en": "Hey, sufferer! Ana made brigadeiro yesterday and I ate almost all of it."
      },
      {
-      "pt": "No sábado a gente fez um churrasco lá em casa e eu fiquei até tarde.",
-      "en": "On Saturday we had a barbecue at my place and I stayed up late."
+      "pt": "Você perdeu, hein? Tava muito bom.",
+      "en": "You missed out, huh? It was really good."
      },
      {
-      "pt": "Mas tudo bem, porque daqui a oito dias cê tá aqui!",
-      "en": "But it's fine, because in eight days you're here!"
-     },
-     {
-      "pt": "Vai ter churrasco de novo, e eu vou torcer pro Corinthians, tá?",
-      "en": "There'll be a barbecue again, and I'll be cheering for Corinthians, ok?"
+      "pt": "Mas daqui a uma semana cê tá aqui, e eu te pago um café na padaria, tá?",
+      "en": "But in a week you're here, and I'll buy you a coffee at the bakery, ok?"
      }
     ],
     "q": {
-     "pt": "Me conta: se a gente parar numa doceria, o que cê pede?",
-     "en": "Tell me: if we stop at a sweet shop, what do you order?"
+     "pt": "E na hora de pagar, como cê vai pagar: no débito ou no crédito?",
+     "en": "And when it's time to pay, how will you pay: debit or credit?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é quarta-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
-    "en": "Today is Wednesday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"it was busy\" or \"I stayed up late\" in one of them."
+    "pt": "Hoje é quinta-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"não vou mentir\" ou \"nem me fala\" em uma delas.",
+    "en": "Today is Thursday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"I'm not going to lie\" or \"don't even get me started\" in one of them."
    }
   }
  ]
