@@ -2,31 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! A Ana fez brigadeiro ontem e eu comi quase tudo.",
-      "en": "Hey, sufferer! Ana made brigadeiro yesterday and I ate almost all of it."
+      "pt": "E aí, sofredor! Essa semana foi corrida demais.",
+      "en": "Hey, sufferer! This week was way too hectic."
      },
      {
-      "pt": "Você perdeu, hein? Tava muito bom.",
-      "en": "You missed out, huh? It was really good."
+      "pt": "Fiquei até tarde no trabalho quase todo dia, e hoje eu tô morto.",
+      "en": "I stayed late at work almost every day, and today I'm shattered."
      },
      {
-      "pt": "Mas daqui a uma semana cê tá aqui, e eu te pago um café na padaria, tá?",
-      "en": "But in a week you're here, and I'll buy you a coffee at the bakery, ok?"
+      "pt": "Mas, não vou mentir, tô ansioso pra você chegar.",
+      "en": "But, I'm not going to lie, I'm excited for you to get here."
+     },
+     {
+      "pt": "Daqui a seis dias cê tá aqui, hein!",
+      "en": "In six days you're here, huh!"
      }
     ],
     "q": {
-     "pt": "E na hora de pagar, como cê vai pagar: no débito ou no crédito?",
-     "en": "And when it's time to pay, how will you pay: debit or credit?"
+     "pt": "E a sua semana? Foi corrida ou foi tranquila?",
+     "en": "And your week? Was it hectic or was it chill?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é quinta-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"não vou mentir\" ou \"nem me fala\" em uma delas.",
-    "en": "Today is Thursday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"I'm not going to lie\" or \"don't even get me started\" in one of them."
+    "pt": "Hoje é sexta-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
+    "en": "Today is Friday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"it was hectic\" or \"I stayed up late\" in one of them."
    }
   }
  ]
