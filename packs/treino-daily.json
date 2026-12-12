@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Essa semana foi corrida demais.",
-      "en": "Hey, sufferer! This week was way too hectic."
+      "pt": "E aí, sofredor! Ontem a gente fez um churrasco aqui, e você perdeu!",
+      "en": "Hey, sufferer! Yesterday we had a barbecue here, and you missed it!"
      },
      {
-      "pt": "Fiquei até tarde no trabalho quase todo dia, e hoje eu tô morto.",
-      "en": "I stayed late at work almost every day, and today I'm shattered."
+      "pt": "Mas calma, que daqui a cinco dias cê tá aqui.",
+      "en": "But relax, in five days you're here."
      },
      {
-      "pt": "Mas, não vou mentir, tô ansioso pra você chegar.",
-      "en": "But, I'm not going to lie, I'm excited for you to get here."
+      "pt": "Eu te pago um café assim que cê chegar.",
+      "en": "I'll buy you a coffee as soon as you arrive."
      },
      {
-      "pt": "Daqui a seis dias cê tá aqui, hein!",
-      "en": "In six days you're here, huh!"
+      "pt": "E no Réveillon, todo mundo veste branco e pula sete ondas, tá?",
+      "en": "And at New Year's, everyone wears white and jumps seven waves, okay?"
      }
     ],
     "q": {
-     "pt": "E a sua semana? Foi corrida ou foi tranquila?",
-     "en": "And your week? Was it hectic or was it chill?"
+     "pt": "Falando em comida: na ceia vai ter muita coisa. Cê come de tudo ou tem alguma coisa que cê não come?",
+     "en": "Speaking of food: there'll be a lot at the New Year's dinner. Do you eat everything or is there something you don't eat?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é sexta-feira. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
-    "en": "Today is Friday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\") and use \"it was hectic\" or \"I stayed up late\" in one of them."
+    "pt": "Hoje é sábado. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu fiz…\"), e usa \"a gente fez\" ou \"tô morto\" em uma delas.",
+    "en": "Today is Saturday. Write three sentences about your day in the past tense (\"Today I went… / Today I did…\") and use \"we did/had\" or \"I'm shattered\" in one of them."
    }
   }
  ]
