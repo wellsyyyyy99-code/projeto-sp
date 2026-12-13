@@ -5,7 +5,8 @@
  "topics": {
   "frequentes": "Most common words, part 1",
   "frequentes2": "Most common words, part 2",
-  "frequentes3": "Most common words, part 3"
+  "frequentes3": "Most common words, part 3",
+  "frequentes4": "Most common words, part 4"
  },
  "tracks": [
   [
@@ -19,6 +20,10 @@
   [
    "C",
    "frequentes3"
+  ],
+  [
+   "D",
+   "frequentes4"
   ]
  ],
  "about": "Sentences built to cover the most frequent spoken Brazilian Portuguese words George hadn't met yet (from a subtitle frequency list).",
@@ -737,6 +742,156 @@
    "topic": "frequentes3",
    "en": "You should watch the Tottenham match.",
    "pt": "Você deveria ver o jogo do Tottenham."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "I hope you have a great day.",
+   "pt": "Espero que cê tenha um ótimo dia."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Look, sweetheart, what a beautiful sunset!",
+   "pt": "Olhe só, querida, que pôr do sol lindo!"
+  },
+  {
+   "topic": "frequentes4",
+   "en": "There are men and women of all ages at my gym.",
+   "pt": "Tem homens e mulheres de todas as idades na minha academia."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Some things in Brazil are different from England, and other things are similar.",
+   "pt": "Algumas coisas no Brasil são diferentes da Inglaterra, e outras são parecidas."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "What's the best way to get to Gabi's house?",
+   "pt": "Qual é a melhor forma de chegar na casa da Gabi?"
+  },
+  {
+   "topic": "frequentes4",
+   "en": "This is the best way to learn, besides talking.",
+   "pt": "Essa é a melhor maneira de aprender, além de conversar."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "I'll tell you the truth: I burned my mouth on the pastel.",
+   "pt": "Eu digo a verdade: queimei a boca no pastel."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "My friends were at the pub and called me again.",
+   "pt": "Meus amigos estavam no pub e ligaram novamente pra mim."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "We know São Paulo traffic is heavy, but we'll manage to get there.",
+   "pt": "Nós sabemos que o trânsito de São Paulo é pesado, mas a gente vai conseguir chegar."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Don't leave the house without a coat; it'll be cold this weekend.",
+   "pt": "Não saia de casa sem casaco; neste fim de semana vai fazer frio."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "The neighbour's kids play football in the street, and that happens every day.",
+   "pt": "Os filhos da vizinha jogam bola na rua, e isso acontece todo dia."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "I really like this restaurant, but the food on this table is cold.",
+   "pt": "Eu gosto muito desse restaurante, mas a comida desta mesa tá fria."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "At this time of year, I hope we can go to the beach.",
+   "pt": "Nessa época do ano, espero que a gente possa ir à praia."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "You're right, we should leave earlier.",
+   "pt": "Cê tá certa, nós devemos sair mais cedo."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Tomorrow there'll be sun in London, but my flight only leaves on Thursday.",
+   "pt": "Amanhã terá sol em Londres, mas o meu voo irá sair só na quinta."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "My boss is a good guy, and the whole team trusts him.",
+   "pt": "O meu chefe é gente boa, e a equipe toda confia nele."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "I would go today, but I'm going to miss my family.",
+   "pt": "Eu iria hoje, mas vou sentir saudade da minha família."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "I'm still alive after training, and I'd do it all again!",
+   "pt": "Ainda tô vivo depois do treino, e eu faria tudo de novo!"
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Our holiday starts on Thursday, and Gabi managed to get us a table.",
+   "pt": "Nossas férias começam na quinta, e a Gabi conseguiu uma mesa pra gente."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "What's that over there in the sky? I think it's fireworks.",
+   "pt": "O que é aquilo ali no céu? Acho que é fogo de artifício."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Do you guys know where I can find a good coffee?",
+   "pt": "Cês sabem onde eu posso achar um café bom?"
+  },
+  {
+   "topic": "frequentes4",
+   "en": "At airport security, grab a tray.",
+   "pt": "Na segurança do aeroporto, pegue uma bandeja."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Can I put my bag on the back seat?",
+   "pt": "Posso colocar minha mala no banco de trás?"
+  },
+  {
+   "topic": "frequentes4",
+   "en": "At 26, I still feel young.",
+   "pt": "Aos 26 anos, eu ainda me sinto jovem."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "I brought English tea as a present for Gabi's family.",
+   "pt": "Eu trouxe chá inglês de presente pra família da Gabi."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Listen to this Veigh song. Have you heard it yet?",
+   "pt": "Ouça essa música do Veigh. Cê já ouviu?"
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Let me show you the word I learned today.",
+   "pt": "Deixa eu te mostrar a palavra que eu aprendi hoje."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "The guys at boxing are great, and the gym is my peace.",
+   "pt": "Os caras do boxe são gente boa, e a academia é a minha paz."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Under pressure, I speak lower and slower.",
+   "pt": "Sob pressão, eu falo mais baixo e mais devagar."
+  },
+  {
+   "topic": "frequentes4",
+   "en": "Speak more slowly, please. Do you understand what I'm saying?",
+   "pt": "Fale mais devagar, por favor. Cê entende o que eu digo?"
   }
  ]
 }
