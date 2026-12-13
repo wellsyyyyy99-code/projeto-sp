@@ -31,7 +31,29 @@
    "diario": {
     "pt": "Hoje é domingo. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu fiz…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
     "en": "Today is Sunday. Write three sentences about your day in the past tense (\"Today I went… / Today I did…\") and use \"it was hectic\" or \"I stayed up late\" in one of them."
-   }
+   },
+   "exam": [
+    {
+     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
+     "who": "Mãe"
+    },
+    {
+     "pt": "E aí, George! Cê treinou essa semana? Me conta o que cê fez na academia e com quem cê foi.",
+     "who": "Rafa"
+    },
+    {
+     "pt": "George, tá quase meia-noite! Levanta aí e faz um brinde pra todo mundo: fala da viagem, da família e do que cê quer pro ano novo.",
+     "who": "Mãe"
+    },
+    {
+     "pt": "Como é a sua rotina? Que horas cê chega no trabalho, e o que cê fez ontem à noite?",
+     "who": "Ana"
+    },
+    {
+     "pt": "Depois de São Paulo, cês vão pro Rio, né? O que cê mais quer fazer em Copacabana, e por quê?",
+     "who": "Rafa"
+    }
+   ]
   }
  ]
 }
