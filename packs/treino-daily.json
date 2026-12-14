@@ -2,58 +2,40 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Domingo e eu já tô morto: a semana foi corrida demais, nem me fala.",
-      "en": "Hey, sufferer! Sunday and I'm already shattered: the week was way too hectic, don't even get me started."
+      "pt": "E aí, sofredor! Segunda-feira e eu já tô morto: o fim de semana foi corrido demais.",
+      "en": "Hey, sufferer! Monday and I'm already shattered: the weekend was way too hectic."
      },
      {
-      "pt": "Mas faltam só quatro dias, e eu não vou mentir: tô animado pra te ver.",
-      "en": "But only four days to go, and I'm not going to lie: I'm excited to see you."
+      "pt": "No sábado a gente fez um churrasco, e eu fiquei até tarde na churrasqueira. Nem me fala.",
+      "en": "On Saturday we had a barbecue, and I stayed up late at the grill. Don't even get me started."
      },
      {
-      "pt": "Na virada do ano, a gente vai fazer um brinde à meia-noite, todo mundo de branco.",
-      "en": "At New Year's, we'll make a toast at midnight, everyone in white."
+      "pt": "No domingo eu descansei um pouco e fui ver o jogo na casa do meu irmão.",
+      "en": "On Sunday I rested a bit and went to watch the game at my brother's place."
      },
      {
-      "pt": "E antes disso a gente vai jantar fora, que eu quero te levar num restaurante bom.",
-      "en": "And before that we'll go out for dinner, because I want to take you to a good restaurant."
+      "pt": "Mas agora faltam só três dias, e eu não vou mentir: tô muito animado.",
+      "en": "But now there are only three days to go, and I'm not going to lie: I'm really excited."
+     },
+     {
+      "pt": "Quando cê chegar, eu te pago um café, combinado?",
+      "en": "When you get here, I'll buy you a coffee, deal?"
      }
     ],
     "q": {
-     "pt": "Na hora de pagar, o garçom pergunta: débito ou crédito? Cê responde o quê?",
-     "en": "When it's time to pay, the waiter asks: debit or credit? What do you answer?"
+     "pt": "Aí, de noite, a gente vai jantar e o garçom pergunta: quantas pessoas? Cê responde o quê?",
+     "en": "Then at night we'll go for dinner and the waiter asks: how many people? What do you answer?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é domingo. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu fiz…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
-    "en": "Today is Sunday. Write three sentences about your day in the past tense (\"Today I went… / Today I did…\") and use \"it was hectic\" or \"I stayed up late\" in one of them."
-   },
-   "exam": [
-    {
-     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
-     "who": "Mãe"
-    },
-    {
-     "pt": "E aí, George! Cê treinou essa semana? Me conta o que cê fez na academia e com quem cê foi.",
-     "who": "Rafa"
-    },
-    {
-     "pt": "George, tá quase meia-noite! Levanta aí e faz um brinde pra todo mundo: fala da viagem, da família e do que cê quer pro ano novo.",
-     "who": "Mãe"
-    },
-    {
-     "pt": "Como é a sua rotina? Que horas cê chega no trabalho, e o que cê fez ontem à noite?",
-     "who": "Ana"
-    },
-    {
-     "pt": "Depois de São Paulo, cês vão pro Rio, né? O que cê mais quer fazer em Copacabana, e por quê?",
-     "who": "Rafa"
-    }
-   ]
+    "pt": "Hoje é segunda. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"tô morto\" ou \"foi corrido\" em uma delas.",
+    "en": "Today is Monday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\"), and use \"I'm shattered\" or \"it was hectic\" in one of them."
+   }
   }
  ]
 }
