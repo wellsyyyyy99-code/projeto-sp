@@ -2,39 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Segunda-feira e eu já tô morto: o fim de semana foi corrido demais.",
-      "en": "Hey, sufferer! Monday and I'm already shattered: the weekend was way too hectic."
+      "pt": "E aí, sofredor! Terça-feira e eu ainda tô morto: ontem foi corrido de novo.",
+      "en": "Hey, sufferer! Tuesday and I'm still shattered: yesterday was hectic again."
      },
      {
-      "pt": "No sábado a gente fez um churrasco, e eu fiquei até tarde na churrasqueira. Nem me fala.",
-      "en": "On Saturday we had a barbecue, and I stayed up late at the grill. Don't even get me started."
+      "pt": "Fiquei até tarde no trabalho e ainda fui pra academia. Nem me fala.",
+      "en": "I stayed late at work and still went to the gym. Don't even get me started."
      },
      {
-      "pt": "No domingo eu descansei um pouco e fui ver o jogo na casa do meu irmão.",
-      "en": "On Sunday I rested a bit and went to watch the game at my brother's place."
+      "pt": "Mas agora faltam só dois dias, e eu não vou mentir: tô ansioso demais.",
+      "en": "But now there are only two days to go, and I'm not going to lie: I'm way too excited."
      },
      {
-      "pt": "Mas agora faltam só três dias, e eu não vou mentir: tô muito animado.",
-      "en": "But now there are only three days to go, and I'm not going to lie: I'm really excited."
-     },
-     {
-      "pt": "Quando cê chegar, eu te pago um café, combinado?",
-      "en": "When you get here, I'll buy you a coffee, deal?"
+      "pt": "Quando cê chegar, eu te pago um café, e depois a gente vai num rodízio.",
+      "en": "When you get here, I'll buy you a coffee, and then we'll go to an all-you-can-eat place."
      }
     ],
     "q": {
-     "pt": "Aí, de noite, a gente vai jantar e o garçom pergunta: quantas pessoas? Cê responde o quê?",
-     "en": "Then at night we'll go for dinner and the waiter asks: how many people? What do you answer?"
+     "pt": "Mas me fala uma coisa: cê come de tudo, ou tem alguma coisa que cê não come?",
+     "en": "But tell me something: do you eat everything, or is there something you don't eat?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é segunda. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"tô morto\" ou \"foi corrido\" em uma delas.",
-    "en": "Today is Monday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\"), and use \"I'm shattered\" or \"it was hectic\" in one of them."
+    "pt": "Hoje é terça. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
+    "en": "Today is Tuesday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\"), and use \"it was hectic\" or \"I stayed up late\" in one of them."
    }
   }
  ]
