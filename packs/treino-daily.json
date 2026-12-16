@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Terça-feira e eu ainda tô morto: ontem foi corrido de novo.",
-      "en": "Hey, sufferer! Tuesday and I'm still shattered: yesterday was hectic again."
+      "pt": "E aí, sofredor! Quarta-feira, e amanhã cê embarca!",
+      "en": "Hey, sufferer! Wednesday, and tomorrow you fly!"
      },
      {
-      "pt": "Fiquei até tarde no trabalho e ainda fui pra academia. Nem me fala.",
-      "en": "I stayed late at work and still went to the gym. Don't even get me started."
+      "pt": "No fim de semana a gente fez um churrasco lá em casa, e você perdeu!",
+      "en": "At the weekend we had a barbecue at my place, and you missed it!"
      },
      {
-      "pt": "Mas agora faltam só dois dias, e eu não vou mentir: tô ansioso demais.",
-      "en": "But now there are only two days to go, and I'm not going to lie: I'm way too excited."
+      "pt": "Mas não vou mentir: tô ansioso demais pra te ver.",
+      "en": "But I'm not going to lie: I'm way too excited to see you."
      },
      {
-      "pt": "Quando cê chegar, eu te pago um café, e depois a gente vai num rodízio.",
-      "en": "When you get here, I'll buy you a coffee, and then we'll go to an all-you-can-eat place."
+      "pt": "Quando cê chegar, a gente vai numa padaria, e eu te pago um café.",
+      "en": "When you get here, we'll go to a bakery, and I'll buy you a coffee."
      }
     ],
     "q": {
-     "pt": "Mas me fala uma coisa: cê come de tudo, ou tem alguma coisa que cê não come?",
-     "en": "But tell me something: do you eat everything, or is there something you don't eat?"
+     "pt": "E aí, na padaria cê vai querer o quê?",
+     "en": "So, at the bakery, what are you going to want?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é terça. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
-    "en": "Today is Tuesday. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\"), and use \"it was hectic\" or \"I stayed up late\" in one of them."
+    "pt": "Hoje é quarta, véspera da viagem. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"não vou mentir\" ou \"fiquei até tarde\" em uma delas.",
+    "en": "Today is Wednesday, the day before the trip. Write three sentences about your day in the past tense (\"Today I went… / Today I had…\"), and use \"I'm not going to lie\" or \"I stayed up late\" in one of them."
    }
   }
  ]
