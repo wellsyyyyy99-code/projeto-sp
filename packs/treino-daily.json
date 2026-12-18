@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Hoje é o dia, cê embarca!",
-      "en": "Hey, sufferer! Today's the day, you fly!"
+      "pt": "E aí, sofredor! Cê chegou bem? Deve tá morto, né?",
+      "en": "Hey, sufferer! Did you get there OK? You must be shattered, right?"
      },
      {
-      "pt": "Eu fiquei até tarde ontem, mas tô animado demais pra dormir.",
-      "en": "I stayed up late yesterday, but I'm too excited to sleep."
+      "pt": "Eu fiquei até tarde ontem esperando você chegar.",
+      "en": "I stayed up late yesterday waiting for you to arrive."
      },
      {
-      "pt": "Não vou mentir: vai ser corrido, mas a gente vai se divertir.",
-      "en": "I'm not going to lie: it's going to be busy, but we're going to have fun."
+      "pt": "Não vou mentir: tô com inveja, que sorte a sua!",
+      "en": "I'm not going to lie: I'm jealous, how lucky you are!"
      },
      {
-      "pt": "Quando cê chegar, eu te pago um café, combinado?",
-      "en": "When you arrive, I'll buy you a coffee, deal?"
+      "pt": "Hoje eu te pago um café, e depois a gente almoça junto.",
+      "en": "Today I'll buy you a coffee, and then we'll have lunch together."
      }
     ],
     "q": {
-     "pt": "E aí, cê vai querer um café com leite ou um pingado?",
-     "en": "So, do you want a white coffee or a pingado?"
+     "pt": "Cê come de tudo, ou tem alguma coisa que cê não come?",
+     "en": "Do you eat everything, or is there something you don't eat?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Hoje é o dia da viagem. Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu fiquei…\"), e usa \"fiquei até tarde\" ou \"tô morto\" em uma delas.",
-    "en": "Today is the day of the trip. Write three sentences about your day in the past tense (\"Today I went… / Today I stayed…\"), and use \"I stayed up late\" or \"I'm shattered\" in one of them."
+    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu fiquei…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
+    "en": "Write three sentences about your day in the past tense (\"Today I went… / Today I stayed…\"), and use \"it was busy\" or \"I stayed up late\" in one of them."
    }
   }
  ]
