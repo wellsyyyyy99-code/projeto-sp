@@ -6,7 +6,8 @@
   "frequentes": "Most common words, part 1",
   "frequentes2": "Most common words, part 2",
   "frequentes3": "Most common words, part 3",
-  "frequentes4": "Most common words, part 4"
+  "frequentes4": "Most common words, part 4",
+  "frequentes5": "Most common words, part 5"
  },
  "tracks": [
   [
@@ -24,6 +25,10 @@
   [
    "D",
    "frequentes4"
+  ],
+  [
+   "E",
+   "frequentes5"
   ]
  ],
  "about": "Sentences built to cover the most frequent spoken Brazilian Portuguese words George hadn't met yet (from a subtitle frequency list).",
@@ -892,6 +897,156 @@
    "topic": "frequentes4",
    "en": "Speak more slowly, please. Do you understand what I'm saying?",
    "pt": "Fale mais devagar, por favor. Cê entende o que eu digo?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "The man at the bakery is much loved around here, and his shop never closes.",
+   "pt": "O Seu Zé é muito querido aqui no bairro, e a padaria dele nunca fecha."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "What do you think is going to happen when the match ends?",
+   "pt": "O que será que vai acontecer quando o jogo acabar?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "I want to carry on studying, even if I'm tired.",
+   "pt": "Eu quero continuar estudando, mesmo se eu estiver cansado."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "They say it's going to rain tomorrow, so take an umbrella.",
+   "pt": "Dizem que vai chover amanhã, então leva um guarda-chuva."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "Turn off the light, please, I'm going to sleep.",
+   "pt": "Apaga a luz, por favor, que eu vou dormir."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "He left without saying goodbye.",
+   "pt": "Ele foi embora sem dizer adeus."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "I wonder if there's a place open near here at this hour.",
+   "pt": "Será que existe um lugar aberto aqui perto a essa hora?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "I try to keep my routine: gym every day and boxing twice a week.",
+   "pt": "Eu tento manter a rotina: academia todo dia e boxe duas vezes por semana."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "The guys at work make terrible coffee every morning.",
+   "pt": "Os caras do trabalho fazem um café horrível toda manhã."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "Pay attention: these shoes are new and I don't want to get them dirty.",
+   "pt": "Presta atenção: estes sapatos são novos e eu não quero sujar."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "What a beautiful top! Where did you buy it?",
+   "pt": "Que blusa linda! Onde cê comprou?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "You can call me George, okay?",
+   "pt": "Pode me chamar de George, tá bom?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "We were on the train when the match started.",
+   "pt": "Nós estávamos no trem quando o jogo começou."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "After boxing training I'm always dead.",
+   "pt": "Após o treino de boxe, eu tô sempre morto."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "Hello? Hi, it's George. Can you hear me?",
+   "pt": "Alô? Oi, é o George. Cê tá me ouvindo?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "Tottenham need to win today. Where's the TV remote? The match is about to start.",
+   "pt": "O Tottenham precisa ganhar hoje. Cadê o controle da TV? O jogo já vai começar."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "Thanks, everyone! Come back anytime!",
+   "pt": "Obrigado, pessoal! Volte sempre!"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "This week I worked a lot, but those guys over there worked even more.",
+   "pt": "Nesta semana eu trabalhei muito, mas aqueles caras ali trabalharam mais ainda."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "The girls at the next table are sisters, right?",
+   "pt": "As garotas da mesa ao lado são irmãs, né?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "We want a table for two, please.",
+   "pt": "Queremos uma mesa pra dois, por favor."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "You must know Tottenham, right?",
+   "pt": "Vocês devem conhecer o Tottenham, né?"
+  },
+  {
+   "topic": "frequentes5",
+   "en": "Where are you going now? It's already late.",
+   "pt": "Aonde cê vai agora? Já tá tarde."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "The doctor said I'm fine, but I need to look after my health.",
+   "pt": "O doutor disse que eu tô bem, mas preciso cuidar da saúde."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "The meet-up with everyone is at eight. I'm going to walk around the old neighbourhoods of São Paulo.",
+   "pt": "O encontro com o pessoal é às oito. Vou passear pelos bairros mais antigos de São Paulo."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "Listen to this song! My brother loves this singer.",
+   "pt": "Escute só essa música! Meu irmão ama esse cantor."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "At work, I swap pounds for dollars all day long.",
+   "pt": "No trabalho, eu troco libras por dólares o dia todo."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "It's a fact: the traffic here is chaotic.",
+   "pt": "É fato: o trânsito aqui é caótico."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "She lives alone and has her own flat.",
+   "pt": "Ela mora sozinha e tem o próprio apartamento."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "My mind goes blank when I'm nervous. The noise of this place is incredible.",
+   "pt": "Minha mente fica em branco quando eu tô nervoso. O barulho deste lugar é incrível."
+  },
+  {
+   "topic": "frequentes5",
+   "en": "If I were off today, I'd go to the match.",
+   "pt": "Se eu estivesse de folga hoje, eu ia ao jogo."
   }
  ]
 }
