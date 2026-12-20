@@ -31,7 +31,29 @@
    "diario": {
     "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje a gente fez…\"), e usa \"foi corrido\" ou \"nem me fala\" em uma delas.",
     "en": "Write three sentences about your day in the past tense (\"Today I went… / Today we did…\"), and use \"it was busy\" or \"don't even get me started\" in one of them."
-   }
+   },
+   "exam": [
+    {
+     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
+     "who": "Mãe"
+    },
+    {
+     "pt": "E aí, George! O que cê fez essa semana? Me conta um dia que foi diferente dos outros.",
+     "who": "Rafa"
+    },
+    {
+     "pt": "George, tá chegando o Réveillon! Como cê vai passar a virada, e o que cê vai pedir pro ano novo?",
+     "who": "Mãe"
+    },
+    {
+     "pt": "Cê treina todo dia, né? Me conta o que cê fez no treino ontem e o que cê vai treinar amanhã.",
+     "who": "Ana"
+    },
+    {
+     "pt": "Cê quer voltar pro Brasil em breve? O que cê mais quer fazer na próxima vez, e por quê?",
+     "who": "Rafa"
+    }
+   ]
   }
  ]
 }
