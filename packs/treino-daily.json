@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "rafa": {
     "lines": [
      {
-      "pt": "Bom dia, sofredor! Hoje é sábado, e a gente vai fazer um churrasco lá em casa.",
-      "en": "Good morning, sufferer! Today is Saturday, and we're going to have a barbecue at my place."
+      "pt": "E aí, sofredor! Hoje é domingo, e o Corinthians joga de tarde.",
+      "en": "Hey, sufferer! Today is Sunday, and Corinthians play this afternoon."
      },
      {
-      "pt": "Ontem eu fiquei no mercado até tarde, tô morto, mas não vou mentir: tô animado!",
-      "en": "Yesterday I stayed at the market until late, I'm shattered, but I'm not going to lie: I'm excited!"
+      "pt": "Essa semana foi corrida demais, nem me fala! Fiquei até tarde no mercado todo dia.",
+      "en": "This week was way too busy, don't even get me started! I stayed late at the market every day."
      },
      {
-      "pt": "O meu irmão vai trazer o violão, e a Ana vai fazer a sobremesa.",
-      "en": "My brother is going to bring the guitar, and Ana is going to make the dessert."
+      "pt": "Daqui a pouco eu vou almoçar num restaurante com a Ana, antes do jogo.",
+      "en": "In a little while I'm going to have lunch at a restaurant with Ana, before the match."
      },
      {
-      "pt": "Se cê não vier, cê perde, hein! Mas antes eu te pago um café na padaria.",
-      "en": "If you don't come, you'll miss out, you know! But first I'll buy you a coffee at the bakery."
+      "pt": "Que sorte a sua, hoje cê tá de folga, né?",
+      "en": "How lucky you are, you're off today, right?"
      }
     ],
     "q": {
-     "pt": "Na padaria, cê quer um brigadeiro. O que cê fala pro moço?",
-     "en": "At the bakery, you want a brigadeiro. What do you say to the guy?"
+     "pt": "No restaurante, o garçom pergunta: \"Cê come de tudo?\" O que cê responde?",
+     "en": "At the restaurant, the waiter asks: \"Do you eat everything?\" What do you answer?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje a gente fez…\"), e usa \"tô morto\" ou \"não vou mentir\" em uma delas.",
-    "en": "Write three sentences about your day in the past tense (\"Today I went… / Today we did…\"), and use \"I'm shattered\" or \"I'm not going to lie\" in one of them."
+    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje a gente fez…\"), e usa \"foi corrido\" ou \"nem me fala\" em uma delas.",
+    "en": "Write three sentences about your day in the past tense (\"Today I went… / Today we did…\"), and use \"it was busy\" or \"don't even get me started\" in one of them."
    }
   }
  ]
