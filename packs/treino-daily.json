@@ -2,58 +2,53 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Hoje é domingo, e o Corinthians joga de tarde.",
-      "en": "Hey, sufferer! Today is Sunday, and Corinthians play this afternoon."
+      "pt": "E aí, sofredor! Bom dia! Cê viu o jogo do Tottenham no sábado?",
+      "en": "Hey, sufferer! Good morning! Did you watch Tottenham's match on Saturday?"
      },
      {
-      "pt": "Essa semana foi corrida demais, nem me fala! Fiquei até tarde no mercado todo dia.",
-      "en": "This week was way too busy, don't even get me started! I stayed late at the market every day."
+      "pt": "O Liverpool ganhou de dois a um, lá em Anfield.",
+      "en": "Liverpool won two-one, at Anfield."
      },
      {
-      "pt": "Daqui a pouco eu vou almoçar num restaurante com a Ana, antes do jogo.",
-      "en": "In a little while I'm going to have lunch at a restaurant with Ana, before the match."
+      "pt": "O Gakpo fez os dois gols deles, e o Maddison fez o de vocês.",
+      "en": "Gakpo scored both of their goals, and Maddison scored yours."
      },
      {
-      "pt": "Que sorte a sua, hoje cê tá de folga, né?",
-      "en": "How lucky you are, you're off today, right?"
+      "pt": "O técnico de vocês falou que foi pênalti, mas o juiz não deu.",
+      "en": "Your manager said it was a penalty, but the referee didn't give it."
+     },
+     {
+      "pt": "Que azar, hein! Cês jogam em casa no sábado, dia 26, contra o Bournemouth.",
+      "en": "What bad luck! You play at home on Saturday the 26th, against Bournemouth."
+     },
+     {
+      "pt": "Vão ganhar dessa vez?",
+      "en": "Will you win this time?"
      }
     ],
     "q": {
-     "pt": "No restaurante, o garçom pergunta: \"Cê come de tudo?\" O que cê responde?",
-     "en": "At the restaurant, the waiter asks: \"Do you eat everything?\" What do you answer?"
+     "pt": "Hoje quem paga o café é você, sofredor! A moça do caixa pergunta: \"Débito ou crédito?\" O que cê responde?",
+     "en": "Today you're paying for the coffee, sufferer! The cashier asks: \"Debit or credit?\" What do you answer?"
     },
-    "sources": []
+    "sources": [
+     {
+      "title": "Spurs News Today (21 December 2026): Anfield defeat, penalty row and January window",
+      "url": "https://thefalse9.com/2026/12/spurs-news-today-21-december-2026.html"
+     },
+     {
+      "title": "Liverpool 2-1 Spurs (Premier League) - ESPN",
+      "url": "https://www.espn.com.au/football/match/_/gameId/401879200"
+     }
+    ]
    },
    "diario": {
-    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje a gente fez…\"), e usa \"foi corrido\" ou \"nem me fala\" em uma delas.",
-    "en": "Write three sentences about your day in the past tense (\"Today I went… / Today we did…\"), and use \"it was busy\" or \"don't even get me started\" in one of them."
-   },
-   "exam": [
-    {
-     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
-     "who": "Mãe"
-    },
-    {
-     "pt": "E aí, George! O que cê fez essa semana? Me conta um dia que foi diferente dos outros.",
-     "who": "Rafa"
-    },
-    {
-     "pt": "George, tá chegando o Réveillon! Como cê vai passar a virada, e o que cê vai pedir pro ano novo?",
-     "who": "Mãe"
-    },
-    {
-     "pt": "Cê treina todo dia, né? Me conta o que cê fez no treino ontem e o que cê vai treinar amanhã.",
-     "who": "Ana"
-    },
-    {
-     "pt": "Cê quer voltar pro Brasil em breve? O que cê mais quer fazer na próxima vez, e por quê?",
-     "who": "Rafa"
-    }
-   ]
+    "pt": "Escreve três frases sobre o seu fim de semana, no passado (\"No sábado eu fui… / No domingo eu fiquei…\"), e usa \"fiquei até tarde\" ou \"foi corrido\" em uma delas.",
+    "en": "Write three sentences about your weekend in the past tense (\"On Saturday I went… / On Sunday I stayed…\"), and use \"I stayed up late\" or \"it was busy\" in one of them."
+   }
   }
  ]
 }
