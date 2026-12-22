@@ -2,52 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Bom dia! Cê viu o jogo do Tottenham no sábado?",
-      "en": "Hey, sufferer! Good morning! Did you watch Tottenham's match on Saturday?"
+      "pt": "E aí, sofredor! Terça-feira, e eu tô morto: essa semana tá sendo corrida demais, nem me fala!",
+      "en": "Hey, sufferer! Tuesday, and I'm shattered: this week is being so hectic, don't even get me started!"
      },
      {
-      "pt": "O Liverpool ganhou de dois a um, lá em Anfield.",
-      "en": "Liverpool won two-one, at Anfield."
+      "pt": "O mercado tava lotado por causa do Natal, e eu fiquei até tarde lá.",
+      "en": "The market was packed because of Christmas, and I stayed there until late."
      },
      {
-      "pt": "O Gakpo fez os dois gols deles, e o Maddison fez o de vocês.",
-      "en": "Gakpo scored both of their goals, and Maddison scored yours."
+      "pt": "Mas não vou mentir: tô animado pra amanhã.",
+      "en": "But I'm not going to lie: I'm excited for tomorrow."
      },
      {
-      "pt": "O técnico de vocês falou que foi pênalti, mas o juiz não deu.",
-      "en": "Your manager said it was a penalty, but the referee didn't give it."
-     },
-     {
-      "pt": "Que azar, hein! Cês jogam em casa no sábado, dia 26, contra o Bournemouth.",
-      "en": "What bad luck! You play at home on Saturday the 26th, against Bournemouth."
-     },
-     {
-      "pt": "Vão ganhar dessa vez?",
-      "en": "Will you win this time?"
+      "pt": "Eu te pago um café agora, e o jantar é por sua conta, hein!",
+      "en": "I'll buy you a coffee now, and dinner is on you, okay!"
      }
     ],
     "q": {
-     "pt": "Hoje quem paga o café é você, sofredor! A moça do caixa pergunta: \"Débito ou crédito?\" O que cê responde?",
-     "en": "Today you're paying for the coffee, sufferer! The cashier asks: \"Debit or credit?\" What do you answer?"
+     "pt": "Amanhã a gente janta só nós dois. Cê chega primeiro, e o garçom pergunta: \"Quantas pessoas?\" O que cê fala?",
+     "en": "Tomorrow it's just the two of us for dinner. You get there first, and the waiter asks: \"How many people?\" What do you say?"
     },
-    "sources": [
-     {
-      "title": "Spurs News Today (21 December 2026): Anfield defeat, penalty row and January window",
-      "url": "https://thefalse9.com/2026/12/spurs-news-today-21-december-2026.html"
-     },
-     {
-      "title": "Liverpool 2-1 Spurs (Premier League) - ESPN",
-      "url": "https://www.espn.com.au/football/match/_/gameId/401879200"
-     }
-    ]
+    "sources": []
    },
    "diario": {
-    "pt": "Escreve três frases sobre o seu fim de semana, no passado (\"No sábado eu fui… / No domingo eu fiquei…\"), e usa \"fiquei até tarde\" ou \"foi corrido\" em uma delas.",
-    "en": "Write three sentences about your weekend in the past tense (\"On Saturday I went… / On Sunday I stayed…\"), and use \"I stayed up late\" or \"it was busy\" in one of them."
+    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje a gente fez…\"), e usa \"foi corrido\" ou \"não vou mentir\" em uma delas.",
+    "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje a gente fez…\"), and use \"foi corrido\" or \"não vou mentir\" in one of them."
    }
   }
  ]
