@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "rafa": {
     "lines": [
      {
-      "pt": "E aí, sofredor! Terça-feira, e eu tô morto: essa semana tá sendo corrida demais, nem me fala!",
-      "en": "Hey, sufferer! Tuesday, and I'm shattered: this week is being so hectic, don't even get me started!"
+      "pt": "E aí, sofredor! Quarta-feira, e amanhã já é véspera de Natal!",
+      "en": "Hey, sufferer! Wednesday, and tomorrow is already Christmas Eve!"
      },
      {
-      "pt": "O mercado tava lotado por causa do Natal, e eu fiquei até tarde lá.",
-      "en": "The market was packed because of Christmas, and I stayed there until late."
+      "pt": "Ontem a gente fez um churrasco lá em casa, e você perdeu!",
+      "en": "Yesterday we had a barbecue at my place, and you missed it!"
      },
      {
-      "pt": "Mas não vou mentir: tô animado pra amanhã.",
-      "en": "But I'm not going to lie: I'm excited for tomorrow."
+      "pt": "Que sorte: sobrou carne pra hoje.",
+      "en": "Lucky me: there's meat left over for today."
      },
      {
-      "pt": "Eu te pago um café agora, e o jantar é por sua conta, hein!",
-      "en": "I'll buy you a coffee now, and dinner is on you, okay!"
+      "pt": "A Ana fez um bolo de chocolate também.",
+      "en": "Ana made a chocolate cake too."
      }
     ],
     "q": {
-     "pt": "Amanhã a gente janta só nós dois. Cê chega primeiro, e o garçom pergunta: \"Quantas pessoas?\" O que cê fala?",
-     "en": "Tomorrow it's just the two of us for dinner. You get there first, and the waiter asks: \"How many people?\" What do you say?"
+     "pt": "Amanhã tem ceia de Natal, com peixe, queijo e ovo na farofa. Cê come tudo isso?",
+     "en": "Tomorrow there's Christmas supper, with fish, cheese and egg in the farofa. Do you eat all of that?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje a gente fez…\"), e usa \"foi corrido\" ou \"não vou mentir\" em uma delas.",
-    "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje a gente fez…\"), and use \"foi corrido\" or \"não vou mentir\" in one of them."
+    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"a gente fez\" ou \"que sorte\" em uma delas.",
+    "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje eu tive…\"), and use \"a gente fez\" or \"que sorte\" in one of them."
    }
   }
  ]
