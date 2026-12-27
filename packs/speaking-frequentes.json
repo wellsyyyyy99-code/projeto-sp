@@ -7,7 +7,8 @@
   "frequentes2": "Most common words, part 2",
   "frequentes3": "Most common words, part 3",
   "frequentes4": "Most common words, part 4",
-  "frequentes5": "Most common words, part 5"
+  "frequentes5": "Most common words, part 5",
+  "frequentes6": "Most common words, part 6"
  },
  "tracks": [
   [
@@ -29,6 +30,10 @@
   [
    "E",
    "frequentes5"
+  ],
+  [
+   "F",
+   "frequentes6"
   ]
  ],
  "about": "Sentences built to cover the most frequent spoken Brazilian Portuguese words George hadn't met yet (from a subtitle frequency list).",
@@ -1047,6 +1052,156 @@
    "topic": "frequentes5",
    "en": "If I were off today, I'd go to the match.",
    "pt": "Se eu estivesse de folga hoje, eu ia ao jogo."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "It was eight o'clock when I got to the gym.",
+   "pt": "Eram oito horas quando eu cheguei na academia."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "They say there will be millions of people in Copacabana, and the party is really beautiful.",
+   "pt": "Dizem que vão ser milhões de pessoas em Copacabana, e a festa é bonita demais."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I'd never been anywhere so packed, or seen so many people.",
+   "pt": "Eu nunca tinha estado num lugar tão cheio nem tinha visto tanta gente."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I was in Colchester yesterday and he was there too.",
+   "pt": "Eu estive em Colchester ontem, e ele esteve lá também."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "Is it safe to walk around this place at night?",
+   "pt": "É seguro andar por esse local à noite?"
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I don't want you to forget your passport, okay?",
+   "pt": "Não quero que cê esqueça o passaporte, tá?"
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I don't want you to think I'm angry about the situation.",
+   "pt": "Não quero que cê pense que eu tô bravo com a situação."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "Do you want me to try again, or will you continue?",
+   "pt": "Cê quer que eu tente de novo, ou cê continua?"
+  },
+  {
+   "topic": "frequentes6",
+   "en": "Keep going straight until the traffic light, then just follow Avenida Paulista.",
+   "pt": "Continue reto até o sinal, depois é só seguir pela Paulista."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "There's no phone signal here, and the system went down too.",
+   "pt": "Aqui não tem sinal de celular, e o sistema caiu também."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "They said it's going to rain at Réveillon, can you believe it?",
+   "pt": "Disseram que vai chover no Réveillon, cê acredita?"
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I heard about the game, but I haven't seen the goals yet.",
+   "pt": "Eu soube do jogo, mas ainda não tinha visto os gols."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "The flight took eleven hours, but it was only a question of patience.",
+   "pt": "O voo levou onze horas, mas foi só uma questão de paciência."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "They need more time to sort out this situation.",
+   "pt": "Eles precisam de mais tempo pra resolver essa situação."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I'd be there, but I simply couldn't make it.",
+   "pt": "Eu estaria lá, mas simplesmente não consegui."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I'd say it was a mistake on my part.",
+   "pt": "Eu diria que foi um erro meu."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "A friend of mine is a lawyer, and my teacher explained it in a very simple way.",
+   "pt": "Um amigo meu é advogado, e o professor explicou isso de um modo bem simples."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "My dream is to watch the best players in the world in the stadium.",
+   "pt": "Meu sonho é ver os melhores jogadores do mundo no estádio."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "Keep an eye on my bag, I'm going to wash my face.",
+   "pt": "Fica de olho na minha mala, vou lavar o rosto."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "He's already ordered, and I'm still looking at the menu.",
+   "pt": "Ele já pediu, e eu ainda tô olhando o cardápio."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "From tomorrow on, the queue is in order of arrival.",
+   "pt": "A partir de amanhã, a fila é por ordem de chegada."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I have good news: the place is near the metro.",
+   "pt": "Tenho boas notícias: o local é perto do metrô."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "I need to save the shopping list on my phone.",
+   "pt": "Preciso salvar a lista de compras no celular."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "People treat everyone with respect here, and the people are really friendly.",
+   "pt": "Aqui todo mundo trata todo mundo com respeito, e o povo é muito simpático."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "There was an accident near the football pitch.",
+   "pt": "Teve um acidente perto do campo de futebol."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "The boy and the girl are playing football in the street.",
+   "pt": "O menino e a menina tão jogando bola na rua."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "Everyone has their own opinion about it.",
+   "pt": "Cada um tem a sua própria opinião sobre isso."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "Good evening, gentlemen, your table is ready.",
+   "pt": "Boa noite, senhores, a mesa de vocês já tá pronta."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "This dish is called feijoada, and it's one of the best in the city.",
+   "pt": "Esse prato é chamado de feijoada, e é um dos melhores da cidade."
+  },
+  {
+   "topic": "frequentes6",
+   "en": "That young man looks about my age, and the lads on the team are really fast.",
+   "pt": "Aquele rapaz parece ter a minha idade, e os rapazes do time são bem rápidos."
   }
  ]
 }
