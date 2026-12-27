@@ -2,35 +2,35 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "rafa": {
     "lines": [
      {
-      "pt": "Bom dia, sofredor! Ontem fiquei até tarde de novo, nem me fala.",
-      "en": "Morning, sufferer! I stayed up late again yesterday, don't even get me started."
+      "pt": "Bom dia, sofredor! Ontem a gente fez um churrasco aqui em casa e hoje eu tô morto.",
+      "en": "Morning, sufferer! Yesterday we had a barbecue at my place and today I'm shattered."
      },
      {
-      "pt": "Hoje é sábado e eu só quero um pão na chapa e um café.",
-      "en": "Today is Saturday and all I want is a buttered roll and a coffee."
+      "pt": "Foi corrido demais, mas a família da Ana adorou.",
+      "en": "It was really hectic, but Ana's family loved it."
      },
      {
-      "pt": "Não vou mentir: com esse calor, eu nem queria sair de casa.",
-      "en": "I'm not going to lie: with this heat, I didn't even want to leave the house."
+      "pt": "Hoje é domingo, então eu só quero ficar de boa no sofá.",
+      "en": "Today is Sunday, so all I want is to chill on the sofa."
      },
      {
-      "pt": "Mas a Ana me chamou pra almoçar, então eu vou.",
-      "en": "But Ana invited me to lunch, so I'm going."
+      "pt": "Você perdeu, hein! Da próxima vez cê vem.",
+      "en": "You missed it, mate! Next time you're coming."
      }
     ],
     "q": {
-     "pt": "E aí, se eu te pagar um café agora, o que cê pede?",
-     "en": "So, if I buy you a coffee right now, what do you order?"
+     "pt": "E aí, se a gente for na padaria agora, como cê vai pagar?",
+     "en": "So, if we go to the bakery now, how are you going to pay?"
     },
     "sources": []
    },
    "diario": {
-    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
-    "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje eu tive…\"), and use \"foi corrido\" or \"fiquei até tarde\" in one of them."
+    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"a gente fez\" em uma delas.",
+    "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje eu tive…\"), and use \"a gente fez\" in one of them."
    }
   }
  ]
