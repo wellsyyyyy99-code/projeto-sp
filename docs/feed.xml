@@ -7,7 +7,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>pt-BR</language>
-    <lastBuildDate>Sun, 27 Dec 2026 05:43:37 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 06:23:33 +0000</lastBuildDate>
     <itunes:block>yes</itunes:block>
     <itunes:category text="Education">
       <itunes:category text="Language Learning"/>
@@ -18,63 +18,77 @@
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-sobre-mim.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-sobre-mim-a.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-sobre-mim-a.mp3" length="5437154" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:13:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:53:33 +0000</pubDate>
+    </item>
+    <item>
+      <title>🗣️ As mais usadas · Part F</title>
+      <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-frequentes.html</description>
+      <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-f.mp3</guid>
+      <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-f.mp3" length="5958630" type="audio/mpeg"/>
+      <pubDate>Sun, 27 Dec 2026 05:58:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ As mais usadas · Part E</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-frequentes.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-e.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-e.mp3" length="6171750" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:17:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:57:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ As mais usadas · Part D</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-frequentes.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-d.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-d.mp3" length="6085542" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:16:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:56:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ As mais usadas · Part C</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-frequentes.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-c.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-c.mp3" length="5666214" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:15:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:55:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ As mais usadas · Part B</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-frequentes.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-b.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-b.mp3" length="8015142" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:14:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:54:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ As mais usadas · Part A</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-frequentes.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-a.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-frequentes-a.mp3" length="8262054" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:13:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:53:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ Speaking core · Part C</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-core.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-core-c.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-core-c.mp3" length="4596582" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:15:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:55:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ Speaking core · Part B</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-core.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-core-b.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-core-b.mp3" length="5994534" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:14:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:54:33 +0000</pubDate>
     </item>
     <item>
       <title>🗣️ Speaking core · Part A</title>
       <description>Answer sheet: https://wellsyyyyy99-code.github.io/projeto-sp/speaking-core.html</description>
       <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-core-a.mp3</guid>
       <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/speaking-core-a.mp3" length="7636134" type="audio/mpeg"/>
-      <pubDate>Sun, 27 Dec 2026 05:13:37 +0000</pubDate>
+      <pubDate>Sun, 27 Dec 2026 05:53:33 +0000</pubDate>
+    </item>
+    <item>
+      <title>⭐ Semana 9 · Réveillon e o dia a dia</title>
+      <description>A quiet week in the app, so this is built from your most-missed open mistakes with fresh questions: answer out loud, hear the corrected version, then shadow Rafa on rescue phrases and Réveillon.</description>
+      <guid isPermaLink="false">https://wellsyyyyy99-code.github.io/projeto-sp/audio/extra-2026-12-27.mp3</guid>
+      <enclosure url="https://wellsyyyyy99-code.github.io/projeto-sp/audio/extra-2026-12-27.mp3" length="4535538" type="audio/mpeg"/>
+      <pubDate>Sun, 27 Dec 2026 05:30:33 +0000</pubDate>
     </item>
     <item>
       <title>⭐ Semana 8 · Pedir, pagar e se apresentar</title>
