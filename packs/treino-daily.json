@@ -31,7 +31,29 @@
    "diario": {
     "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"a gente fez\" em uma delas.",
     "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje eu tive…\"), and use \"a gente fez\" in one of them."
-   }
+   },
+   "exam": [
+    {
+     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
+     "who": "Rafa"
+    },
+    {
+     "pt": "E aí, George! Como foi o seu Natal? Me conta o que cê fez e quem cê encontrou.",
+     "who": "Rafa"
+    },
+    {
+     "pt": "George, a virada em Copacabana tá chegando! O que cê vai fazer lá, e o que cê vai pedir pro ano novo?",
+     "who": "Ana"
+    },
+    {
+     "pt": "O que cê fez ontem à noite? E todo dia, o que cê faz depois do trabalho?",
+     "who": "Rafa"
+    },
+    {
+     "pt": "Quando cê voltar pra Londres, o que cê vai fazer pra continuar falando português, e por quê?",
+     "who": "Rafa"
+    }
+   ]
   }
  ]
 }
