@@ -2,58 +2,53 @@
  "about": "Rafa's note and the Diário prompt for the Treino app",
  "days": [
   {
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "rafa": {
     "lines": [
      {
-      "pt": "Bom dia, sofredor! Ontem a gente fez um churrasco aqui em casa e hoje eu tô morto.",
-      "en": "Morning, sufferer! Yesterday we had a barbecue at my place and today I'm shattered."
+      "pt": "Bom dia, sofredor! O Spurs ganhou no sábado, um a zero, contra o Bournemouth.",
+      "en": "Morning, sufferer! Spurs won on Saturday, one-nil, against Bournemouth."
      },
      {
-      "pt": "Foi corrido demais, mas a família da Ana adorou.",
-      "en": "It was really hectic, but Ana's family loved it."
+      "pt": "Não vou mentir: eu achei que cês iam perder de novo.",
+      "en": "I'm not going to lie: I thought you lot were going to lose again."
      },
      {
-      "pt": "Hoje é domingo, então eu só quero ficar de boa no sofá.",
-      "en": "Today is Sunday, so all I want is to chill on the sofa."
+      "pt": "Hoje cê não precisa falar \"nem me fala\", né?",
+      "en": "Today you don't have to say \"don't even get me started\", right?"
      },
      {
-      "pt": "Você perdeu, hein! Da próxima vez cê vem.",
-      "en": "You missed it, mate! Next time you're coming."
+      "pt": "Eu tô morto, foi um fim de semana corrido aqui.",
+      "en": "I'm shattered, it was a busy weekend here."
+     },
+     {
+      "pt": "Amanhã tem jogo de novo, contra o Brighton, em casa.",
+      "en": "Tomorrow there's another match, against Brighton, at home."
+     },
+     {
+      "pt": "Se o Spurs ganhar, eu te pago um café.",
+      "en": "If Spurs win, I'll buy you a coffee."
      }
     ],
     "q": {
-     "pt": "E aí, se a gente for na padaria agora, como cê vai pagar?",
-     "en": "So, if we go to the bakery now, how are you going to pay?"
+     "pt": "E aí, se a gente for jantar só nós dois, o que cê fala pro garçom na porta?",
+     "en": "So, if we go for dinner, just the two of us, what do you say to the waiter at the door?"
     },
-    "sources": []
+    "sources": [
+     {
+      "title": "Tottenham Hotspur fixtures and results (Football Web Pages)",
+      "url": "https://www.footballwebpages.co.uk/tottenham-hotspur/fixtures-results"
+     },
+     {
+      "title": "Tottenham Hotspur scores and fixtures (Sky Sports)",
+      "url": "https://www.skysports.com/tottenham-hotspur-scores-fixtures"
+     }
+    ]
    },
    "diario": {
-    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"a gente fez\" em uma delas.",
-    "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje eu tive…\"), and use \"a gente fez\" in one of them."
-   },
-   "exam": [
-    {
-     "pt": "Se apresenta pra mim: quem é você, onde cê mora e com o que cê trabalha?",
-     "who": "Rafa"
-    },
-    {
-     "pt": "E aí, George! Como foi o seu Natal? Me conta o que cê fez e quem cê encontrou.",
-     "who": "Rafa"
-    },
-    {
-     "pt": "George, a virada em Copacabana tá chegando! O que cê vai fazer lá, e o que cê vai pedir pro ano novo?",
-     "who": "Ana"
-    },
-    {
-     "pt": "O que cê fez ontem à noite? E todo dia, o que cê faz depois do trabalho?",
-     "who": "Rafa"
-    },
-    {
-     "pt": "Quando cê voltar pra Londres, o que cê vai fazer pra continuar falando português, e por quê?",
-     "who": "Rafa"
-    }
-   ]
+    "pt": "Escreve três frases sobre o seu dia, no passado (\"Hoje eu fui… / Hoje eu tive…\"), e usa \"foi corrido\" ou \"fiquei até tarde\" em uma delas.",
+    "en": "Write three sentences about your day, in the past tense (\"Hoje eu fui… / Hoje eu tive…\"), and use \"foi corrido\" or \"fiquei até tarde\" in one of them."
+   }
   }
  ]
 }
